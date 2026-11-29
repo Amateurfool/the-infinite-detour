@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shuttle–ISS Wireframe Docking Simulation</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#00eaff;font-family:Consolas,monospace;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh;background:#000}
+  #hud{position:fixed;left:18px;top:16px;right:18px;display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 0 8px #00eaff}
+  .box{border:1px solid #00eaff;padding:8px 12px;background:#001015cc}
+  #status{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);border:1px solid #00eaff;padding:8px 18px;background:#001015dd;pointer-events:none}
+  button{position:fixed;right:18px;bottom:18px;background:#001015;border:1px solid #00eaff;color:#00eaff;padding:8px 14px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div class="box"><b>ORBITAL DOCKING SIMULATION</b><br>SPACE SHUTTLE ORBITER → INTERNATIONAL SPACE STATION<br>WIRE-FRAME RENDEZVOUS / FINAL APPROACH</div>
+  <div class="box" id="telemetry">RANGE: --- m<br>REL. VEL.: --- m/s<br>MISSION: APPROACH</div>
+</div>
+<div id="status">Rendezvous initiated — closing on ISS</div>
+<button onclick="reset()">RESET</button>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),tel=document.getElementById('telemetry'),stat=document.getElementById('status');
+let W,H,t=0,last=performance.now(),speed=1, paused=false;
+
+function resize(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;ctx.setTransform(1,0,0,1,0,0);ctx.scale(devicePixelRatio,devicePixelRatio);W=innerWidth;H=innerHeight}
+addEventListener('resize',resize);resize();
+
+const stars=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),z:Math.random()}));
+function line(a,b,col='#00d9ff',lw=1){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+function poly(points,col='#00d9ff',lw=1,fill=false){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();fill?ctx.fill():ctx.stroke()}
+function gridBox(x,y,w,h,n=8){
+  for(let i=1;i<n;i++){line({x:x+w*i/n,y},{x:x+w*i/n,y:y+h},'#063c4a');line({x,y:y+h*i/n},{x:x+w,y:y+h*i/n},'#063c4a')}
+  poly([{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}],'#00eaff');
+}
+function shuttle(cx,cy,s,glow='#e8ffff'){
+  const p=(x,y)=>({x:cx+x*s,y:cy+y*s});
+  // fuselage
+  poly([p(-145,8),p(-118,-15),p(-25,-30),p(75,-24),p(145,0),p(75,24),p(-25,30),p(-118,15)],glow);
+  // nose / cockpit
+  line(p(75,-24),p(105,-5),glow);line(p(105,-5),p(75,24),glow);
+  line(p(40,-22),p(55,-5),glow);line(p(55,-5),p(40,22),glow);
+  // wings
+  poly([p(-20,-22),p(-70,-72),p(-120,-55),p(-45,-5)],glow);
+  poly([p(-20,22),p(-70,72),p(-120,55),p(-45,5)],glow);
+  // tail
+  poly([p(-115,-12),p(-145,-70),p(-160,-60),p(-135,0)],glow);
+  poly([p(-115,12),p(-145,70),p(-160,60),p(-135,0)],glow);
+  // engines
+  for(let i=-1;i<=1;i++) line(p(-150,i*9),p(-180,i*9),glow);
+  // docking port
+  ctx.beginPath();ctx.arc(p(105,0).x,p(105,0).y,8*s,0,Math.PI*2);ctx.strokeStyle='#7dffea';ctx.stroke();
+}
+function iss(cx,cy,s){
+  const p=(x,y)=>({x:cx+x*s,y:cy+y*s});
+  const c='#55eaff', d='#1d7690', a='#b9ffff';
+  // main truss
+  line(p(-230,0),p(230,0),a,2);
+  for(let x=-200;x<=200;x+=40){line(p(x,-15),p(x,15),d)}
+  // modules
+  [[-80,0,55,34],[-15,0,65,38],[65,0,55,34],[135,0,70,40]].forEach(q=>{
+    const [x,y,w,h]=q;poly([p(x-w/2,y-h/2),p(x+w/2,y-h/2),p(x+w/2,y+h/2),p(x-w/2,y+h/2)],c)
+  });
+  // solar arrays
+  for(const x of [-145,145]){
+    for(const side of [-1,1]){
+      const x0=x, y0=side*18;
+      const x1=x+side*55, y1=side*145;
+      poly([p(x0,y0),p(x1,y1),p(x1+side*65,y1),p(x0+side*65,y0)],c);
+      for(let i=1;i<7;i++) line(p(x0+side*i*9,y0+side*i*21),p(x1+side*i*0.0,y1),'#126078');
+    }
+  }
+  // docking port
+  ctx.beginPath();ctx.arc(p(-230,0).x,p(-230,0).y,18*s,0,Math.PI*2);ctx.strokeStyle='#fff08a';ctx.stroke();
+}
+function starscape(){
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  for(const st of stars){
+    const z=(st.z + t*.018)%1;
+    const x=(st.x-.5)*W/(z+.2)+W/2, y=(st.y-.5)*H/(z+.2)+H/2;
+    const r=Math.max(.4,1.5*(1-z));
+    ctx.fillStyle=`rgba(180,240,255,${.2+.8*(1-z)})`;ctx.fillRect(x,y,r,r);
+  }
+}
+function reset(){t=0}
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!paused)t+=dt*speed;
+  starscape();
+
+  // subtle scan lines
+  ctx.globalAlpha=.12;for(let y=0;y<H;y+=4)ctx.fillStyle='#00eaff',ctx.fillRect(0,y,W,1);ctx.globalAlpha=1;
+
+  const phase=Math.min(t/32,1);
+  // ISS stays mostly fixed while camera slowly pans
+  const ix=W*.69, iy=H*.53, is=Math.min(W,H)/900;
+  iss(ix,iy,is);
+
+  // shuttle starts far left and closes to the station docking port
+  const sx0=W*.16, sy0=H*.50;
+  const sx1=ix-235*is-95*is, sy1=iy;
+  const e=phase<.82?1-Math.pow(1-phase/.82,2):1;
+  const sx=sx0+(sx1-sx0)*e;
+  const sy=sy0+(sy1-sy0)*e + Math.sin(t*.9)*3;
+  const ss=Math.min(W,H)/1050;
+  shuttle(sx,sy,ss);
+
+  // alignment corridor
+  if(phase>.55){
+    ctx.setLineDash([6,8]);line({x:sx+105*ss,y:sy},{x:ix-230*is,y:iy},'#7dffea');ctx.setLineDash([]);
+  }
+
+  let range=Math.max(0,200*(1-phase));
+  let vel=phase<.82?.12*(1-phase/.82)+.012:.012*(1-(phase-.82)/.18);
+  let mission=phase<.25?'CLOSING':phase<.55?'RENDEZVOUS':phase<.82?'FINAL APPROACH':phase<.94?'CONTACT / CAPTURE':'DOCKED';
+  tel.innerHTML=`RANGE: ${range.toFixed(1)} m<br>REL. VEL.: ${vel.toFixed(3)} m/s<br>MISSION: ${mission}`;
+  stat.textContent=phase<.25?'Rendezvous initiated — closing on ISS':
+    phase<.55?'Rendezvous position established — alignment confirmed':
+    phase<.82?'Final approach — docking port alignment nominal':
+    phase<.94?'Soft capture — docking mechanism engaged':
+    'DOCKING COMPLETE — ORBITER HARD-DOCKED TO ISS';
+
+  // flash on capture
+  if(phase>.82&&phase<.9){ctx.globalAlpha=(.9-phase)*8;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
