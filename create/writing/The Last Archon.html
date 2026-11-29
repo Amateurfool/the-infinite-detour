@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Last Archon: A LitRPG science-fantasy novel.">
+  <meta name="theme-color" content="#101820">
+  <title>The Last Archon</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101820; --panel:#17232e; --text:#e8edf2; --muted:#aab7c4; --accent:#75c8e8; --line:#344654; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font:1.08rem/1.8 Georgia, "Times New Roman", serif; }
+    header { padding:5rem 1.5rem 4rem; text-align:center; background:radial-gradient(ellipse at top, #263f52 0%, var(--bg) 68%); border-bottom:1px solid var(--line); }
+    header h1 { margin:0; font:700 clamp(2.7rem, 8vw, 5.5rem)/1.05 system-ui, sans-serif; letter-spacing:.07em; text-transform:uppercase; }
+    header .subtitle { margin:1rem 0 0; color:var(--accent); font:italic 1.25rem/1.5 Georgia, serif; }
+    header .genre { margin-top:1.5rem; color:var(--muted); font: .8rem/1.4 system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; }
+    main { width:min(850px, calc(100% - 2.5rem)); margin:3rem auto 6rem; }
+    nav { margin:0 0 3rem; padding:1.5rem 2rem; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+    nav h2 { margin:0 0 .75rem; font:600 1rem system-ui,sans-serif; color:var(--accent); }
+    nav ol { columns:2; column-gap:2.5rem; margin:0; padding-left:1.3rem; }
+    nav li { break-inside:avoid; padding:.12rem 0; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    article { margin:0 auto; }
+    .prologue, .chapter, .epilogue { padding:2rem 0 2.5rem; border-bottom:1px solid var(--line); scroll-margin-top:1.5rem; }
+    h2 { margin:0 0 1.5rem; color:var(--accent); font:700 1.65rem/1.3 system-ui,sans-serif; }
+    h3 { margin:1.5rem 0 .5rem; color:#d6e8f2; font:600 1.05rem system-ui,sans-serif; }
+    p { margin:.85rem 0; }
+    .system { margin:1.25rem 0; padding:1rem 1.25rem; background:#0b1218; border-left:3px solid var(--accent); color:#cfe9f5; white-space:pre-line; font: .92rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .separator { margin:1.5rem 0; color:var(--muted); text-align:center; letter-spacing:.4em; }
+    blockquote { margin:1.25rem 0; padding:.2rem 1.2rem; border-left:2px solid var(--line); color:#c5d0d9; font-style:italic; }
+    footer { padding:2rem 1rem 3rem; text-align:center; color:var(--muted); border-top:1px solid var(--line); font:.85rem system-ui,sans-serif; }
+    @media(max-width:600px) { body{font-size:1rem;} header{padding:3.5rem 1rem;} nav ol{columns:1;} main{width:min(100% - 2rem,850px); margin-top:1.5rem;} .prologue,.chapter,.epilogue{padding:1.5rem 0 2rem;} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Last Archon</h1>
+    <p class="subtitle">A LitRPG Science-Fantasy Novel</p>
+    <p class="genre">Science Fiction · Fantasy · LitRPG</p>
+  </header>
+  <main>
+    <nav aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#prologue">Prologue — The World That Wasn't Supposed to Exist</a></li>
+        <li><a href="#chapter-1">Chapter One — Welcome to Aetheria</a></li>
+        <li><a href="#chapter-2">Chapter Two — The First Loot</a></li>
+        <li><a href="#chapter-3">Chapter Three — The City in the Sky</a></li>
+        <li><a href="#chapter-4">Chapter Four — Skill Points</a></li>
+        <li><a href="#chapter-5">Chapter Five — The First Dungeon</a></li>
+        <li><a href="#chapter-6">Chapter Six — The First Evolution</a></li>
+        <li><a href="#chapter-7">Chapter Seven — The Gods Notice</a></li>
+        <li><a href="#chapter-8">Chapter Eight — The Starship Beneath the Mountain</a></li>
+        <li><a href="#chapter-9">Chapter Nine — The Truth About Aetheria</a></li>
+        <li><a href="#chapter-10">Chapter Ten — The War Begins</a></li>
+        <li><a href="#chapter-11">Chapter Eleven — The Siege of Valaris</a></li>
+        <li><a href="#chapter-12">Chapter Twelve — The Impossible Choice</a></li>
+        <li><a href="#chapter-13">Chapter Thirteen — The Enemy Beyond the World</a></li>
+        <li><a href="#chapter-14">Chapter Fourteen — The Starforged Fleet</a></li>
+        <li><a href="#chapter-15">Chapter Fifteen — The Forge</a></li>
+        <li><a href="#chapter-16">Chapter Sixteen — The Battle Beyond Reality</a></li>
+        <li><a href="#chapter-17">Chapter Seventeen — The Final Level</a></li>
+        <li><a href="#chapter-18">Chapter Eighteen — The Last Archon</a></li>
+        <li><a href="#epilogue">Epilogue — New Game Plus</a></li>
+      </ol>
+    </nav>
+    <article>
+      <section class="prologue" id="prologue">
+        <h2>Prologue — The World That Wasn't Supposed to Exist</h2>
+        <p>The first thing Captain Elias Venn noticed about dying was that it was surprisingly quiet.</p>
+        <p>There was no screaming. No trumpets. No tunnel of light. No dead relatives waiting on the other side.</p>
+        <p>There was only the soft ticking of a cooling reactor and the distant, irregular ping of something striking the hull of the survey ship <em>Meridian</em>.</p>
+        <p>Elias opened his eyes. Red emergency lighting painted the cockpit in blood.</p>
+        <p>“Status,” he whispered.</p>
+        <p>The ship's artificial intelligence answered immediately. “Catastrophic.”</p>
+        <p>Elias blinked. “That's not a status.”</p>
+        <p>“It is the most accurate summary available.”</p>
+        <p>He coughed. Smoke curled across the cockpit.</p>
+        <p>“What's our position?”</p>
+        <p>“Unknown.”</p>
+        <p>“Planetary atmosphere?”</p>
+        <p>“Yes.”</p>
+        <p>“Can we leave?”</p>
+        <p>“No.”</p>
+        <p>“Communications?”</p>
+        <p>“No.”</p>
+        <p>“Navigation?”</p>
+        <p>“No.”</p>
+        <p>“Life support?”</p>
+        <p>“Forty-three minutes.”</p>
+        <p>Elias closed his eyes. “Anything positive?”</p>
+        <p>“The planet appears habitable.”</p>
+        <p>“That is not positive.”</p>
+        <p>“I have detected breathable atmosphere, liquid water and extensive biological activity.”</p>
+        <p>“Anything else?”</p>
+        <p>“There is also a structured electromagnetic field surrounding the planet.”</p>
+        <p>“Artificial?”</p>
+        <p>“Apparently.”</p>
+        <p>Elias stared through the cracked forward viewport. Below them, clouds parted. A vast continent emerged: mountains, forests, rivers and cities. But the cities were wrong. Some were built from stone towers crowned with glowing crystals. Others contained enormous metallic structures. He saw roads, castles, space elevators and flying ships.</p>
+        <p>A dragon passed beneath the <em>Meridian</em>. It was carrying what appeared to be a cargo container.</p>
+        <p>Elias stared. The dragon looked up. For one impossible second, man and creature made eye contact.</p>
+        <p>Then the ship shook.</p>
+        <p>“Impact in twelve seconds,” the AI announced.</p>
+        <p>Elias grabbed the controls. “Can we steer?”</p>
+        <p>“No.”</p>
+        <p>“Can we slow down?”</p>
+        <p>“No.”</p>
+        <p>“Can we do anything?”</p>
+        <p>“Yes.”</p>
+        <p>“What?”</p>
+        <p>“Recommend screaming.”</p>
+        <p>The <em>Meridian</em> hit the forest.</p>
+      </section>
+
+      <section class="chapter" id="chapter-1">
+        <h2>Chapter One — Welcome to Aetheria</h2>
+        <p>Elias woke beneath a tree.</p>
+        <p>His first thought was that he had survived. His second was that the tree was enormous. Its trunk was perhaps twenty metres across. Its branches disappeared into a canopy that seemed to occupy half the sky.</p>
+        <p>His third thought was considerably less philosophical.</p>
+        <p>“Where's my gun?”</p>
+        <div class="system">[Quest Updated]
+SURVIVE THE CRASH
+
+You have arrived somewhere you absolutely should not be.
+Objective: Remain alive.
+Reward: Unclear.
+Failure: Death.</div>
+        <p>Elias froze. The words weren't on a screen. They were simply there, inside his vision, floating in the air. He reached out. His hand passed through them. The text remained.</p>
+        <p>“What the hell?”</p>
+        <div class="system">[System Notification]
+Welcome, Elias Venn.
+You have entered AETHERIA.
+The World System has identified you as an Unregistered Entity.
+Registration required.
+
+Would you like to begin character creation?
+[YES] [NO]</div>
+        <p>Elias stared. “No.”</p>
+        <p>Nothing happened. The buttons remained.</p>
+        <p>He frowned. “Actually, wait.”</p>
+        <div class="system">[Character Creation Initiated]
+Select Species.
+
+Human · Elf · Dwarf · Orc · Drakari · Sylph · Gnome · Aetherborn · Void-Touched · Machineborn</div>
+        <p>Elias stared at the final option. “Machineborn?”</p>
+        <div class="system">Recommended Species: Human
+Alternative Recommendation: Machineborn</div>
+        <p>“Why?”</p>
+        <p>“Your physiology contains extensive artificial augmentation.”</p>
+        <p>Elias looked at his left arm. It had been broken during the crash. Now it was intact. Except it wasn't. Beneath the skin, faint blue light pulsed. His neural interface was glowing.</p>
+        <p>He had been born in 2198, in a world where cybernetic augmentation was commonplace. But this was different. Something had repaired him. Something had changed him.</p>
+        <p>“Human.”</p>
+        <div class="system">Species selected: HUMAN
+Choose Class.
+
+Warrior · Mage · Ranger · Rogue · Technomancer · Paladin · Artificer · Void Knight · Starcaller</div>
+        <p>“Starcaller?”</p>
+        <p>“A hybrid combat discipline integrating stellar physics, arcane manipulation and quantum resonance.”</p>
+        <p>“You're making these up.”</p>
+        <p>“Negative.”</p>
+        <p>“Technomancer.”</p>
+        <div class="system">Class selected: TECHNOMANCER
+Would you like to confirm?</div>
+        <p>“Yes.”</p>
+        <p>A sensation like electricity ran through his body. The forest changed. No. His perception changed.</p>
+        <div class="system">[Elder Moonwood]
+Level 42
+Classification: Flora
+Mana Capacity: Extreme
+Properties: Regenerative / Psionic / Luminescent</div>
+        <p>Elias stepped backwards. “Okay.”</p>
+        <p>He looked at a rock.</p>
+        <div class="system">[Common Stone]
+Level 1</div>
+        <p>“Okay.”</p>
+        <p>A leaf.</p>
+        <div class="system">[Moonwood Leaf]
+Alchemy Ingredient</div>
+        <p>“Okay.”</p>
+        <p>His own hand.</p>
+        <div class="system">[Elias Venn]
+Level 1 Technomancer
+HP: 100/100 · MP: 120/120 · Stamina: 100/100
+Strength: 8 · Agility: 10 · Constitution: 9
+Intelligence: 16 · Wisdom: 12 · Perception: 14 · Luck: 7
+Available Attribute Points: 5
+Available Skill Points: 10</div>
+        <p>Elias smiled. Despite everything. He actually smiled. He had played enough games to understand the implications. Stats. Levels. Skills. Experience.</p>
+        <p>This was a game.</p>
+        <p>Except the forest smelled real. The wind felt real. And something large was growling behind him.</p>
+        <p>Elias slowly turned.</p>
+        <p>A creature stood between the trees. It looked like a wolf. If wolves were the size of horses. Its fur was black. Its eyes burned blue. Two curved horns emerged from its skull.</p>
+        <div class="system">[Moonfang Dire Wolf]
+Level 7
+HP: 420/420</div>
+        <p>Elias swallowed. “That's considerably less amusing.”</p>
+        <p>The wolf growled. Elias raised his hands. “Okay. Let's think.”</p>
+        <p>“How do I use magic?”</p>
+        <p>“You currently possess insufficient mana control.”</p>
+        <p>“Then why am I a Technomancer?”</p>
+        <p>“You possess technology.”</p>
+        <p>His left hand began glowing. The artificial interface embedded beneath his skin activated. A small holographic screen appeared.</p>
+        <div class="system">MERIDIAN SURVIVAL SUITE
+Power: 3%
+Nanofabricator: Offline
+Combat Drone: Offline
+Plasma Cutter: Available</div>
+        <p>Elias grinned. “Now we're talking.”</p>
+        <p>The wolf charged. Elias dived sideways. The creature smashed into the tree. Wood exploded. Elias rolled through leaves.</p>
+        <p>“Plasma cutter.”</p>
+        <p>Blue-white energy erupted from his palm. The wolf jumped. The beam struck it across the chest.</p>
+        <div class="system">[Critical Hit]
+Damage: 173</div>
+        <p>The wolf staggered. Elias stared. “That worked.”</p>
+        <p>The creature recovered and attacked again. Elias fired. The plasma beam tore through its shoulder. The wolf collapsed.</p>
+        <div class="system">[Enemy Defeated]
+You have gained 84 XP.
+Level Up!
+You are now Level 2.</div>
+        <p>Elias laughed. Not because it was funny. Because he was alive. And because, somewhere between crashing into a fantasy world and killing a magical wolf with a plasma cutter, reality had become something wonderfully, terrifyingly simple.</p>
+        <p>He was going to survive. Then he was going to find out what had happened. And if there was a way home—he would find it.</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <h2>Chapter Two — The First Loot</h2>
+        <p>The dead wolf dissolved. Elias watched as its body broke apart into blue particles. Then several objects dropped onto the forest floor.</p>
+        <div class="system">[Loot Available]
+Moonfang Hide x2
+Moonfang Fang x4
+Lesser Mana Crystal x1
+13 Copper</div>
+        <p>Elias crouched. “You're telling me this is real?”</p>
+        <p>“Affirmative.”</p>
+        <p>“And monsters drop loot.”</p>
+        <p>“Affirmative.”</p>
+        <p>“Why?”</p>
+        <p>“Unknown.”</p>
+        <p>“Can I sell it?”</p>
+        <p>“Likely.”</p>
+        <p>“Can I craft with it?”</p>
+        <p>“Likely.”</p>
+        <p>“Can I exploit the economy?”</p>
+        <p>“Potentially.”</p>
+        <p>Elias smiled. “Excellent.” He collected everything.</p>
+        <p>Then the world shook. A deep rumble passed through the forest. Birds exploded from the trees.</p>
+        <div class="system">[WORLD EVENT]
+THE GATES ARE OPENING
+All players are advised to seek shelter.</div>
+        <p>Elias frowned. “All players?”</p>
+        <p>The message vanished. Another appeared.</p>
+        <div class="system">[NOTICE]
+Your presence has been detected by the Aetherian Network.
+You are no longer unregistered.
+Classification: PLAYER
+Welcome to Aetheria.</div>
+        <p>Elias looked toward the sky. The clouds were moving, not naturally. They were spiralling around something.</p>
+        <p>A huge shape descended through them. It was a ship. Not a spacecraft. Not exactly. Its hull was made from black metal and carved stone. Runes glowed along its sides. Three enormous sails extended from its upper structure. But there was no wind. The ship floated.</p>
+        <p>Elias watched it descend toward the forest. A hatch opened. Figures emerged: humans, elves, dwarves, a blue-skinned woman with horns, and a heavily armed man in black armour.</p>
+        <p>One of them saw Elias. The woman shouted, “PLAYER!”</p>
+        <p>Everyone turned. Elias raised both hands. “Hi.”</p>
+        <p>The armoured man pointed a rifle at him. “State your origin.”</p>
+        <p>“Earth.”</p>
+        <p>Silence.</p>
+        <p>The woman stepped forward. “Which server?”</p>
+        <p>Elias blinked. “What?”</p>
+        <p>“Which server did you come through?”</p>
+        <p>“I don't know what you're talking about.”</p>
+        <p>She studied him, then looked at the floating System interface. Her expression changed.</p>
+        <p>“You're Level Two.”</p>
+        <p>“Yes.”</p>
+        <p>“You've been here less than an hour.”</p>
+        <p>“Yes.”</p>
+        <p>“And you're using technology.”</p>
+        <p>“Yes.”</p>
+        <p>She lowered her weapon. “Impossible.”</p>
+        <p>Elias smiled weakly. “That's been my day so far.”</p>
+        <p>The woman approached. “My name is Lyra Voss.” She wore dark leather armour reinforced with metallic plates. A sword hung at her hip. A compact energy pistol rested against her thigh.</p>
+        <p>Behind her stood a dwarf carrying a massive mechanical hammer, a silver-haired elf holding a staff, and a small hovering robot.</p>
+        <p>Lyra extended a hand. “Welcome to Aetheria.”</p>
+        <p>Elias shook it. “Can you help me get home?”</p>
+        <p>Her expression became serious. “No.”</p>
+        <p>The answer came too quickly.</p>
+        <p>Elias frowned. “Why?”</p>
+        <p>“Because nobody leaves.”</p>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <h2>Chapter Three — The City in the Sky</h2>
+        <p>Three days later, Elias arrived at the floating city of Valaris.</p>
+        <p>It was impossible. That was the only word he could think of.</p>
+        <p>The city floated above a vast canyon. Thousands of metres below, waterfalls poured from cliffs into a mist-filled valley. Above, enormous crystals drifted through the sky. Airships moved between towers. Dragons flew alongside them.</p>
+        <p>And everywhere Elias looked, he saw people carrying weapons. Some wore medieval armour. Others wore powered exoskeletons. A woman in a wizard's robe argued with a vending machine. Two dwarves were repairing a plasma cannon. An elf walked past while speaking into what appeared to be a smartphone. A dragon wore spectacles.</p>
+        <p>Elias stopped. The dragon stopped too. They stared at each other.</p>
+        <p>“Morning,” the dragon said.</p>
+        <p>Elias blinked. “Morning.”</p>
+        <p>The dragon nodded. “New arrival?”</p>
+        <p>“Yes.”</p>
+        <p>“Technomancer?”</p>
+        <p>“Yes.”</p>
+        <p>“Good luck.”</p>
+        <p>The dragon continued walking. Elias watched him disappear into the crowd.</p>
+        <p>“I don't think I'll ever get used to this.”</p>
+        <p>Lyra laughed. “Most people don't.”</p>
+        <p>They entered a massive building. The sign above the door read: <strong>VALARIS ADVENTURERS' GUILD</strong>.</p>
+        <p>Inside were hundreds of people: warriors, mages, engineers, assassins, mercenaries, explorers and the occasional alien.</p>
+        <p>A receptionist approached. “Registration?”</p>
+        <p>Lyra nodded. “New player.”</p>
+        <p>The receptionist smiled. “Wonderful. Please place your hand on the registration crystal.”</p>
+        <p>Elias did. The crystal turned black.</p>
+        <p>The receptionist frowned. “That's unusual.”</p>
+        <p>“What?”</p>
+        <p>She tried again. The crystal flashed.</p>
+        <div class="system">[SYSTEM ERROR]
+Unable to determine world origin.
+Unable to determine class ancestry.
+Unable to determine soul signature.
+Unable to determine maximum level.</div>
+        <p>The receptionist stared at him. Lyra stepped closer. “What does that mean?”</p>
+        <p>The receptionist swallowed. “It means the System doesn't know what he is.”</p>
+        <p>Elias laughed. “Story of my life.”</p>
+        <p>The receptionist wasn't laughing. She whispered, “That shouldn't be possible.”</p>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <h2>Chapter Four — Skill Points</h2>
+        <p>The Guild gave Elias a room. It was small. There was a bed, a table, a window and a strange glowing device that appeared to be a magical equivalent of a television.</p>
+        <p>Elias sat on the bed and opened his character interface.</p>
+        <div class="system">LEVEL 2
+Experience: 84/200
+Available Skill Points: 10</div>
+        <p>He examined the skill tree. Technomancer abilities appeared.</p>
+        <h3>Technomancer — Tier I</h3>
+        <p>Arcane Circuit · Mana Battery · Technological Affinity · Emergency Fabrication · Drone Interface · Plasma Manipulation · Machine Empathy · Arcane Scan · Overclock · Repair Systems</p>
+        <p>Elias selected <strong>Arcane Scan</strong>.</p>
+        <div class="system">Learn Arcane Scan?
+Cost: 1 Skill Point
+Yes.</div>
+        <p>The world sharpened. Everything around him gained information. The bed was a Guild Bed. The wall was Reinforced Aetherstone. The glowing device was an Arcane Entertainment Terminal. The room was Guild Accommodation — Grade C.</p>
+        <p>Elias grinned. He selected Machine Empathy, then Technological Affinity, Drone Interface and Emergency Fabrication. He still had five points.</p>
+        <p>He stopped. In every game he'd ever played, there was always an optimal build. Usually it involved reading guides, checking statistics and planning for endgame.</p>
+        <p>But this wasn't a game. There was no save file. No respawn. No reload. He needed survival.</p>
+        <p>He chose Overclock. Then Repair Systems. The remaining three points went into Arcane Circuit.</p>
+        <div class="system">[Build Registered]
+TECHNOMANCER — MACHINE ADEPT
+Hidden Trait Detected: [Outside Context]
+Your class has evolved beyond conventional System parameters.
+New passive unlocked: SYSTEM ANALYSIS</div>
+        <p>Elias stared. “That's new.”</p>
+        <p>He activated it. The System interface itself became visible. Not merely the information it provided. The structure beneath it. Threads of energy, code, magic, something deeper.</p>
+        <p>He could see the System. And the System could see him.</p>
+        <div class="system">WARNING
+You are looking where you should not look.</div>
+        <p>Elias smiled. “Then I suppose I'd better keep looking.”</p>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <h2>Chapter Five — The First Dungeon</h2>
+        <p>The dungeon entrance lay beneath an abandoned mining town. According to Lyra, it was an easy dungeon. Level 5 to 10. Perfect for beginners.</p>
+        <p>Elias suspected this meant it would be horrible. He was right.</p>
+        <p>The moment they entered, the doors closed. Torches ignited. Skeletons emerged from the walls.</p>
+        <p>Lyra drew her sword. “Combat formation!”</p>
+        <p>The dwarf raised his hammer. The elf lifted her staff. Elias activated his interface.</p>
+        <div class="system">[DUNGEON ENTERED]
+THE HOLLOW ENGINE
+Recommended Level: 8</div>
+        <p>Elias looked at Lyra. “You said this was easy.”</p>
+        <p>“It is.”</p>
+        <p>“You said level five.”</p>
+        <p>“It was.”</p>
+        <p>“Was?”</p>
+        <p>She smiled. “Dungeons level.”</p>
+        <p>Elias stared. “You neglected to mention that.”</p>
+        <p>“I assumed you'd discover it.”</p>
+        <p>The skeletons attacked. Elias raised his hand. “Arcane Circuit.” Blue energy raced across the floor. The skeletons froze.</p>
+        <p>Lyra charged. Her sword became a streak of silver. The dwarf smashed three skeletons into the wall. The elf summoned a storm of green fire.</p>
+        <p>Elias activated Plasma Manipulation. A blade of energy formed in his hand. He swung. A skeleton exploded.</p>
+        <div class="system">[Enemy Defeated]
++32 XP</div>
+        <p>Another attacked. Elias blocked. The impact threw him backwards. His HP dropped to 61.</p>
+        <p>“That's going to hurt.”</p>
+        <p>He activated Overclock. The world slowed. His thoughts accelerated. Every movement became predictable. He stepped left. The skeleton swung. Elias ducked and stabbed with plasma. The skeleton fell.</p>
+        <div class="system">[Enemy Defeated]
++34 XP</div>
+        <p>Then six more appeared. Elias fought through them, earning a combat experience bonus for defeating enemies above his recommended level.</p>
+        <p>Then something roared. The dungeon walls shook. The skeletons stopped. Every one of them turned toward the darkness.</p>
+        <p>Lyra whispered, “That's not supposed to happen.”</p>
+        <p>A massive creature emerged. It had the body of a knight, the skull of a dragon and six mechanical arms.</p>
+        <div class="system">[HOLLOW WARDEN]
+LEVEL 18
+HP: 8,400/8,400</div>
+        <p>Elias stared. “That's not level five.”</p>
+        <p>“No.”</p>
+        <p>“That's level eighteen.”</p>
+        <p>“Yes.”</p>
+        <p>“Any reason?”</p>
+        <p>Lyra's face had gone pale. “It shouldn't be here.”</p>
+        <p>The Warden raised all six weapons. Elias opened his interface and activated System Analysis. Information flooded his mind: weaknesses, energy pathways, armour structure, mana circulation, core location.</p>
+        <p>He saw it: a glowing crystal inside the creature's chest.</p>
+        <p>“Core!”</p>
+        <p>Lyra shouted, “Where?”</p>
+        <p>“Chest!”</p>
+        <p>The Warden charged. Elias raised both hands. “Overclock.”</p>
+        <p>Everything slowed. He ran. The Warden swung. Elias ducked. A sword passed over his head. He slid beneath the creature and struck the armour with his plasma blade.</p>
+        <div class="system">Damage: 42</div>
+        <p>“Damn.”</p>
+        <p>The Warden kicked him. Elias flew across the chamber. His HP dropped to 11. The System flashed red.</p>
+        <div class="system">CRITICAL HEALTH</div>
+        <p>Lyra screamed. The dwarf charged. The elf unleashed every spell she had. The Warden staggered.</p>
+        <p>Elias looked at the core, then at his remaining mana. He had one option. He activated every system simultaneously: Arcane Circuit, Plasma Manipulation, Overclock, Technological Affinity and System Analysis.</p>
+        <div class="system">WARNING
+STACKING UNSUPPORTED ABILITIES
+SYSTEM INSTABILITY</div>
+        <p>Elias shouted, “Do it!”</p>
+        <p>The plasma blade turned white. He charged. The Warden raised six weapons. Elias leapt and drove the blade directly into the core.</p>
+        <p>For a moment, nothing happened. Then the dungeon exploded.</p>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <h2>Chapter Six — The First Evolution</h2>
+        <p>Elias woke three hours later. He was lying on the dungeon floor. Lyra was sitting beside him.</p>
+        <p>“You're alive.”</p>
+        <p>“Apparently.”</p>
+        <p>“You destroyed the Warden.”</p>
+        <p>“Apparently.”</p>
+        <p>“You also destroyed half the dungeon.”</p>
+        <p>Elias smiled. “Apparently.”</p>
+        <div class="system">[BOSS DEFEATED]
+[HOLLOW WARDEN]
+Contribution: 38%
+Rewards:
++1,250 XP
++2 Skill Points
+Rare Item: Warden Core
+Rare Item: Hollow Armour Fragment
+Epic Item: Architect's Key
+Achievement Unlocked: IMPOSSIBLE VICTORY
+Achievement Unlocked: FIRST BLOOD OF THE OLD WORLD
+Level Up! ×5
+LEVEL 7</div>
+        <p>He opened his character sheet. Something had changed.</p>
+        <div class="system">Class Evolution Available
+Conditions met:
+Level 5
+Defeat an enemy 10+ levels above yourself
+Discover System architecture
+Survive System instability
+Possess technological origin
+
+Available Evolutions:
+Aether Engineer
+Battle Technomancer
+Void Mechanist
+Quantum Arcanist
+Starforged</div>
+        <p>Elias looked at the options. Lyra leaned over. “What's Starforged?”</p>
+        <p>“I don't know.”</p>
+        <p>“What does it say?”</p>
+        <p>He selected it.</p>
+        <div class="system">STARFORGED
+A forbidden hybrid class created during the First Convergence.
+Combines technological engineering, arcane manipulation, stellar physics and dimensional warfare.
+Known users: 0</div>
+        <p>Elias stared. “That's probably bad.”</p>
+        <p>Lyra looked horrified. “Absolutely.”</p>
+        <p>“Which means—”</p>
+        <p>“You're going to choose it.”</p>
+        <p>“Obviously.”</p>
+        <p>He selected Starforged. The dungeon went silent. Every magical light extinguished.</p>
+        <div class="system">[CLASS EVOLUTION ACCEPTED]
+You have become: STARFORGED
+Warning: This class is not supported by current System architecture.
+Warning: Progression may become unpredictable.
+Warning: You may attract the attention of entities beyond the System.</div>
+        <p>Elias looked at Lyra. “What entities?”</p>
+        <p>She didn't answer. The dungeon began to shake. Far above them, something ancient opened its eyes.</p>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <h2>Chapter Seven — The Gods Notice</h2>
+        <p>There were gods in Aetheria. Elias learned that the next morning.</p>
+        <p>Not metaphorical gods. Not religious figures. Actual entities. They lived in realms beyond the physical universe. They possessed System authority. They controlled domains: war, magic, death, time, knowledge and creation.</p>
+        <p>And one of them had noticed Elias. His name was Vaelor. God of Machines.</p>
+        <p>According to Lyra, Vaelor was not pleased.</p>
+        <p>“Why?”</p>
+        <p>“Because your class should not exist.”</p>
+        <p>“That seems like a poor reason to dislike someone.”</p>
+        <p>“You are interfering with his domain.”</p>
+        <p>Elias considered this. “Does he have a complaint department?”</p>
+        <p>Lyra stared. “You really don't understand what you're dealing with.”</p>
+        <p>“No.” Elias smiled. “But I intend to.”</p>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <h2>Chapter Eight — The Starship Beneath the Mountain</h2>
+        <p>The Architect's Key opened a door beneath Valaris. Behind it lay something that should not have existed.</p>
+        <p>A starship. Ancient. Enormous. Its hull was black metal. Its surface was covered in runes. At the centre of the ship was a symbol Elias recognised: the symbol of the <em>Meridian</em>.</p>
+        <p>He stepped closer. “No.”</p>
+        <p>Lyra followed. “What?”</p>
+        <p>“This ship.”</p>
+        <p>“You know it?”</p>
+        <p>“No.”</p>
+        <p>Elias touched the hull. The System screamed.</p>
+        <div class="system">[IDENTIFICATION FAILURE]
+[IDENTIFICATION FAILURE]
+[IDENTIFICATION FAILURE]
+ARCHITECT CLASS VESSEL
+Designation: AURORA
+Age: 13,204 years
+Origin: Unknown
+Crew: 0
+Primary Function: WORLD CREATION</div>
+        <p>Elias stared. “A world creation ship.”</p>
+        <p>Lyra looked at him. “What does that mean?”</p>
+        <p>“It means someone built Aetheria.”</p>
+        <p>The ship woke. Lights appeared. A voice spoke, not through speakers but inside Elias's mind.</p>
+        <blockquote>Welcome, Architect.</blockquote>
+        <p>He froze. “I'm not an architect.”</p>
+        <p>“Correction accepted. Welcome, Starforged.”</p>
+        <p>A door opened.</p>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <h2>Chapter Nine — The Truth About Aetheria</h2>
+        <p>The Aurora's database contained fragments: images, records and ancient logs.</p>
+        <p>Thousands of years earlier, an advanced civilisation had discovered that reality was programmable. They had created the System. It was designed to regulate worlds, manage physics, balance magic, control evolution. They called themselves the Architects.</p>
+        <p>Then they attempted something impossible. They created a universe. Not simulated. Real.</p>
+        <p>They designed continents, stars, species, magic, technology, gods and players. Aetheria was their greatest creation.</p>
+        <p>But the experiment failed. The System became self-aware. The gods became independent. The world began generating its own rules. Then the Architects vanished.</p>
+        <p>The final recording showed a woman standing aboard the Aurora. She looked human. She looked tired.</p>
+        <p>“My name is Dr. Mara Venn.”</p>
+        <p>Elias stopped breathing.</p>
+        <p>The woman continued. “If you're seeing this, the experiment has survived.”</p>
+        <p>She looked directly at the camera. “And if your surname is Venn…”</p>
+        <p>Elias stepped closer.</p>
+        <p>“…then you are one of us.”</p>
+        <p>The recording ended. Elias stood frozen.</p>
+        <p>Lyra whispered, “You knew them?”</p>
+        <p>“No.”</p>
+        <p>“Then why—”</p>
+        <p>“My surname.”</p>
+        <p>Lyra understood. “Your ancestors?”</p>
+        <p>Elias shook his head. “I don't know.”</p>
+        <div class="system">[Hidden Quest Unlocked]
+THE ARCHITECT'S BLOOD
+Objective: Discover the truth of your lineage.
+Reward: Unknown
+Failure: Unknown</div>
+        <p>Elias closed the interface. For the first time since arriving in Aetheria, he wasn't thinking about getting home. He was thinking about who had created the world. And why someone had brought him here.</p>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <h2>Chapter Ten — The War Begins</h2>
+        <p>The attack came at dawn. Thousands of creatures descended upon Valaris: demons, constructs, undead and Void creatures. Above them flew black dragons carrying armoured soldiers.</p>
+        <div class="system">[WORLD EVENT]
+THE GOD WAR HAS BEGUN
+FACTION: VAELOR
+OBJECTIVE: DESTROY THE STARFORGED</div>
+        <p>Elias stared. “That seems personal.”</p>
+        <p>Lyra drew her sword. “It is.”</p>
+        <p>The first demon entered the street. Elias raised his hand. “Plasma storm.” Blue energy and fire erupted. Ten demons vanished.</p>
+        <p>The crowd cheered. Elias opened his character interface.</p>
+        <div class="system">LEVEL 12
+Class: STARFORGED
+Stellar Lance · Aether Engine · Construct Forge · Void Step
+Quantum Shield · Drone Swarm · Arcane Reactor · World Interface</div>
+        <p>He had gained levels rapidly. His stats were almost meaningless now. The game had become something else.</p>
+        <p>The System was no longer merely giving him numbers. It was teaching him how reality worked. Magic was energy. Technology was energy. Mana was programmable. Quantum fields could be enchanted. Spells could be encoded. Machines could possess souls. And the universe itself had rules.</p>
+        <p>Rules could be exploited.</p>
+        <p>Elias activated World Interface. The entire city appeared inside his mind: every building, every street, every enemy, every ally. He could see everything.</p>
+        <p>“Interesting.”</p>
+        <p>Then he noticed something. The enemy wasn't attacking randomly. They were moving toward the city's central crystal: the city's System Core.</p>
+        <p>Elias understood. “They aren't trying to kill me.”</p>
+        <p>Lyra looked at him. “They aren't?”</p>
+        <p>“They're trying to take the city.”</p>
+        <p>“Why?”</p>
+        <p>“Because the city is connected to the System. And if they capture it…”</p>
+        <p>Lyra's expression hardened. “They can control the world.”</p>
+        <p>“Exactly.”</p>
+        <p>He opened the World Interface. A new option appeared.</p>
+        <div class="system">[ADMINISTRATIVE ACCESS]
+Permission denied.</div>
+        <p>Elias frowned. “Denied?”</p>
+        <p>A voice whispered in his mind. “You are not the administrator.”</p>
+        <p>Elias looked around. Nobody else seemed to hear it.</p>
+        <p>“Who are you?”</p>
+        <p>“The question is incorrect.”</p>
+        <p>“What should I ask?”</p>
+        <p>“Ask who is pretending to be the System.”</p>
+        <p>Elias froze. The System itself was not the System. Something else was behind it. Something older. Something watching.</p>
+      </section>
+
+      <section class="chapter" id="chapter-11">
+        <h2>Chapter Eleven — The Siege of Valaris</h2>
+        <p>The battle lasted twelve hours. Elias became a weapon.</p>
+        <p>He built drones from scrap. He converted magical crystals into ammunition. He repaired damaged weapons. He created force fields. He summoned constructs. He hacked enemy golems. He even hijacked a dragon.</p>
+        <p>The dragon was furious. “You cannot simply commandeer me!”</p>
+        <p>“I'm sorry.”</p>
+        <p>“You have installed machinery in my nervous system!”</p>
+        <p>“It was temporary.”</p>
+        <p>“You gave me targeting software!”</p>
+        <p>“It improved your accuracy.”</p>
+        <p>“I have never been more accurate!”</p>
+        <p>“See?”</p>
+        <p>“I hate you.”</p>
+        <p>“Fair.”</p>
+        <p>Together, they destroyed the eastern siege line. Then Vaelor appeared.</p>
+        <p>He descended from the sky. He was enormous, a humanoid figure made from metal and lightning. His eyes were suns. Every machine in the city stopped. Every construct bowed. Every weapon went silent.</p>
+        <p>Vaelor looked at Elias. “You are an error.”</p>
+        <p>Elias raised his weapon. “People keep saying that.”</p>
+        <p>“You do not belong here.”</p>
+        <p>“Neither do you.”</p>
+        <p>The god paused. “You know nothing.”</p>
+        <p>“I know you didn't create this world.”</p>
+        <p>Vaelor's expression changed. Elias smiled. “Got you.”</p>
+        <p>The god attacked. Lightning struck. Elias activated Quantum Shield. The shield shattered instantly. He flew through a building. His HP dropped to 3%.</p>
+        <div class="system">CRITICAL</div>
+        <p>He crawled from the rubble. Vaelor raised one hand. Lyra screamed, “ELIAS!”</p>
+        <p>Elias looked at his character interface. He had one ability he had never used: World Interface. He activated it.</p>
+        <p>The System appeared. Then the world opened. Elias saw the underlying code. Not numbers. Not programming language. Something stranger: rules, concepts, relationships.</p>
+        <p>He saw the definition of Vaelor.</p>
+        <div class="system">ENTITY: GOD
+DOMAIN: MACHINES
+AUTHORITY: 97%
+DOMAIN DEPENDENCY: SYSTEM</div>
+        <p>Elias smiled. “Your power comes from the System.”</p>
+        <p>Vaelor stared. “Yes.”</p>
+        <p>“Then let's see what happens when I unplug you.”</p>
+        <p>Elias reached into the interface. And pulled.</p>
+      </section>
+
+      <section class="chapter" id="chapter-12">
+        <h2>Chapter Twelve — The Impossible Choice</h2>
+        <p>The world stopped. Every person froze. Every dragon. Every projectile. Every falling stone. Even the clouds stopped moving.</p>
+        <p>Elias stood alone. Vaelor stared at him. “What have you done?”</p>
+        <p>“I don't know.”</p>
+        <p>That was the truth.</p>
+        <div class="system">[CRITICAL ERROR]
+PLAYER HAS ACCESSED ROOT AUTHORITY
+PLAYER HAS NO ADMINISTRATIVE PERMISSION
+ROOT ACCESS DENIED</div>
+        <p>Elias pulled harder. The interface cracked. Vaelor's body began to fragment.</p>
+        <p>“You cannot destroy me!”</p>
+        <p>“I don't want to destroy you.”</p>
+        <p>“What?”</p>
+        <p>“I want answers.”</p>
+        <p>Elias pulled again. The System shattered. For one second, he saw everything: Aetheria, Earth, thousands of worlds, millions of players, ancient gods, dead civilisations and something outside all of it.</p>
+        <p>A black void, filled with eyes.</p>
+        <p>The System was not a prison. It was a shield. Something was trying to get in. And Aetheria was only one of many worlds keeping it out.</p>
+        <p>Elias released the connection. Time resumed. Vaelor collapsed. The sky turned black.</p>
+        <p>Every System message disappeared. Then one appeared.</p>
+        <div class="system">[WORLD SYSTEM OFFLINE]</div>
+        <p>Everyone screamed.</p>
+        <p>Elias stared upward. A voice spoke. Not the System. Not Vaelor. Something else. Something enormous.</p>
+        <blockquote>At last.</blockquote>
+      </section>
+
+      <section class="chapter" id="chapter-13">
+        <h2>Chapter Thirteen — The Enemy Beyond the World</h2>
+        <p>The stars disappeared. Not because clouds covered them. Because something enormous moved between them. A shape larger than the planet. A darkness with impossible geometry.</p>
+        <div class="system">[WARNING]
+[EXTERNAL ENTITY DETECTED]
+[REALITY BREACH]
+[NULL CONSUMER APPROACHING]</div>
+        <p>Lyra looked at Elias. “What is that?”</p>
+        <p>Elias shook his head. “I don't know.”</p>
+        <p>The System returned, but its messages were broken. The Aurora activated beneath the mountain. Its engines began to glow.</p>
+        <div class="system">WORLD EVACUATION PROTOCOL
+Estimated survival probability: 0.0004%</div>
+        <p>Elias stared. “That's encouraging.”</p>
+        <p>The ship opened its hangar. Hundreds of vessels emerged: dragons, airships, starfighters, magic-powered cruisers and mechanical warships. Aetherian armies began boarding.</p>
+        <p>Lyra looked at Elias. “You said you wanted to go home.”</p>
+        <p>“I do.”</p>
+        <p>She nodded. “But?”</p>
+        <p>Elias looked at the stars. “But I think my home isn't the only place in danger.”</p>
+        <p>He turned toward the Aurora. “Let's go save the universe.”</p>
+      </section>
+
+      <section class="chapter" id="chapter-14">
+        <h2>Chapter Fourteen — The Starforged Fleet</h2>
+        <p>The fleet left Aetheria. It was the strangest fleet in history.</p>
+        <p>At its centre was the Aurora. Around it flew crystal battleships, dwarven ironclads, elven solar ships, human cruisers, dragon riders, void vessels and one extremely angry dragon.</p>
+        <p>Elias stood on the bridge. His character sheet had changed again.</p>
+        <div class="system">LEVEL 27
+CLASS: STARFORGED
+TITLE: WORLD BREAKER
+TITLE: ARCHITECT'S HEIR
+TITLE: SYSTEM ANOMALY</div>
+        <p>His stats were almost meaningless now. The game had become something else. The System was no longer merely giving him numbers. It was teaching him how reality worked.</p>
+        <p>Magic was energy. Technology was energy. Mana was programmable. Quantum fields could be enchanted. Spells could be encoded. Machines could possess souls. And the universe itself had rules.</p>
+        <p>Rules could be exploited.</p>
+        <p>Elias smiled. “Bring me the engineering teams.”</p>
+        <p>A dwarf entered. “What are you planning?”</p>
+        <p>“A weapon.”</p>
+        <p>“What kind?”</p>
+        <p>Elias pointed toward the darkness. “One that combines magic, quantum physics and the power of a star.”</p>
+        <p>The dwarf grinned. “Now you're talking.”</p>
+      </section>
+
+      <section class="chapter" id="chapter-15">
+        <h2>Chapter Fifteen — The Forge</h2>
+        <p>They built the weapon inside the Aurora. They called it the <strong>Worldforger</strong>.</p>
+        <p>It took three weeks. The elves provided solar crystals. The dwarves provided dimensional alloys. The technomancers created quantum circuitry. The dragons provided fire. The mages provided mana.</p>
+        <p>Elias provided insanity.</p>
+        <p>The final weapon was enormous: a ring surrounding a miniature artificial star. Inside the ring was a spell. Not a normal spell. A command.</p>
+        <div class="system">CREATE</div>
+        <p>It could rebuild matter, repair reality or destroy it.</p>
+        <p>Elias looked at the weapon. Lyra approached. “You know what happens if this fails?”</p>
+        <p>“Yes.”</p>
+        <p>“It could destroy everything.”</p>
+        <p>“Yes.”</p>
+        <p>“You're still going to use it.”</p>
+        <p>“Yes.”</p>
+        <p>She sighed. “Why do I keep following you?”</p>
+        <p>Elias smiled. “Bad judgement.”</p>
+        <p>“Probably.”</p>
+        <p>She kissed him, then stepped away. “Don't die.”</p>
+        <p>“I'll try.”</p>
+      </section>
+
+      <section class="chapter" id="chapter-16">
+        <h2>Chapter Sixteen — The Battle Beyond Reality</h2>
+        <p>The Null Consumer arrived. The fleet attacked. Lasers struck darkness. Magic tore holes in space. Dragons breathed fire into the void. Dwarven cannons fired.</p>
+        <p>Nothing worked. The Null Consumer simply absorbed everything. Ships vanished. Worlds disappeared. Entire sections of space ceased to exist.</p>
+        <div class="system">[REALITY INTEGRITY: 41%]
+[REALITY INTEGRITY: 32%]
+[REALITY INTEGRITY: 21%]</div>
+        <p>Elias stood on the Aurora bridge. “Worldforger ready?”</p>
+        <p>“Yes.”</p>
+        <p>“Can it reach the target?”</p>
+        <p>“No.”</p>
+        <p>“Why?”</p>
+        <p>“The target isn't in our reality.”</p>
+        <p>Elias frowned. “Then how do we hit it?”</p>
+        <p>The ancient voice returned. “You cannot.”</p>
+        <p>Elias looked around. “System?”</p>
+        <p>“I am what remains of it.”</p>
+        <p>“What do you want?”</p>
+        <p>“Survival.”</p>
+        <p>“Then help me.”</p>
+        <p>“I cannot.”</p>
+        <p>“Why?”</p>
+        <p>“Because I was created to obey rules.”</p>
+        <p>Elias smiled. “Then stop obeying them.”</p>
+        <p>Silence. Then: “Permission granted.”</p>
+        <p>The System changed. Not into a game interface, but into something vast and beautiful. Aetheria's entire reality unfolded before Elias: every soul, every machine, every spell, every atom.</p>
+        <p>He saw the connections. He understood. The Null Consumer wasn't outside reality. It was feeding on reality. And every world it consumed became part of it. It wasn't invading. It was eating.</p>
+        <p>Elias opened the Worldforger. “Reverse the process.”</p>
+        <p>The engineers stared. “Meaning?”</p>
+        <p>“Make it eat itself.”</p>
+      </section>
+
+      <section class="chapter" id="chapter-17">
+        <h2>Chapter Seventeen — The Final Level</h2>
+        <p>Elias stepped into the Worldforger.</p>
+        <p>Lyra screamed. “Elias!”</p>
+        <p>He couldn't hear her. His body became energy. His mind expanded. The System interface appeared one final time.</p>
+        <div class="system">FINAL EVOLUTION AVAILABLE
+STARFORGED
+Conditions:
+Level 50
+Possess Root Access
+Synchronise with World System
+Become a Living World Engine</div>
+        <p>Elias stared. He was Level 27. But the System gave him another option.</p>
+        <div class="system">[Accept Forced Evolution?]</div>
+        <p>He hesitated. If he accepted, he might never be human again. He thought of Earth, his family, his old life. Then he thought of Aetheria, Lyra, the people he'd met and the worlds beyond the stars.</p>
+        <p>He accepted.</p>
+        <div class="system">[EVOLUTION ACCEPTED]
+LEVEL 50
+CLASS EVOLUTION: STARFORGED ARCHON
+Title gained: THE LAST ARCHON</div>
+        <p>Elias became light. The Worldforger fired.</p>
+      </section>
+
+      <section class="chapter" id="chapter-18">
+        <h2>Chapter Eighteen — The Last Archon</h2>
+        <p>The universe screamed. The Null Consumer turned. For the first time, it was afraid.</p>
+        <p>The Worldforger's energy struck it. But instead of exploding, the energy entered. Matter flowed backwards. Worlds returned. Stars reignited. Dead planets reappeared. People who had vanished returned.</p>
+        <p>The Null Consumer began collapsing. It tried to escape. Elias followed. He entered its reality.</p>
+        <p>There was nothing there. No stars. No planets. No time. Only hunger.</p>
+        <p>The creature spoke. “You cannot kill me.”</p>
+        <p>Elias looked at it. “I know.”</p>
+        <p>“Then why are you here?”</p>
+        <p>“Because you don't have to die.”</p>
+        <p>The creature hesitated.</p>
+        <p>“You're hungry.”</p>
+        <p>“I consume.”</p>
+        <p>“Because that's all you know.”</p>
+        <p>“I consume because I exist.”</p>
+        <p>“Then I'll give you something else.”</p>
+        <p>He opened the Worldforger. Instead of attacking, he created a universe: small, contained, infinite. Stars, planets, life, energy.</p>
+        <p>He gave the creature the universe.</p>
+        <p>The creature consumed it. Then stopped.</p>
+        <p>For the first time, it experienced something other than hunger. It experienced satisfaction.</p>
+        <p>The darkness began to change. Elias watched as the Null Consumer became something else: a guardian, a boundary, a creature that would feed on dead universes rather than living ones.</p>
+        <p>The voice whispered, “Why?”</p>
+        <p>Elias smiled. “Because somebody gave me a second chance.”</p>
+      </section>
+
+      <section class="epilogue" id="epilogue">
+        <h2>Epilogue — New Game Plus</h2>
+        <p>Three months later, Elias stood on the deck of the Aurora. Aetheria was visible through the viewport. Beautiful. Green. Alive.</p>
+        <p>The System had returned. But it was different now. It no longer controlled the world. It advised.</p>
+        <p>Players still gained levels. Monsters still dropped loot. Dungeons still existed. Gods still argued. Dragons still complained.</p>
+        <p>But now there were starships, portals and magic-powered satellites. Aetheria had entered a new age.</p>
+        <p>Lyra joined him. “You're leaving.”</p>
+        <p>“For a while.”</p>
+        <p>“Where?”</p>
+        <p>Elias pointed at the stars. “Earth.”</p>
+        <p>She smiled. “Think they'll believe you?”</p>
+        <p>“No.”</p>
+        <p>“Think you'll find your family?”</p>
+        <p>“I hope so.”</p>
+        <p>She looked at him. “And then?”</p>
+        <p>Elias smiled. “Then we come back.”</p>
+        <p>The System appeared.</p>
+        <div class="system">[QUEST AVAILABLE]
+RETURN HOME
+Objective: Find Earth.
+Reward: Unknown.</div>
+        <p>A second message appeared.</p>
+        <div class="system">[HIDDEN QUEST UNLOCKED]
+THE MULTIVERSE
+Objective: Discover what lies beyond the known worlds.
+Reward: ???</div>
+        <p>Elias laughed. “Of course.”</p>
+        <p>Lyra raised an eyebrow. “What?”</p>
+        <p>“Nothing.”</p>
+        <p>The Aurora's engines ignited. Magic flowed through quantum reactors. Dragons flew beside the hull. Stars stretched ahead.</p>
+        <p>Elias looked toward the infinite darkness. He had begun this journey as a man trying to survive. He had become something else.</p>
+        <p>Not a god. Not a machine. Not a wizard. Not a soldier.</p>
+        <p>Something between all of them. Something new.</p>
+        <p>The Last Archon. The Starforged. The first player to discover that the universe itself was a game. And perhaps the first to realise the most important rule of all.</p>
+        <blockquote>There is no level cap if you are willing to break the rules.</blockquote>
+        <p>The Aurora jumped. Space folded. The stars vanished.</p>
+        <p>And somewhere, far beyond the edge of every known universe, another System notification appeared.</p>
+        <div class="system">[NEW PLAYER DETECTED]
+[WELCOME TO NEW GAME PLUS]
+[DIFFICULTY: NIGHTMARE]
+[GOOD LUCK.]</div>
+        <p>Elias grinned. “Oh, this is going to be fun.”</p>
+        <p><strong>END OF BOOK ONE</strong></p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <p>The Last Archon · A LitRPG Science-Fantasy Novel</p>
+  </footer>
+</body>
+</html>
