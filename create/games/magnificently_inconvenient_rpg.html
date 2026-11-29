@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Magnificently Inconvenient RPG</title>
+<style>
+:root{--bg:#10131b;--panel:#191e29;--panel2:#222938;--line:#394356;--text:#edf2f7;--muted:#9ca9bb;--accent:#62d6ff;--gold:#ffd166;--good:#72e39b;--bad:#ff7373}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#202a3b,#0d1016 65%);color:var(--text);font:15px/1.45 system-ui,Segoe UI,sans-serif}
+button,select,input{font:inherit}button{cursor:pointer;border:1px solid #4a5870;background:#293448;color:#fff;border-radius:8px;padding:8px 11px;transition:.15s}
+button:hover:not(:disabled){background:#36455e;transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1400px;margin:auto;padding:18px}.hero{padding:18px 20px;border:1px solid var(--line);background:linear-gradient(135deg,#202b3e,#171c27);border-radius:14px;box-shadow:0 12px 35px #0007}
+h1{margin:0 0 4px;font-size:clamp(25px,4vw,42px)}h2,h3{margin:.35em 0}.subtitle{color:var(--muted)}
+.grid{display:grid;grid-template-columns:270px 1fr 300px;gap:14px;margin-top:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;box-shadow:0 8px 24px #0005}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.main{grid-column:1/-1}}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.stat{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ffffff0b}.bar{height:10px;background:#0c0f15;border-radius:99px;overflow:hidden;margin:4px 0 8px}.fill{height:100%;transition:.25s}.hp{background:#e85d75}.xp{background:#62d6ff}.energy{background:#72e39b}
+.badge{display:inline-block;padding:3px 7px;border-radius:99px;background:#2d3749;color:#cfe7ff;margin:2px;font-size:12px}.gold{color:var(--gold)}.good{color:var(--good)}.bad{color:var(--bad)}.muted{color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{background:#17627b;border-color:#62d6ff}.tab{display:none}.tab.active{display:block}
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px;max-height:470px;overflow:auto;padding-right:4px}.loc{min-height:70px;text-align:left}.loc small{display:block;color:var(--muted)}.loc.current{outline:2px solid var(--accent);background:#17465a}.loc.locked{opacity:.45}
+.card{padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);margin:7px 0}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;gap:10px;align-items:center}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.log{height:210px;overflow:auto;background:#0b0e14;border-radius:8px;padding:9px;font-family:ui-monospace,Consolas,monospace;font-size:12px}.log div{padding:2px 0;border-bottom:1px solid #ffffff08}
+select{width:100%;padding:8px;border-radius:8px;background:#111722;color:#fff;border:1px solid var(--line)}
+#setup{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:750px){#setup{grid-template-columns:1fr}}
+.choice{padding:12px;border:1px solid var(--line);border-radius:9px;background:#171d28;display:block;width:100%;text-align:left;cursor:pointer;user-select:none;touch-action:manipulation}.choice.selected{border-color:var(--accent);background:#123344;box-shadow:0 0 0 1px var(--accent) inset}.choice b{display:block}.choice small{display:block;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #ffffff12}.small{font-size:12px}.danger{background:#572d37}.success{background:#214d39}
+.overlay{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}.modal{max-width:620px;width:100%;background:#1b222f;border:1px solid #59677d;border-radius:14px;padding:20px;box-shadow:0 25px 80px #000}
+.hidden{display:none!important}.loot{color:var(--gold)}.enemy{border-left:4px solid #e85d75;padding-left:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>⚔ The Magnificently Inconvenient RPG</h1>
+  <div class="subtitle">A browser RPG about heroic adventurers, questionable decisions and equipment warranties that definitely do not cover goblins.</div>
+</header>
+
+<div id="setupScreen" class="panel" style="margin-top:14px">
+  <h2>Create Your Hero</h2>
+  <div class="row"><label style="flex:1">Name <input id="heroName" value="Sir Probably-Dies" style="width:100%;padding:8px;background:#111722;color:#fff;border:1px solid var(--line);border-radius:8px"></label></div>
+  <h3>Choose a race</h3><div id="raceChoices" class="loc-grid"></div>
+  <h3>Choose a class</h3><div id="classChoices" class="loc-grid"></div>
+  <div class="actions"><button id="startBtn" class="success">Begin Ridiculous Adventure</button></div>
+</div>
+
+<div id="game" class="grid hidden">
+<aside class="panel">
+  <div class="between"><h2 id="heroTitle">Hero</h2><span id="levelBadge" class="badge">Lv 1</span></div>
+  <div id="heroBadges"></div>
+  <div class="stat"><b>HP</b><span id="hpText"></span></div><div class="bar"><div id="hpBar" class="fill hp"></div></div>
+  <div class="stat"><b>XP</b><span id="xpText"></span></div><div class="bar"><div id="xpBar" class="fill xp"></div></div>
+  <div class="stat"><b>Energy</b><span id="energyText"></span></div><div class="bar"><div id="energyBar" class="fill energy"></div></div>
+  <div class="stat"><b>Gold</b><span id="goldText" class="gold"></span></div>
+  <div class="stat"><b>Skill points</b><span id="spText"></span></div>
+  <hr>
+  <div id="stats"></div>
+  <div class="actions">
+    <button onclick="rest()">Rest (5g)</button><button onclick="saveGame()">Save</button><button onclick="loadGame()">Load</button><button onclick="newGame()">New Game</button>
+  </div>
+</aside>
+
+<main class="panel main">
+  <div class="tabs">
+    <button class="tabBtn active" data-tab="world">World</button>
+    <button class="tabBtn" data-tab="character">Character</button>
+    <button class="tabBtn" data-tab="inventory">Inventory</button>
+    <button class="tabBtn" data-tab="equipment">Equipment</button>
+    <button class="tabBtn" data-tab="logtab">Adventure Log</button>
+  </div>
+
+  <section id="world" class="tab active">
+    <div class="between"><div><h2 id="locationName"></h2><div id="locationDesc" class="muted"></div></div><span id="locationType" class="badge"></span></div>
+    <div id="locationContent"></div>
+    <h3>Map — 50 Locations</h3><div id="locationGrid" class="loc-grid"></div>
+  </section>
+
+  <section id="character" class="tab">
+    <h2>Character Development</h2><div id="characterPanel"></div>
+  </section>
+
+  <section id="inventory" class="tab">
+    <h2>Inventory</h2><div id="inventoryPanel"></div>
+  </section>
+
+  <section id="equipment" class="tab">
+    <h2>Blacksmith & Equipment</h2><div id="equipmentPanel"></div>
+  </section>
+
+  <section id="logtab" class="tab">
+    <h2>Adventure Log</h2><div id="fullLog" class="log"></div>
+  </section>
+</main>
+
+<aside class="panel">
+  <h2>Current Threat</h2><div id="combatPanel"></div>
+  <hr><h3>Quick Actions</h3><div class="actions">
+    <button onclick="searchArea()">Search area</button>
+    <button onclick="drinkPotion()">Drink potion</button>
+  </div>
+  <hr><h3>Active Quests</h3><div id="questPanel"></div>
+</aside>
+</div>
+</div>
+
+<div id="modal" class="overlay hidden"><div class="modal"><div id="modalBody"></div><div class="actions"><button type="button" onclick="closeModal()">Close</button></div></div></div>
+
+<script>
+"use strict";
+
+const races = [
+ {id:"human",name:"Human",desc:"Alarmingly adaptable. +1 to everything. Mostly because nobody knows what else to give them.",bon:{str:1,agi:1,int:1,vit:1}},
+ {id:"elf",name:"Elf",desc:"Graceful, smug and suspiciously good at archery.",bon:{agi:3,int:1}},
+ {id:"dwarf",name:"Dwarf",desc:"Compact, stubborn and professionally enthusiastic about axes.",bon:{str:3,vit:2}},
+ {id:"halfling",name:"Halfling",desc:"Small enough to hide behind a barrel. Lucky enough to make it work.",bon:{agi:2,luck:3}},
+ {id:"orc",name:"Orc",desc:"Subtlety is a stat they have chosen not to invest in.",bon:{str:5,vit:1}},
+ {id:"goblin",name:"Goblin",desc:"Resourceful, chaotic and inexplicably good at finding buttons.",bon:{agi:2,luck:2,int:2}},
+ {id:"gnome",name:"Gnome",desc:"Tiny engineer. Carries approximately 400% more gadgets than necessary.",bon:{int:4,agi:1}},
+ {id:"draconic",name:"Draconic",desc:"Scales, horns and a tendency to solve arguments by breathing fire.",bon:{str:2,int:2,vit:2}},
+ {id:"android",name:"Android",desc:"Technically a person. Technically also overdue a firmware update.",bon:{int:4,vit:2}},
+ {id:"marmot",name:"Marmot",desc:"Nobody knows why a marmot is an adventurer. The marmot refuses interviews.",bon:{luck:5,agi:2}}
+];
+
+const classes = [
+ {id:"fighter",name:"Fighter",desc:"Hits things until the problem becomes philosophical.",bon:{str:4,vit:3},evo:["Knight","Berserker"]},
+ {id:"rogue",name:"Rogue",desc:"Sneaks, stabs and occasionally steals the cutlery.",bon:{agi:4,luck:2},evo:["Assassin","Swashbuckler"]},
+ {id:"mage",name:"Mage",desc:"Knows many spells and absolutely no practical budgeting.",bon:{int:5,vit:1},evo:["Archmage","Spellblade"]}
+];
+
+const locations = [
+["Muddybrook","Village","A village whose ducks have unionised."],["The Bent Spoon","Tavern","The furniture is less stable than the clientele."],["Whispering Woods","Forest","The trees have opinions."],["Old Mill","Ruin","A mill that has forgotten its original purpose."],["Goblin Tollgate","Road","The goblins accept gold, snacks or interpretive dance."],
+["Crooked Hill","Hill","It is not actually crooked. Probably."],["Moonlit Marsh","Swamp","Something in the water has your boots."],["Bandit Road","Road","Bandits insist they are independent tax consultants."],["Dwarven Mine","Mine","Deep tunnels and deeper complaints."],["Sunken Chapel","Ruin","The pews are occupied by skeletons."],
+["Ravenwatch","Fort","A fort staffed by ravens. They are surprisingly efficient."],["Merchant's Rest","Town","Every merchant claims their prices are fair."],["The Great Puddle","Lake","It is technically a lake. Nobody checked the paperwork."],["Witch's Cottage","Wilderness","The witch is out. Probably shopping."],["Abandoned Farm","Farm","The scarecrow appears to have been promoted."],
+["Stone Circle","Ancient","The stones hum when nobody is listening."],["Rat King's Sewer","Sewer","The King demands a throne upgrade."],["Crumbling Bridge","Bridge","Crossing it is optional. Falling off is not."],["Dragon's Picnic","Hill","There are suspiciously large sandwich crumbs."],["Forgotten Battlefield","Plains","Rusty weapons and worse memories."],
+["Frostfang Pass","Mountain","Cold enough to freeze a sarcastic remark."],["Ice Goblin Camp","Camp","They have tiny sledges."],["Crystal Caverns","Cavern","Beautiful crystals. Also territorial crystals."],["Snowmelt Village","Village","Everyone owns seven coats."],["Yeti Lookout","Mountain","The lookout is mostly looking for snacks."],
+["Ashen Road","Road","Warm. Too warm."],["Volcano Gate","Gate","The gatekeeper is literally on fire."],["Ember Fields","Plains","Do not drop your sandwich."],["Fire Cult Temple","Temple","The brochure was misleading."],["Lavaworks","Factory","Industrial-scale bad decisions."],
+["Golden Desert","Desert","The sand is worth more than your house."],["Scorpion Oasis","Oasis","The scorpions have discovered tourism."],["Bandit Palace","Palace","Very grand. Very stolen."],["Singing Dunes","Desert","The dunes are better singers than you."],["Buried Observatory","Ruin","Ancient astronomers left excellent notes."],
+["Emerald Jungle","Jungle","Everything is green, including the suspicious monkeys."],["Monkey Parliament","Jungle","Democracy has gone bananas."],["Temple of Mild Peril","Temple","The peril is legally required to be mild."],["Giant Tree","Forest","The branches have their own weather."],["Parrot Port","Port","Pirates, parrots and questionable hats."],
+["Storm Coast","Coast","The sea is having a tantrum."],["Shipwreck Bay","Coast","Excellent views. Terrible parking."],["Pirate Fort","Fort","The pirates have paperwork."],["Thunderhead Isle","Island","Lightning is a local celebrity."],["Sea Witch Reef","Reef","The reef has been cursed, apparently."],
+["Cloudspire","Sky","A floating island with an excellent café."],["Clockwork Citadel","City","Everything ticks. Nobody knows why."],["Wizard's University","Academy","Tuition is paid in rare ingredients."],["The End-ish","Dungeon","This sounds important. It probably isn't."],["The Absolutely Final Dungeon","Dungeon","No, really. Probably."],
+["The Hero's Retirement Home","Sanctuary","A place for heroes who have seen enough nonsense."]
+];
+
+let game=null, enemy=null, selectedRace=races[0].id, selectedClass=classes[0].id;
+
+const itemTemplates = {
+ potion:{id:"potion",name:"Potion",type:"consumable",price:12,heal:35,desc:"Restores 35 HP."},
+ bomb:{id:"bomb",name:"Questionable Bomb",type:"consumable",price:20,damage:35,desc:"Deals 35 damage. Probably."},
+ ironSword:{id:"ironSword",name:"Iron Sword",type:"weapon",price:40,power:8,level:1,desc:"A reliable chunk of metal."},
+ steelSword:{id:"steelSword",name:"Steel Sword",type:"weapon",price:100,power:15,level:1,desc:"Shinier. Therefore better."},
+ moonStaff:{id:"moonStaff",name:"Moon Staff",type:"weapon",price:55,power:11,level:1,desc:"The moon declined to comment."},
+ leather:{id:"leather",name:"Leather Armour",type:"armour",price:35,def:6,level:1,desc:"Leather. Surprisingly armour-shaped."},
+ chain:{id:"chain",name:"Chainmail",type:"armour",price:90,def:12,level:1,desc:"Makes sneaking considerably louder."},
+ robe:{id:"robe",name:"Enchanted Robe",type:"armour",price:75,def:9,level:1,desc:"Pocket dimensions included."}
+};
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function rnd(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[rnd(a.length)]}
+function addLog(t){game.log.unshift(`[${new Date().toLocaleTimeString()}] ${t}`); if(game.log.length>120)game.log.pop(); renderLog()}
+function xpNeeded(){return 90 + game.level*55}
+function weapon(){return itemTemplates[game.equipment.weapon]}
+function armour(){return itemTemplates[game.equipment.armour]}
+function maxHP(){return 70+game.level*12+game.stats.vit*6}
+function attackPower(){return 8+game.level*2+game.stats.str*2+weapon().power+(game.classId==="fighter"?4:0)}
+function defence(){return game.stats.vit+armour().def+Math.floor(game.stats.agi/3)}
+function magicPower(){return 8+game.level+game.stats.int*3+(game.classId==="mage"?7:0)}
+function luck(){return game.stats.luck||0}
+
+function initChoices(){renderSetupChoices()}
+function selectRace(id){selectedRace=id;renderSetupChoices()}
+function selectClass(id){selectedClass=id;renderSetupChoices()}
+
+function renderSetupChoices(){
+ const rc=document.getElementById("raceChoices"), cc=document.getElementById("classChoices");
+ rc.innerHTML=races.map(r=>`<button type="button" class="choice ${r.id===selectedRace?"selected":""}" data-race="${r.id}"><b>${r.name}</b><small>${r.desc}</small></button>`).join("");
+ cc.innerHTML=classes.map(c=>`<button type="button" class="choice ${c.id===selectedClass?"selected":""}" data-class="${c.id}"><b>${c.name}</b><small>${c.desc}</small></button>`).join("");
+}
+document.getElementById("raceChoices").addEventListener("click",e=>{
+ const b=e.target.closest("[data-race]"); if(b){selectedRace=b.dataset.race;renderSetupChoices();}
+});
+document.getElementById("classChoices").addEventListener("click",e=>{
+ const b=e.target.closest("[data-class]"); if(b){selectedClass=b.dataset.class;renderSetupChoices();}
+});
+
+document.getElementById("startBtn").onclick=()=>{
+ const r=races.find(x=>x.id===selectedRace), c=classes.find(x=>x.id===selectedClass);
+ game={name:document.getElementById("heroName").value.trim()||"Sir Probably-Dies",raceId:r.id,classId:c.id,level:1,xp:0,gold:120,skill:3,
+ stats:{str:5,agi:5,int:5,vit:5,luck:3},hp:1,energy:100,location:0,
+ inventory:{potion:3,bomb:1,ironSword:1,leather:1},equipment:{weapon:"ironSword",armour:"leather"},
+ upgrades:{ironSword:0,leather:0},visited:[0],quests:{goblin:0,dragon:0},log:[]};
+ Object.entries(r.bon).forEach(([k,v])=>game.stats[k]=(game.stats[k]||0)+v);
+ Object.entries(c.bon).forEach(([k,v])=>game.stats[k]=(game.stats[k]||0)+v);
+ game.hp=maxHP(); addLog(`Welcome, ${game.name}. The kingdom has already filed a complaint.`);
+ document.getElementById("setupScreen").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render();
+};
+
+function render(){
+ if(!game)return;
+ document.getElementById("heroTitle").textContent=game.name;
+ document.getElementById("levelBadge").textContent=`Lv ${game.level}`;
+ const r=races.find(x=>x.id===game.raceId), c=classes.find(x=>x.id===game.classId);
+ document.getElementById("heroBadges").innerHTML=`<span class="badge">${r.name}</span><span class="badge">${c.name}</span>${c.evo.map(e=>`<span class="badge muted">${e}</span>`).join("")}`;
+ document.getElementById("hpText").textContent=`${Math.max(0,Math.floor(game.hp))}/${maxHP()}`;document.getElementById("hpBar").style.width=`${Math.max(0,game.hp/maxHP()*100)}%`;
+ document.getElementById("xpText").textContent=`${game.xp}/${xpNeeded()}`;document.getElementById("xpBar").style.width=`${game.xp/xpNeeded()*100}%`;
+ document.getElementById("energyText").textContent=`${game.energy}/100`;document.getElementById("energyBar").style.width=`${game.energy}%`;
+ document.getElementById("goldText").textContent=`${game.gold}g`;document.getElementById("spText").textContent=game.skill;
+ document.getElementById("stats").innerHTML=Object.entries(game.stats).map(([k,v])=>`<div class="stat"><span>${k.toUpperCase()}</span><b>${v}</b></div>`).join("");
+ renderWorld();renderCharacter();renderInventory();renderEquipment();renderCombat();renderQuests();renderLog();
+}
+function renderWorld(){
+ const l=locations[game.location];document.getElementById("locationName").textContent=`${game.location+1}. ${l[0]}`;document.getElementById("locationDesc").textContent=l[2];document.getElementById("locationType").textContent=l[1];
+ document.getElementById("locationGrid").innerHTML=locations.map((x,i)=>`<button class="loc ${i===game.location?"current":""}" onclick="travel(${i})"><b>${i+1}. ${x[0]}</b><small>${x[1]}</small></button>`).join("");
+ let html=`<div class="card"><b>What can you do here?</b><div class="muted">${locationFlavor(l)}</div><div class="actions"><button onclick="explore()">Explore</button><button onclick="searchArea()">Search</button>${isTown(l)?"<button onclick=\"shop()\">Visit shop</button>":""}${l[1]==="Dungeon"?"<button onclick=\"enterDungeon()\">Enter dungeon</button>":""}</div></div>`;
+ document.getElementById("locationContent").innerHTML=html;
+}
+function locationFlavor(l){return pick(["The local wildlife looks more competent than you.","A breeze carries the distant sound of someone regretting a decision.","There is a suspiciously convenient barrel nearby.","You feel that this place has excellent loot and terrible consequences.","Nothing happens. This is statistically unusual."])}
+function isTown(l){return ["Village","Town","Tavern","Port","Sanctuary","Academy"].includes(l[1])}
+
+function travel(i){
+ if(i===game.location)return;
+ const distance=Math.abs(i-game.location); if(game.energy<Math.min(12,distance*2)){addLog("You are too tired to travel. Your legs have filed for redundancy.");render();return}
+ game.energy=Math.max(0,game.energy-Math.min(12,distance*2));game.location=i;if(!game.visited.includes(i))game.visited.push(i);
+ addLog(`Travelled to ${locations[i][0]}.`);
+ if(Math.random()<.35+distance*.006)spawnEnemy();
+ render();
+}
+function explore(){game.energy=Math.max(0,game.energy-8);if(Math.random()<.62)spawnEnemy();else lootEvent();render()}
+function searchArea(){if(game.energy<4){addLog("You search the same spot repeatedly and find only disappointment.");render();return}game.energy-=4;if(Math.random()<.35)spawnEnemy();else lootEvent();render()}
+function lootEvent(){
+ const n=rnd(4); if(n===0){let g=10+rnd(35);game.gold+=g;addLog(`Found ${g} gold in a container labelled "Definitely Not A Trap".`)}
+ else if(n===1){game.inventory.potion=(game.inventory.potion||0)+1;addLog("Found a Potion. It smells like strawberries and questionable chemistry.")}
+ else if(n===2){game.skill++;addLog("Found a dusty training manual. Gain 1 skill point.")}
+ else {game.xp+=20;addLog("Discovered something educational. Gain 20 XP.");checkLevel()}
+}
+function spawnEnemy(){
+ const tier=Math.max(1,Math.floor(game.location/10)+1);
+ const names=["Goblin Accountant","Angry Goose","Bandit With A Spreadsheet","Skeleton Intern","Orc With A Clipboard","Sentient Turnip","Very Suspicious Wizard","Pirate HR Manager","Dragon's Tax Adviser","The Dungeon's Complaints Department"];
+ enemy={name:pick(names),level:Math.max(1,tier+rnd(2)-1),hp:35+tier*24+rnd(30),maxhp:0,atk:8+tier*4+rnd(8),def:2+tier*2,reward:18+tier*12};
+ enemy.maxhp=enemy.hp;addLog(`A ${enemy.name} appears! It looks unionised.`);renderCombat();
+}
+function renderCombat(){
+ const p=document.getElementById("combatPanel");
+ if(!enemy){p.innerHTML="<div class='muted'>No enemy currently attempting to ruin your day.</div>";return}
+ p.innerHTML=`<div class="enemy"><h3>${enemy.name}</h3><div>Level ${enemy.level}</div><div class="bar"><div class="fill hp" style="width:${enemy.hp/enemy.maxhp*100}%"></div></div><div>${Math.max(0,enemy.hp)}/${enemy.maxhp} HP</div></div>
+ <div class="actions"><button onclick="attack('normal')">Attack</button><button onclick="attack('special')">${game.classId==="mage"?"Cast spell":"Special attack"} (15 energy)</button><button onclick="flee()">Flee</button></div>`;
+}
+function attack(kind){
+ if(!enemy)return;
+ let dmg;
+ if(kind==="special"){if(game.energy<15){addLog("Not enough energy.");return}game.energy-=15;dmg=game.classId==="mage"?magicPower()+rnd(15):attackPower()+10+rnd(12)}
+ else dmg=Math.max(1,attackPower()+rnd(10)-enemy.def);
+ if(game.classId==="rogue"&&Math.random()<.18+luck()/100)dmg*=2,addLog("Critical hit! The paperwork is now on fire.");
+ enemy.hp-=Math.floor(dmg);addLog(`You deal ${Math.floor(dmg)} damage.`);
+ if(enemy.hp<=0){winCombat();render();return}
+ enemyTurn();render();
+}
+function enemyTurn(){let dmg=Math.max(1,enemy.atk+rnd(7)-defence());game.hp-=dmg;addLog(`${enemy.name} deals ${dmg} damage.`);if(game.hp<=0)defeat()}
+function winCombat(){let g=enemy.reward+rnd(20),x=30+enemy.level*18;game.gold+=g;game.xp+=x;addLog(`Victory! ${enemy.name} has been defeated. +${g}g, +${x} XP.`);if(Math.random()<.22){game.inventory.potion=(game.inventory.potion||0)+1;addLog("The enemy dropped a Potion.");}if(Math.random()<.08){game.inventory.bomb=(game.inventory.bomb||0)+1;addLog("The enemy dropped a Questionable Bomb.");}game.quests.goblin++;enemy=null;checkLevel()}
+function defeat(){game.hp=Math.ceil(maxHP()*.5);game.gold=Math.max(0,game.gold-20);game.location=0;enemy=null;addLog("You were defeated and woke up in Muddybrook. Someone has charged you a £20 inconvenience fee.");}
+function flee(){if(Math.random()<.65+game.stats.agi/100){addLog("You escape heroically. From a safe distance.");enemy=null}else{addLog("You attempt to flee but trip over your own dignity.");enemyTurn()}render()}
+function checkLevel(){
+ while(game.xp>=xpNeeded()){game.xp-=xpNeeded();game.level++;game.skill+=3;game.energy=100;game.hp=maxHP();addLog(`LEVEL UP! You are now level ${game.level}. +3 skill points.`);if(game.level===5)showEvolution()}
+}
+function showEvolution(){
+ const c=classes.find(x=>x.id===game.classId);
+ openModal(`<h2>Class Evolution!</h2><p>You have reached level 5. Choose your glorious next form.</p><div class="loc-grid">${c.evo.map((e,i)=>`<button class="choice" onclick="evolve('${e}')"><b>${e}</b><small>${i===0?"More refined and considerably more expensive.":"Less refined and considerably more alarming."}</small></button>`).join("")}</div>`);
+}
+function evolve(name){game.classId=name.toLowerCase().includes("knight")||name.toLowerCase().includes("berserker")?"fighter":name.toLowerCase().includes("assassin")||name.toLowerCase().includes("swash")?"rogue":"mage";game.evolution=name;addLog(`Class evolved into ${name}. The tailor has been informed.`);closeModal();render()}
+function rest(){if(game.gold<5){addLog("You cannot afford a bed. The floor is free, however.");return}game.gold-=5;game.hp=maxHP();game.energy=100;addLog("You rest. Your bed has a suspiciously sword-shaped dent.");render()}
+function drinkPotion(){if((game.inventory.potion||0)<=0){addLog("You have no potions.");return}game.inventory.potion--;game.hp=Math.min(maxHP(),game.hp+35);addLog("You drink a Potion. It tastes like victory and regret.");render()}
+function enterDungeon(){if(enemy){addLog("Deal with the current enemy first.");return}spawnEnemy();addLog("You enter the dungeon. A sign says: 'Please ignore the screaming.'");render()}
+function shop(){openModal(`<h2>Questionably Reputable Shop</h2><p>Everything is guaranteed to be either useful or hilarious.</p>${["potion","bomb","steelSword","chain","moonStaff","robe"].map(id=>{let x=itemTemplates[id];return `<div class="card between"><div><b>${x.name}</b><div class="small muted">${x.desc}</div></div><button onclick="buy('${id}')">${x.price}g</button></div>`}).join("")}`)}
+function buy(id){let x=itemTemplates[id];if(game.gold<x.price){addLog("You cannot afford that. The shopkeeper suggests standing outside and thinking about it.");return}game.gold-=x.price;game.inventory[id]=(game.inventory[id]||0)+1;addLog(`Bought ${x.name}.`);render();shop()}
+function renderCharacter(){
+ const c=classes.find(x=>x.id===game.classId);
+ document.getElementById("characterPanel").innerHTML=`<div class="card"><b>${races.find(x=>x.id===game.raceId).name} ${c.name}</b><p>${races.find(x=>x.id===game.raceId).desc}</p><p>Evolution: <b>${game.evolution||"Available at level 5"}</b></p></div>
+ <h3>Spend Skill Points (${game.skill})</h3>${Object.keys(game.stats).map(s=>`<div class="between card"><span><b>${s.toUpperCase()}</b><small class="muted"> — ${statDesc(s)}</small></span><button onclick="spend('${s}')" ${game.skill<1?"disabled":""}>+1</button></div>`).join("")}`;
+}
+function statDesc(s){return {str:"physical damage",agi:"speed, defence and crit chance",int:"magic damage",vit:"HP and toughness",luck:"critical hits and better finds"}[s]}
+function spend(s){if(game.skill<1)return;game.skill--;game.stats[s]++;game.hp=Math.min(game.hp,maxHP());addLog(`Improved ${s.toUpperCase()}.`);render()}
+function renderInventory(){
+ let keys=Object.keys(game.inventory).filter(k=>game.inventory[k]>0);
+ document.getElementById("inventoryPanel").innerHTML=keys.length?keys.map(k=>{let x=itemTemplates[k];return `<div class="card between"><div><b>${x.name}</b><div class="small muted">${x.desc}</div><span class="badge">x${game.inventory[k]}</span></div><div>${x.type==="consumable"?`<button onclick="${x.heal?"drinkPotion()":"useBomb()"}">${x.heal?"Use":"Throw"}</button>`:""}</div></div>`}).join(""):"<p class='muted'>Your inventory is empty. Even the lint has left.</p>";
+}
+function useBomb(){if((game.inventory.bomb||0)<1||!enemy){addLog("No bomb or no target.");return}game.inventory.bomb--;let d=35+rnd(20);enemy.hp-=d;addLog(`You throw the Questionable Bomb for ${d} damage.`);if(enemy.hp<=0)winCombat();else enemyTurn();render()}
+function renderEquipment(){
+ let w=weapon(),a=armour();
+ document.getElementById("equipmentPanel").innerHTML=`<div class="card"><h3>Weapon</h3><div class="between"><span><b>${w.name}</b><br>Power ${w.power}</span><button onclick="equipMenu('weapon')">Change</button></div><button onclick="upgrade('weapon')" ${game.gold<upgradeCost("weapon")?"disabled":""}>Upgrade (${upgradeCost("weapon")}g) — +2 power</button></div>
+ <div class="card"><h3>Armour</h3><div class="between"><span><b>${a.name}</b><br>Defence ${a.def}</span><button onclick="equipMenu('armour')">Change</button></div><button onclick="upgrade('armour')" ${game.gold<upgradeCost("armour")?"disabled":""}>Upgrade (${upgradeCost("armour")}g) — +2 defence</button></div>
+ <div class="muted small">Upgrades are applied to the currently equipped item. Higher-level gear costs more to improve.</div>`;
+}
+function upgradeCost(slot){let id=game.equipment[slot];return 35+(game.upgrades[id]||0)*30}
+function upgrade(slot){let id=game.equipment[slot],cost=upgradeCost(slot);if(game.gold<cost)return;game.gold-=cost;game.upgrades[id]=(game.upgrades[id]||0)+1;itemTemplates[id][slot==="weapon"?"power":"def"]+=2;addLog(`Upgraded ${itemTemplates[id].name}. The blacksmith has stopped pretending this is a normal business.`);render()}
+function equipMenu(slot){
+ let items=Object.keys(game.inventory).filter(k=>game.inventory[k]>0&&itemTemplates[k].type===slot);
+ openModal(`<h2>Choose ${slot}</h2>${items.map(k=>`<div class="card between"><span>${itemTemplates[k].name}</span><button onclick="equip('${slot}','${k}')">Equip</button></div>`).join("")||"<p>No suitable equipment.</p>`);
+}
+function equip(slot,id){game.equipment[slot]=id;addLog(`Equipped ${itemTemplates[id].name}.`);closeModal();render()}
+function renderQuests(){
+ document.getElementById("questPanel").innerHTML=`<div class="card"><b>Goblin Census</b><p class="small">Defeat 5 enemies. Progress: ${Math.min(5,game.quests.goblin)}/5</p>${game.quests.goblin>=5?"<span class='good'>Complete! +100g</span>":""}</div>
+ <div class="card"><b>The Dragon's Sandwich</b><p class="small">Reach location 19 and investigate the enormous crumbs.</p>${game.location===18?"<button onclick='dragonQuest()'>Investigate</button>":""}</div>`;
+}
+function dragonQuest(){game.gold+=100;game.xp+=100;game.quests.dragon=1;addLog("You found the dragon's sandwich. It was labelled 'Do Not Eat'. You ate it. +100g +100 XP.");checkLevel();render()}
+function renderLog(){let s=game?.log?.map(x=>`<div>${x}</div>`).join("")||"";document.getElementById("fullLog").innerHTML=s}
+function openModal(content){document.getElementById("modalBody").innerHTML=content;document.getElementById("modal").classList.remove("hidden")}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+function saveGame(){localStorage.setItem("magnificentlyInconvenientRPG",JSON.stringify({game,templates:itemTemplates}));addLog("Game saved locally.");render()}
+function loadGame(){let s=localStorage.getItem("magnificentlyInconvenientRPG");if(!s){alert("No save found.");return}try{let o=JSON.parse(s);game=o.game;Object.assign(itemTemplates,o.templates||{});enemy=null;document.getElementById("setupScreen").classList.add("hidden");document.getElementById("game").classList.remove("hidden");addLog("Game loaded. Reality restored from backup.");render()}catch(e){alert("Save file is corrupt.")}}
+function newGame(){if(confirm("Start a new adventure?"))location.reload()}
+
+document.querySelectorAll(".tabBtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabBtn").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
+initChoices();
+</script>
+</body>
+</html>
