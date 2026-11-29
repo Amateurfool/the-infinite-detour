@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORBITAL: Dead Station</title>
+<style>
+:root{--bg:#070b12;--panel:#101722;--panel2:#151f2d;--line:#2a3a4e;--text:#d9e4ef;--muted:#8294a8;--accent:#6ee7ff;--warn:#ffcc66;--danger:#ff6878;--good:#75e3a1}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% 0,#172337 0,#070b12 48%);color:var(--text);font:15px/1.45 system-ui,Segoe UI,sans-serif}
+button{background:#182536;color:var(--text);border:1px solid #38516c;border-radius:5px;padding:9px 12px;cursor:pointer}button:hover{background:#22354b;border-color:var(--accent)}button:disabled{opacity:.4;cursor:not-allowed}
+#game{max-width:1250px;margin:auto;min-height:100vh;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+h1{font-size:24px;letter-spacing:3px;margin:0;color:var(--accent)} h2{margin:0 0 8px;font-size:20px}
+#status{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:1fr 290px;gap:14px;margin-top:14px}
+.panel{background:rgba(16,23,34,.94);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px #0007}
+#scene{padding:18px;min-height:590px}.scene-art{height:145px;border:1px solid #24374c;border-radius:6px;margin-bottom:16px;position:relative;overflow:hidden;background:#08101b}
+.scene-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49%,#24415a 50%,transparent 51%),linear-gradient(#24415a 1px,transparent 1px),linear-gradient(90deg,#24415a 1px,transparent 1px);background-size:auto,36px 36px,36px 36px;opacity:.3}
+.scene-art span{position:absolute;right:20px;top:18px;color:#44627d;font-size:42px;font-weight:800;letter-spacing:5px}
+#description{color:#c8d4df;max-width:900px}.objects{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.obj{background:#111d2b;border:1px solid #30465c;padding:10px;border-radius:5px;min-width:150px}.obj b{color:var(--accent);display:block}.obj small{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.actions button.primary{border-color:var(--accent);color:var(--accent)}
+#side{padding:14px}.side-section{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}.side-section:last-child{border:0}
+#inventory{display:grid;gap:7px}.item{display:flex;justify-content:space-between;align-items:center;background:#0c131e;border:1px solid #26384d;padding:7px;border-radius:4px}.item span{color:#aebdca}
+#log{height:170px;overflow:auto;font-size:13px;color:#9fb0c0}.logline{padding:4px 0;border-bottom:1px solid #182431}.logline b{color:var(--accent)}
+kbd{background:#202d3d;border:1px solid #40546a;border-radius:3px;padding:1px 4px;color:#fff}
+.overlay{position:fixed;inset:0;background:#02050bcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal{width:min(620px,100%);background:#101722;border:1px solid #40566d;border-radius:8px;padding:22px;box-shadow:0 20px 80px #000}.modal h2{color:var(--accent)}
+input{width:100%;padding:10px;background:#080e17;color:white;border:1px solid #40536a;border-radius:4px;margin:8px 0}
+.choicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.choicegrid button{font-size:20px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.scene-art{height:110px}}
+</style>
+</head>
+<body>
+<div id="game">
+<header><div><h1>ORBITAL: DEAD STATION</h1><div id="status">STATION ARGUS-7 • INCIDENT CLOCK 02:17</div></div>
+<div><button onclick="saveGame()">SAVE</button> <button onclick="showLoad()">LOAD</button> <button onclick="newGame()">NEW GAME</button></div></header>
+<div class="layout">
+<main id="scene" class="panel"></main>
+<aside id="side" class="panel">
+<div class="side-section"><h2>Inventory</h2><div id="inventory"></div></div>
+<div class="side-section"><h2>System Log</h2><div id="log"></div></div>
+<div class="side-section"><b>Objective</b><p id="objective" style="color:#aebdca">Restore station power and discover what happened to the crew.</p></div>
+</aside>
+</div>
+</div>
+<div id="modal" class="overlay"><div class="modal" id="modalInner"></div></div>
+
+<script>
+const START={room:"airlock",inv:["access_card"],flags:{},moves:0,health:3};
+let S=JSON.parse(localStorage.getItem("orbitalSave")||"null")||structuredClone(START);
+const rooms={
+airlock:{name:"Docking Airlock",art:"AIRLOCK",desc:"The station's outer airlock is silent. Beyond the inner hatch lies the darkened habitat ring. A maintenance locker is bolted to the wall and an emergency console flickers at 3% power.",objects:["locker","console","hatch"]},
+corridor:{name:"Habitat Corridor",art:"HABITAT",desc:"A long corridor stretches beneath failing strip lights. Dust hangs in zero-g pockets. Doors lead to the crew quarters and the engineering section. Something has scratched a message into the bulkhead.",objects:["message","quarters","engineering"]},
+quarters:{name:"Crew Quarters",art:"QUARTERS",desc:"Personal effects float around abandoned bunks. One locker has been forced open; another is secured by a four-symbol keypad.",objects:["locker2","keypad","terminal"]},
+engineering:{name:"Engineering",art:"ENGINEERING",desc:"The reactor control room is cold. A dead technician lies behind a console. The reactor needs a coolant bypass and a three-digit authorisation code.",objects:["body","reactor","panel","toolbox"]},
+bridge:{name:"Command Bridge",art:"BRIDGE",desc:"Stars drift across the forward windows. The main computer is alive but locked behind a security protocol. A distress beacon console waits beside the captain's chair.",objects:["computer","beacon","chair"]},
+medbay:{name:"Medbay",art:"MEDBAY",desc:"Medical equipment floats in orderly rows. An emergency cabinet contains a useful stimulant, but its seal is electronically locked.",objects:["cabinet","scanner","terminal"]},
+escape:{name:"Escape Pod Bay",art:"POD BAY",desc:"Three escape pods sit in their cradles. Only Pod 2 reports ready status. The launch console requests a manual confirmation.",objects:["pod","launch"]}
+};
+function has(x){return S.inv.includes(x)} function flag(x){return !!S.flags[x]}
+function add(x){if(!has(x)){S.inv.push(x);log("Acquired <b>"+label(x)+"</b>.");render()}}
+function remove(x){S.inv=S.inv.filter(i=>i!==x)}
+function setf(x,v=true){S.flags[x]=v}
+const labels={access_card:"Crew Access Card",screwdriver:"Screwdriver",fuse:"Power Fuse",wire:"Copper Wire",key:"Brass Key",coolant:"Coolant Cartridge",code:"Reactor Code",medkit:"Medkit",override:"Override Chip",beacon_key:"Beacon Key",pod_ready:"Pod Override"};
+function label(x){return labels[x]||x.replaceAll("_"," ")}
+function log(t){let el=document.getElementById("log");el.innerHTML+="<div class='logline'>"+t+"</div>";el.scrollTop=el.scrollHeight}
+function go(r){S.room=r;S.moves++;log("Moved to <b>"+rooms[r].name+"</b>.");render()}
+function render(){
+let r=rooms[S.room];document.getElementById("scene").innerHTML=`<div class="scene-art"><span>${r.art}</span></div><h2>${r.name}</h2><p id="description">${r.desc}</p><div class="objects">${r.objects.map(o=>obj(o)).join("")}</div><div class="actions">${nav().join("")}</div>`;
+document.getElementById("inventory").innerHTML=S.inv.length?S.inv.map(i=>`<div class="item"><span>${label(i)}</span></div>`).join(""):"<i>Empty</i>";
+document.getElementById("objective").textContent=flag("reactor_on")?"Get to the bridge and send the distress signal.":"Restore station power and discover what happened to the crew.";
+if(!document.getElementById("log").innerHTML)log("SYSTEM: Welcome aboard ARGUS-7. Emergency protocols active.");
+}
+function btn(text,fn,primary=false){return `<button class="${primary?"primary":""}" onclick="${fn}">${text}</button>`}
+function obj(o){
+let t="",a="";
+if(S.room==="airlock") {
+if(o==="locker") t=flag("locker")?"The locker is empty.":"A battered maintenance locker. It has a mechanical latch.";
+if(o==="console") t=flag("console")?"The console is dark.":"The emergency console has a fuse socket and a small maintenance port.";
+if(o==="hatch") {t="The inner hatch is locked. The access card should open it.";a=has("access_card")?btn("Use access card","go('corridor')",true):""}
+}
+if(S.room==="corridor"){
+if(o==="message")t="Scratched message: <b>DON'T TRUST THE COMPUTER. 4-1-7-2.</b>";
+if(o==="quarters")a=btn("Enter quarters","go('quarters')",true);
+if(o==="engineering")a=btn("Enter engineering","go('engineering')",true);
+}
+if(S.room==="quarters"){
+if(o==="locker2"){t=flag("locker2")?"The locker is empty.":"A sealed personal locker.";a=btn("Search locker","searchLocker()")}
+if(o==="keypad"){t="Four-symbol keypad. The scratched numbers suggest a sequence.";a=btn("Enter 4172","keypad()")}
+if(o==="terminal"){t="A crew terminal. It contains one readable file: 'The reactor can be restarted only with a coolant bypass.'";}
+}
+if(S.room==="engineering"){
+if(o==="body") {t=flag("body")?"The technician's body.":"The technician's hand is clenched around a small data wafer.";a=btn("Search body","searchBody()")}
+if(o==="toolbox"){t=flag("toolbox")?"The toolbox is empty.":"Tools and wire are scattered inside.";a=btn("Search toolbox","searchToolbox()")}
+if(o==="panel"){t="Maintenance panel: the bypass requires coolant and a copper bridge.";a=btn("Install bypass","bypass()")}
+if(o==="reactor"){t=flag("reactor_on")?"Reactor is online.":"Reactor core is offline.";a=btn("Restart reactor","restartReactor()",true)}
+}
+if(S.room==="bridge"){
+if(o==="computer"){t=flag("computer")?"The station computer grudgingly accepts manual commands.":"Security lock: <b>OVERRIDE REQUIRED</b>.";a=btn("Access computer","computer()")}
+if(o==="beacon"){t=flag("beacon")?"Distress beacon transmitted.":"The beacon needs a beacon key and station power.";a=btn("Send distress signal","beacon()")}
+if(o==="chair")t="Captain's chair. A faded note reads: 'If containment fails, launch Pod 2.'";
+}
+if(S.room==="medbay"){
+if(o==="cabinet"){t=flag("cabinet")?"The cabinet is empty.":"Emergency cabinet with an electronic seal.";a=btn("Open cabinet","cabinet()")}
+if(o==="scanner")t="Medical scanner. It detects your pulse, and nothing else.";
+if(o==="terminal")t="The medbay terminal reports the crew were evacuated from engineering... except one.";
+}
+if(S.room==="escape"){
+if(o==="pod"){t="Pod 2 is the only pod with power.";a=btn("Inspect Pod 2","pod()")}
+if(o==="launch"){t=flag("pod_ready")?"Launch confirmation ready.":"Launch console: manual override required.";a=btn("Launch","launch()",true)}
+}
+return `<div class="obj"><b>${o.replaceAll("_"," ").toUpperCase()}</b><small>${t}</small><div class="actions">${a}</div></div>`
+}
+function nav(){let n=[];if(S.room==="airlock"){} else if(S.room==="corridor"){n.push(btn("← Airlock","go('airlock')"));} 
+if(["quarters","engineering","medbay"].includes(S.room))n.push(btn("← Corridor","go('corridor')"));
+if(S.room==="engineering"&&flag("reactor_on"))n.push(btn("Go to bridge","go('bridge')",true));
+if(S.room==="bridge"&&flag("computer"))n.push(btn("Go to escape pods","go('escape')",true));
+if(S.room==="quarters"&&flag("locker2"))n.push(btn("Visit medbay","go('medbay')"));
+return n.join("")}
+function searchLocker(){if(flag("locker"))return;setf("locker");add("screwdriver");add("fuse");}
+function searchBody(){if(flag("body"))return;setf("body");add("coolant");add("code");}
+function searchToolbox(){if(flag("toolbox"))return;setf("toolbox");add("wire")}
+function keypad(){if(!has("screwdriver")){log("The keypad cover is jammed. You need something to pry it open.");return}setf("locker2");add("key");add("override");log("The code works. The locker contains a brass key and an override chip.")}
+function bypass(){if(has("coolant")&&has("wire")){remove("coolant");remove("wire");setf("bypass");log("Coolant bypass assembled. The reactor can now be restarted.");render()}else log("You need a coolant cartridge and copper wire.")}
+function restartReactor(){if(!flag("bypass"))return log("The reactor safety interlock refuses to engage. Install the bypass first.");if(!has("fuse"))return log("The ignition fuse is missing.");setf("reactor_on");log("<b>REACTOR ONLINE.</b> Station systems are recovering.");render()}
+function computer(){if(!has("override"))return log("ACCESS DENIED. You need an override chip.");setf("computer");add("beacon_key");log("Computer unlocked. It reveals an emergency evacuation route and authorises the distress beacon.");render()}
+function beacon(){if(!flag("reactor_on"))return log("No station power.");if(!has("beacon_key"))return log("Beacon security key required.");setf("beacon");log("<b>DISTRESS SIGNAL TRANSMITTED.</b> Something answers from deep space...");render()}
+function cabinet(){if(!flag("cabinet")){if(!has("key"))return log("The cabinet seal needs a physical override key.");setf("cabinet");add("medkit");log("You open the cabinet and take the medkit.");}}
+function pod(){if(!flag("computer"))return log("The pod control network is still locked by the bridge computer.");setf("pod_ready");log("Pod 2 accepts the computer's override.");render()}
+function launch(){if(!flag("pod_ready"))return log("The pod is not authorised for launch.");win("ESCAPE ENDING","Pod 2 launches into the darkness. Minutes later, ARGUS-7 disappears behind you. Whatever happened here will have to wait for another day.");}
+function win(title,text){document.getElementById("modalInner").innerHTML=`<h2>${title}</h2><p>${text}</p><div class="actions">${btn("Continue exploring","closeModal()",true)} ${btn("Save this ending","saveGame()")}</div>`;document.getElementById("modal").style.display="flex"}
+function closeModal(){document.getElementById("modal").style.display="none"}
+function saveGame(){localStorage.setItem("orbitalSave",JSON.stringify(S));log("<b>GAME SAVED.</b>")}
+function showLoad(){let x=localStorage.getItem("orbitalSave");document.getElementById("modalInner").innerHTML=x?`<h2>Load Game</h2><p>A saved game is available.</p><div class="actions">${btn("Load","loadGame()",true)} ${btn("Cancel","closeModal()")}</div>`:`<h2>No Save Found</h2><p>No saved game exists in this browser.</p>${btn("Close","closeModal()")}`;document.getElementById("modal").style.display="flex"}
+function loadGame(){let x=localStorage.getItem("orbitalSave");if(x)S=JSON.parse(x);closeModal();log("<b>GAME LOADED.</b>");render()}
+function newGame(){if(confirm("Start a new game? Your current progress will be replaced.")){S=structuredClone(START);localStorage.removeItem("orbitalSave");document.getElementById("log").innerHTML="";render()}}
+render();
+</script>
+</body></html>
