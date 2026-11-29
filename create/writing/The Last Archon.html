@@ -1,46 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The Last Archon: A LitRPG science-fantasy novel.">
-  <meta name="theme-color" content="#101820">
-  <title>The Last Archon</title>
-  <style>
-    :root { color-scheme: dark; --bg:#101820; --panel:#17232e; --text:#e8edf2; --muted:#aab7c4; --accent:#75c8e8; --line:#344654; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--bg); color:var(--text); font:1.08rem/1.8 Georgia, "Times New Roman", serif; }
-    header { padding:5rem 1.5rem 4rem; text-align:center; background:radial-gradient(ellipse at top, #263f52 0%, var(--bg) 68%); border-bottom:1px solid var(--line); }
-    header h1 { margin:0; font:700 clamp(2.7rem, 8vw, 5.5rem)/1.05 system-ui, sans-serif; letter-spacing:.07em; text-transform:uppercase; }
-    header .subtitle { margin:1rem 0 0; color:var(--accent); font:italic 1.25rem/1.5 Georgia, serif; }
-    header .genre { margin-top:1.5rem; color:var(--muted); font: .8rem/1.4 system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; }
-    main { width:min(850px, calc(100% - 2.5rem)); margin:3rem auto 6rem; }
-    nav { margin:0 0 3rem; padding:1.5rem 2rem; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
-    nav h2 { margin:0 0 .75rem; font:600 1rem system-ui,sans-serif; color:var(--accent); }
-    nav ol { columns:2; column-gap:2.5rem; margin:0; padding-left:1.3rem; }
-    nav li { break-inside:avoid; padding:.12rem 0; }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    article { margin:0 auto; }
-    .prologue, .chapter, .epilogue { padding:2rem 0 2.5rem; border-bottom:1px solid var(--line); scroll-margin-top:1.5rem; }
-    h2 { margin:0 0 1.5rem; color:var(--accent); font:700 1.65rem/1.3 system-ui,sans-serif; }
-    h3 { margin:1.5rem 0 .5rem; color:#d6e8f2; font:600 1.05rem system-ui,sans-serif; }
-    p { margin:.85rem 0; }
-    .system { margin:1.25rem 0; padding:1rem 1.25rem; background:#0b1218; border-left:3px solid var(--accent); color:#cfe9f5; white-space:pre-line; font: .92rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
-    .separator { margin:1.5rem 0; color:var(--muted); text-align:center; letter-spacing:.4em; }
-    blockquote { margin:1.25rem 0; padding:.2rem 1.2rem; border-left:2px solid var(--line); color:#c5d0d9; font-style:italic; }
-    footer { padding:2rem 1rem 3rem; text-align:center; color:var(--muted); border-top:1px solid var(--line); font:.85rem system-ui,sans-serif; }
-    @media(max-width:600px) { body{font-size:1rem;} header{padding:3.5rem 1rem;} nav ol{columns:1;} main{width:min(100% - 2rem,850px); margin-top:1.5rem;} .prologue,.chapter,.epilogue{padding:1.5rem 0 2rem;} }
-  </style>
-</head>
-<body>
-  <header>
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="The Last Archon: A LitRPG science-fantasy novel."><meta name="theme-color" content="#101820"><title>The Last Archon</title><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="writing.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/the-infinite-detour/" aria-label="The Infinite Detour home">
+        <span class="brand-mark" aria-hidden="true">↗</span><span class="brand-words">THE INFINITE <strong>DETOUR</strong></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="/the-infinite-detour/">Home</a><a href="/the-infinite-detour/create/" class="active" aria-current="page">Create</a><a href="/the-infinite-detour/explore/">Explore</a><a href="/the-infinite-detour/technology/">Technology</a><a href="/the-infinite-detour/learning/">Learning</a><a href="/the-infinite-detour/adhd/">ADHD &amp; Me</a><a href="/the-infinite-detour/faith/">Faith</a><a href="/the-infinite-detour/journal/">Journal</a><a href="/the-infinite-detour/about/">About</a></nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="/the-infinite-detour/">Home</a><a href="/the-infinite-detour/create/" aria-current="page">Create</a><a href="/the-infinite-detour/explore/">Explore</a><a href="/the-infinite-detour/technology/">Technology</a><a href="/the-infinite-detour/learning/">Learning</a><a href="/the-infinite-detour/adhd/">ADHD &amp; Me</a><a href="/the-infinite-detour/faith/">Faith</a><a href="/the-infinite-detour/journal/">Journal</a><a href="/the-infinite-detour/about/">About</a></nav>
+  </header><main id="main" class="story-reader"><a class="story-back" href="index.html">← Writing &amp; Worldbuilding</a>
+  <header class="story-cover">
     <h1>The Last Archon</h1>
     <p class="subtitle">A LitRPG Science-Fantasy Novel</p>
     <p class="genre">Science Fiction · Fantasy · LitRPG</p>
   </header>
-  <main>
+  <div>
     <nav aria-label="Table of contents">
       <h2>Contents</h2>
       <ol>
@@ -68,7 +47,7 @@
     </nav>
     <article>
       <section class="prologue" id="prologue">
-        <h2>Prologue — The World That Wasn't Supposed to Exist</h2>
+        <h2 id="reading-1">Prologue — The World That Wasn't Supposed to Exist</h2>
         <p>The first thing Captain Elias Venn noticed about dying was that it was surprisingly quiet.</p>
         <p>There was no screaming. No trumpets. No tunnel of light. No dead relatives waiting on the other side.</p>
         <p>There was only the soft ticking of a cooling reactor and the distant, irregular ping of something striking the hull of the survey ship <em>Meridian</em>.</p>
@@ -115,7 +94,7 @@
       </section>
 
       <section class="chapter" id="chapter-1">
-        <h2>Chapter One — Welcome to Aetheria</h2>
+        <h2 id="reading-2">Chapter One — Welcome to Aetheria</h2>
         <p>Elias woke beneath a tree.</p>
         <p>His first thought was that he had survived. His second was that the tree was enormous. Its trunk was perhaps twenty metres across. Its branches disappeared into a canopy that seemed to occupy half the sky.</p>
         <p>His third thought was considerably less philosophical.</p>
@@ -224,7 +203,7 @@ You are now Level 2.</div>
       </section>
 
       <section class="chapter" id="chapter-2">
-        <h2>Chapter Two — The First Loot</h2>
+        <h2 id="reading-3">Chapter Two — The First Loot</h2>
         <p>The dead wolf dissolved. Elias watched as its body broke apart into blue particles. Then several objects dropped onto the forest floor.</p>
         <div class="system">[Loot Available]
 Moonfang Hide x2
@@ -287,7 +266,7 @@ Welcome to Aetheria.</div>
       </section>
 
       <section class="chapter" id="chapter-3">
-        <h2>Chapter Three — The City in the Sky</h2>
+        <h2 id="reading-4">Chapter Three — The City in the Sky</h2>
         <p>Three days later, Elias arrived at the floating city of Valaris.</p>
         <p>It was impossible. That was the only word he could think of.</p>
         <p>The city floated above a vast canyon. Thousands of metres below, waterfalls poured from cliffs into a mist-filled valley. Above, enormous crystals drifted through the sky. Airships moved between towers. Dragons flew alongside them.</p>
@@ -324,7 +303,7 @@ Unable to determine maximum level.</div>
       </section>
 
       <section class="chapter" id="chapter-4">
-        <h2>Chapter Four — Skill Points</h2>
+        <h2 id="reading-5">Chapter Four — Skill Points</h2>
         <p>The Guild gave Elias a room. It was small. There was a bed, a table, a window and a strange glowing device that appeared to be a magical equivalent of a television.</p>
         <p>Elias sat on the bed and opened his character interface.</p>
         <div class="system">LEVEL 2
@@ -356,7 +335,7 @@ You are looking where you should not look.</div>
       </section>
 
       <section class="chapter" id="chapter-5">
-        <h2>Chapter Five — The First Dungeon</h2>
+        <h2 id="reading-6">Chapter Five — The First Dungeon</h2>
         <p>The dungeon entrance lay beneath an abandoned mining town. According to Lyra, it was an easy dungeon. Level 5 to 10. Perfect for beginners.</p>
         <p>Elias suspected this meant it would be horrible. He was right.</p>
         <p>The moment they entered, the doors closed. Torches ignited. Skeletons emerged from the walls.</p>
@@ -418,7 +397,7 @@ SYSTEM INSTABILITY</div>
       </section>
 
       <section class="chapter" id="chapter-6">
-        <h2>Chapter Six — The First Evolution</h2>
+        <h2 id="reading-7">Chapter Six — The First Evolution</h2>
         <p>Elias woke three hours later. He was lying on the dungeon floor. Lyra was sitting beside him.</p>
         <p>“You're alive.”</p>
         <p>“Apparently.”</p>
@@ -478,7 +457,7 @@ Warning: You may attract the attention of entities beyond the System.</div>
       </section>
 
       <section class="chapter" id="chapter-7">
-        <h2>Chapter Seven — The Gods Notice</h2>
+        <h2 id="reading-8">Chapter Seven — The Gods Notice</h2>
         <p>There were gods in Aetheria. Elias learned that the next morning.</p>
         <p>Not metaphorical gods. Not religious figures. Actual entities. They lived in realms beyond the physical universe. They possessed System authority. They controlled domains: war, magic, death, time, knowledge and creation.</p>
         <p>And one of them had noticed Elias. His name was Vaelor. God of Machines.</p>
@@ -493,7 +472,7 @@ Warning: You may attract the attention of entities beyond the System.</div>
       </section>
 
       <section class="chapter" id="chapter-8">
-        <h2>Chapter Eight — The Starship Beneath the Mountain</h2>
+        <h2 id="reading-9">Chapter Eight — The Starship Beneath the Mountain</h2>
         <p>The Architect's Key opened a door beneath Valaris. Behind it lay something that should not have existed.</p>
         <p>A starship. Ancient. Enormous. Its hull was black metal. Its surface was covered in runes. At the centre of the ship was a symbol Elias recognised: the symbol of the <em>Meridian</em>.</p>
         <p>He stepped closer. “No.”</p>
@@ -522,7 +501,7 @@ Primary Function: WORLD CREATION</div>
       </section>
 
       <section class="chapter" id="chapter-9">
-        <h2>Chapter Nine — The Truth About Aetheria</h2>
+        <h2 id="reading-10">Chapter Nine — The Truth About Aetheria</h2>
         <p>The Aurora's database contained fragments: images, records and ancient logs.</p>
         <p>Thousands of years earlier, an advanced civilisation had discovered that reality was programmable. They had created the System. It was designed to regulate worlds, manage physics, balance magic, control evolution. They called themselves the Architects.</p>
         <p>Then they attempted something impossible. They created a universe. Not simulated. Real.</p>
@@ -551,7 +530,7 @@ Failure: Unknown</div>
       </section>
 
       <section class="chapter" id="chapter-10">
-        <h2>Chapter Ten — The War Begins</h2>
+        <h2 id="reading-11">Chapter Ten — The War Begins</h2>
         <p>The attack came at dawn. Thousands of creatures descended upon Valaris: demons, constructs, undead and Void creatures. Above them flew black dragons carrying armoured soldiers.</p>
         <div class="system">[WORLD EVENT]
 THE GOD WAR HAS BEGUN
@@ -592,7 +571,7 @@ Permission denied.</div>
       </section>
 
       <section class="chapter" id="chapter-11">
-        <h2>Chapter Eleven — The Siege of Valaris</h2>
+        <h2 id="reading-12">Chapter Eleven — The Siege of Valaris</h2>
         <p>The battle lasted twelve hours. Elias became a weapon.</p>
         <p>He built drones from scrap. He converted magical crystals into ammunition. He repaired damaged weapons. He created force fields. He summoned constructs. He hacked enemy golems. He even hijacked a dragon.</p>
         <p>The dragon was furious. “You cannot simply commandeer me!”</p>
@@ -631,7 +610,7 @@ DOMAIN DEPENDENCY: SYSTEM</div>
       </section>
 
       <section class="chapter" id="chapter-12">
-        <h2>Chapter Twelve — The Impossible Choice</h2>
+        <h2 id="reading-13">Chapter Twelve — The Impossible Choice</h2>
         <p>The world stopped. Every person froze. Every dragon. Every projectile. Every falling stone. Even the clouds stopped moving.</p>
         <p>Elias stood alone. Vaelor stared at him. “What have you done?”</p>
         <p>“I don't know.”</p>
@@ -657,7 +636,7 @@ ROOT ACCESS DENIED</div>
       </section>
 
       <section class="chapter" id="chapter-13">
-        <h2>Chapter Thirteen — The Enemy Beyond the World</h2>
+        <h2 id="reading-14">Chapter Thirteen — The Enemy Beyond the World</h2>
         <p>The stars disappeared. Not because clouds covered them. Because something enormous moved between them. A shape larger than the planet. A darkness with impossible geometry.</p>
         <div class="system">[WARNING]
 [EXTERNAL ENTITY DETECTED]
@@ -678,7 +657,7 @@ Estimated survival probability: 0.0004%</div>
       </section>
 
       <section class="chapter" id="chapter-14">
-        <h2>Chapter Fourteen — The Starforged Fleet</h2>
+        <h2 id="reading-15">Chapter Fourteen — The Starforged Fleet</h2>
         <p>The fleet left Aetheria. It was the strangest fleet in history.</p>
         <p>At its centre was the Aurora. Around it flew crystal battleships, dwarven ironclads, elven solar ships, human cruisers, dragon riders, void vessels and one extremely angry dragon.</p>
         <p>Elias stood on the bridge. His character sheet had changed again.</p>
@@ -699,7 +678,7 @@ TITLE: SYSTEM ANOMALY</div>
       </section>
 
       <section class="chapter" id="chapter-15">
-        <h2>Chapter Fifteen — The Forge</h2>
+        <h2 id="reading-16">Chapter Fifteen — The Forge</h2>
         <p>They built the weapon inside the Aurora. They called it the <strong>Worldforger</strong>.</p>
         <p>It took three weeks. The elves provided solar crystals. The dwarves provided dimensional alloys. The technomancers created quantum circuitry. The dragons provided fire. The mages provided mana.</p>
         <p>Elias provided insanity.</p>
@@ -720,7 +699,7 @@ TITLE: SYSTEM ANOMALY</div>
       </section>
 
       <section class="chapter" id="chapter-16">
-        <h2>Chapter Sixteen — The Battle Beyond Reality</h2>
+        <h2 id="reading-17">Chapter Sixteen — The Battle Beyond Reality</h2>
         <p>The Null Consumer arrived. The fleet attacked. Lasers struck darkness. Magic tore holes in space. Dragons breathed fire into the void. Dwarven cannons fired.</p>
         <p>Nothing worked. The Null Consumer simply absorbed everything. Ships vanished. Worlds disappeared. Entire sections of space ceased to exist.</p>
         <div class="system">[REALITY INTEGRITY: 41%]
@@ -752,7 +731,7 @@ TITLE: SYSTEM ANOMALY</div>
       </section>
 
       <section class="chapter" id="chapter-17">
-        <h2>Chapter Seventeen — The Final Level</h2>
+        <h2 id="reading-18">Chapter Seventeen — The Final Level</h2>
         <p>Elias stepped into the Worldforger.</p>
         <p>Lyra screamed. “Elias!”</p>
         <p>He couldn't hear her. His body became energy. His mind expanded. The System interface appeared one final time.</p>
@@ -775,7 +754,7 @@ Title gained: THE LAST ARCHON</div>
       </section>
 
       <section class="chapter" id="chapter-18">
-        <h2>Chapter Eighteen — The Last Archon</h2>
+        <h2 id="reading-19">Chapter Eighteen — The Last Archon</h2>
         <p>The universe screamed. The Null Consumer turned. For the first time, it was afraid.</p>
         <p>The Worldforger's energy struck it. But instead of exploding, the energy entered. Matter flowed backwards. Worlds returned. Stars reignited. Dead planets reappeared. People who had vanished returned.</p>
         <p>The Null Consumer began collapsing. It tried to escape. Elias followed. He entered its reality.</p>
@@ -800,7 +779,7 @@ Title gained: THE LAST ARCHON</div>
       </section>
 
       <section class="epilogue" id="epilogue">
-        <h2>Epilogue — New Game Plus</h2>
+        <h2 id="reading-20">Epilogue — New Game Plus</h2>
         <p>Three months later, Elias stood on the deck of the Aurora. Aetheria was visible through the viewport. Beautiful. Green. Alive.</p>
         <p>The System had returned. But it was different now. It no longer controlled the world. It advised.</p>
         <p>Players still gained levels. Monsters still dropped loot. Dungeons still existed. Gods still argued. Dragons still complained.</p>
@@ -844,9 +823,14 @@ Reward: ???</div>
         <p><strong>END OF BOOK ONE</strong></p>
       </section>
     </article>
-  </main>
-  <footer>
+  </div>
+  <footer class="story-end">
     <p>The Last Archon · A LitRPG Science-Fantasy Novel</p>
   </footer>
-</body>
-</html>
+<div class="story-return"><a href="#main">↑ Back to top</a><a href="index.html">← All writing projects</a></div></main><footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="/the-infinite-detour/"><span class="brand-mark" aria-hidden="true">↗</span><span class="brand-words">THE INFINITE <strong>DETOUR</strong></span></a>
+      <p>A place for curiosity, creativity and the occasional unexpected turn.</p>
+      <span class="footer-note">© 2026 The Infinite Detour</span>
+    </div>
+  </footer><script src="../../assets/site.js" defer></script></body></html>
