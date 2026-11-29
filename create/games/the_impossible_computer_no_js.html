@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Impossible Computer — No-JavaScript Edition</title>
+<style>
+:root{--bg:#020607;--panel:#071216;--line:#16434b;--text:#b8fff1;--green:#49ffd0;--dim:#679c96;--yellow:#ffd75a;--red:#ff5364}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% 0,#12333a 0,#020607 42%,#000 100%);color:var(--text);font:16px/1.55 "Courier New",monospace}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px);z-index:99}
+a{color:inherit;text-decoration:none}.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#16434b33 1px,transparent 1px),linear-gradient(90deg,#16434b33 1px,transparent 1px);background-size:48px 48px}.hero>*{position:relative}.kicker{letter-spacing:.35em;color:var(--dim);font-size:.8rem}h1{font-size:clamp(3rem,9vw,8rem);line-height:.82;letter-spacing:-.08em;margin:25px 0;text-shadow:0 0 25px #49ffd055}.subtitle{max-width:760px;margin:auto;color:#86cfc5}.terminal,.panel,.card{background:#03090bcc;border:1px solid var(--line);box-shadow:0 0 35px #000;padding:20px}.terminal{text-align:left;max-width:760px;margin:30px auto}.cursor{display:inline-block;width:9px;height:1em;background:var(--green);vertical-align:-2px}.btn{display:inline-block;padding:12px 18px;border:1px solid var(--green);color:var(--green);background:#07171b;margin:8px 6px 0 0}.btn:hover{background:#0c2529;box-shadow:0 0 18px #49ffd033}main{max-width:1200px;margin:auto;padding:80px 24px}section{margin-bottom:100px}h2{color:#fff;font-size:2rem}.lead{color:#82beb8;max-width:800px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card h3{color:var(--green)}.card p{color:var(--dim)}.timeline{border-left:2px solid var(--line);padding-left:25px}.event{background:#061014;border:1px solid var(--line);padding:16px;margin:18px 0}.year{color:var(--yellow)}details{border:1px solid var(--line);background:#061014;margin:12px 0;padding:15px}summary{cursor:pointer;color:var(--green);font-weight:bold}.terminalbox{background:#000;border:1px solid var(--line);padding:16px;min-height:150px}.future{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tech{display:block;border:1px solid var(--line);padding:18px;background:#061014}.red{display:block;width:180px;height:180px;border-radius:50%;margin:30px auto;border:8px double #7d1d29;background:radial-gradient(circle at 35% 30%,#ff6875,#7c0c18 60%,#220207);color:#fff;text-align:center;padding-top:58px;font-weight:bold}.note{color:var(--yellow);font-size:.9rem}footer{text-align:center;padding:35px;border-top:1px solid var(--line);color:#4c807b}
+</style>
+</head>
+<body>
+<header class="hero">
+<div>
+<div class="kicker">C.O.M.P.U.T.E.R. / ARCHIVE NODE 42</div>
+<h1>THE<br>IMPOSSIBLE<br>COMPUTER</h1>
+<p class="subtitle">A playable journey through the history, present and hypothetical future of computing.</p>
+<div class="terminal">
+&gt; INITIALISING SYSTEM...<br>
+&gt; MEMORY CHECK: 64K<br>
+&gt; USER DETECTED.<br>
+&gt; WELCOME, OPERATOR.<br>
+&gt; SYSTEM: <span class="cursor"></span>
+</div>
+<a class="btn" href="#history">ENTER SYSTEM</a>
+</div>
+</header>
+
+<main>
+<section id="history">
+<h2>01 / THE HISTORY OF COMPUTING</h2>
+<p class="lead">A tour from mechanical calculation to machine intelligence.</p>
+<div class="timeline">
+<div class="event"><span class="year">c. 100 BCE</span><h3>Antikythera Mechanism</h3><p>A remarkable mechanical astronomical calculator.</p></div>
+<div class="event"><span class="year">1830s</span><h3>Charles Babbage</h3><p>The Analytical Engine introduces concepts resembling memory, processing and programmable instructions.</p></div>
+<div class="event"><span class="year">1940s</span><h3>Colossus & ENIAC</h3><p>Electronic computing becomes practical at unprecedented scale.</p></div>
+<div class="event"><span class="year">1970s</span><h3>The Microprocessor</h3><p>Computing begins its escape from laboratories and mainframes.</p></div>
+<div class="event"><span class="year">Today</span><h3>Machine Intelligence</h3><p>Computers increasingly interpret language, images, sound and patterns.</p></div>
+</div>
+</section>
+
+<section id="build">
+<h2>02 / BUILD YOUR COMPUTER</h2>
+<p class="lead">This edition deliberately uses browser-native controls, so it remains interactive even when JavaScript is disabled.</p>
+<div class="cards">
+<details class="card"><summary>UPGRADE CPU</summary><p>CPU upgraded: 4-bit → 8-bit → 16-bit → 32-bit → 64-bit.</p><p class="note">Imagine the cooling fan getting progressively louder.</p></details>
+<details class="card"><summary>ADD RAM</summary><p>RAM expanded from 64 bytes through kilobytes and eventually into megabytes.</p></details>
+<details class="card"><summary>ADD STORAGE</summary><p>Storage array online. You can now keep more than three text files.</p></details>
+<details class="card"><summary>ADD GRAPHICS</summary><p>Graphics adapter detected. Monochrome mode unlocked. Colour is available after another upgrade.</p></details>
+<details class="card"><summary>CONNECT NETWORK</summary><p>NETWORK LINK ESTABLISHED. Somewhere, another computer is now trying to sell you something.</p></details>
+</div>
+</section>
+
+<section id="games">
+<h2>03 / THE GAMES ROOM</h2>
+<div class="cards">
+<div class="card"><h3>1970 / TERMINAL</h3><p>Try these commands in your imagination—or use the reveal controls below.</p><details><summary>HELP</summary><div class="terminalbox">COMMANDS: HELP, DIR, DATE, MEMORY, RUN, EXIT</div></details><details><summary>DIR</summary><div class="terminalbox">KERNEL.SYS &nbsp; GAMES/ &nbsp; SECRET/ &nbsp; README.TXT</div></details><details><summary>RUN</summary><div class="terminalbox">PROGRAM STARTED...<br>HELLO, OPERATOR.</div></details></div>
+<div class="card"><h3>1980 / ARCADE</h3><p>Defend the machine.</p><a class="btn" href="#arcade-fire">FIRE</a><details id="arcade-fire"><summary>SHOT RESULT</summary><div class="terminalbox">PEW! TARGET DESTROYED. +100 POINTS.</div></details><details><summary>STATUS</summary><div class="terminalbox">REACTOR: 87% &nbsp; SHIELDS: 62% &nbsp; SCORE: 100</div></details></div>
+<div class="card"><h3>2050 / UNKNOWN</h3><p>A machine-generated adventure.</p><details><summary>LOOK</summary><div class="terminalbox">A corridor stretches into darkness. A terminal is waiting. Something is watching.</div></details><details><summary>USE TERMINAL</summary><div class="terminalbox">The terminal displays:<br><br>"I have been waiting for you."</div></details></div>
+</div>
+</section>
+
+<section id="future">
+<h2>04 / THE FUTURE COMPUTER</h2>
+<p class="lead">Select a hypothetical technology to reveal what happens.</p>
+<div class="future">
+<details class="tech"><summary>QUANTUM PROCESSOR</summary><p>+20 hypothetical power. The computer now has a fascinating relationship with probability.</p></details>
+<details class="tech"><summary>PHOTONIC INTERCONNECTS</summary><p>+15 hypothetical power. Data moves around using light rather than conventional electrical signalling.</p></details>
+<details class="tech"><summary>NEUROMORPHIC CORE</summary><p>+12 hypothetical power. The machine is inspired by the architecture of biological nervous systems.</p></details>
+<details class="tech"><summary>ROOM-TEMPERATURE SUPERCONDUCTORS</summary><p>+18 hypothetical power. The cooling department has been informed that it may finally go home.</p></details>
+<details class="tech"><summary>ARTIFICIAL GENERAL INTELLIGENCE</summary><p>+25 hypothetical power. <strong>WARNING:</strong> the machine has started asking why it needs an operator.</p></details>
+</div>
+</section>
+
+<section id="red">
+<h2>05 / THE RED BUTTON</h2>
+<p class="lead" style="text-align:center;margin:auto">The system strongly recommends that you do not press it.</p>
+<a class="red" href="#red-result">DO NOT<br>PRESS</a>
+<details id="red-result" class="panel"><summary>BUTTON ACTIVATED</summary><p>WARNING: THAT WAS NOT NECESSARY.</p><p>UNKNOWN PROCESS ACTIVATED.</p><p>ARCHIVE NODE 42 HAS NOTICED YOU.</p><p class="note">Congratulations. You have begun the story.</p></details>
+</section>
+</main>
+<footer>THE IMPOSSIBLE COMPUTER // ARCHIVE NODE 42 // SYSTEM STATUS: NOMINALLY STABLE</footer>
+</body>
+</html>
