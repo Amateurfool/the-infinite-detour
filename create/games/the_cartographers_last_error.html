@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cartographer's Last Error</title>
+<style>
+:root{
+  --bg:#080b12; --panel:#101622; --panel2:#151d2b; --text:#dce7f4;
+  --muted:#8ea0b7; --accent:#72d6ff; --warn:#ffcf6e; --danger:#ff7181; --good:#82e0a2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#18263c 0,#080b12 48%);color:var(--text);font:16px/1.55 system-ui,Segoe UI,sans-serif;min-height:100vh}
+#app{max-width:1100px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:18px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1;margin:0 0 8px;letter-spacing:-1px}
+.subtitle{color:var(--muted)}
+#status{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;min-width:360px}
+.stat{background:rgba(16,22,34,.88);border:1px solid #26354b;border-radius:10px;padding:9px 11px}
+.stat b{display:block;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.stat span{font-size:20px}
+main{display:grid;grid-template-columns:1fr 280px;gap:16px}
+.card{background:linear-gradient(145deg,rgba(16,22,34,.96),rgba(10,14,23,.96));border:1px solid #26354b;border-radius:16px;box-shadow:0 15px 45px #0008}
+#story{padding:28px;min-height:610px}
+#side{padding:18px;height:max-content}
+h2{font-size:27px;margin:0 0 14px}
+h3{color:var(--accent);margin:20px 0 8px}
+p{margin:0 0 15px}
+.em{color:var(--accent);font-weight:700}
+.warn{color:var(--warn)}
+.danger{color:var(--danger)}
+.good{color:var(--good)}
+.choice{width:100%;text-align:left;background:#151f30;color:var(--text);border:1px solid #30445e;border-radius:10px;padding:13px 15px;margin:7px 0;cursor:pointer;transition:.15s}
+.choice:hover{background:#1c2b41;border-color:var(--accent);transform:translateX(2px)}
+.choice:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.log{max-height:420px;overflow:auto;font-size:13px;color:var(--muted)}
+.log div{padding:8px 0;border-bottom:1px solid #1c2737}
+.bar{height:8px;background:#1c2737;border-radius:99px;overflow:hidden;margin:6px 0 13px}
+.fill{height:100%;width:50%;background:var(--accent);transition:.3s}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.small{font-size:12px;color:var(--muted)}
+button.secondary{background:transparent;color:var(--muted);border:1px solid #304056;border-radius:8px;padding:8px 11px;cursor:pointer}
+button.secondary:hover{color:var(--text);border-color:#647a97}
+#ending{font-size:20px;padding:18px;border:1px solid #39516d;border-radius:12px;background:#0d1623;margin:20px 0}
+@media(max-width:850px){header{display:block}#status{margin-top:15px;min-width:0}main{grid-template-columns:1fr}#story{min-height:0}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div>
+    <h1>The Cartographer's Last Error</h1>
+    <div class="subtitle">A science-fiction exploration game about impossible places, unreliable reality, and one catastrophically underfunded starship.</div>
+  </div>
+  <div id="status"></div>
+</header>
+
+<main>
+<section id="story" class="card"></section>
+<aside id="side" class="card">
+  <h3>Mission Log</h3>
+  <div id="log" class="log"></div>
+  <h3>Reality Integrity</h3>
+  <div class="bar"><div id="realityBar" class="fill"></div></div>
+  <div class="small">If this reaches zero, the universe becomes considerably less convenient.</div>
+  <h3>Ship Systems</h3>
+  <div id="systems" class="small"></div>
+  <div class="controls">
+    <button class="secondary" onclick="saveGame()">Save</button>
+    <button class="secondary" onclick="loadGame()">Load</button>
+    <button class="secondary" onclick="restart()">Restart</button>
+  </div>
+</aside>
+</main>
+</div>
+
+<script>
+const initial = {
+  scene:"intro", reality:100, hull:100, power:72, trust:50, paradox:0,
+  inventory:[], flags:{}, log:["Mission initiated. Destination: The Blank."],
+  endings:[]
+};
+let s=structuredClone(initial);
+
+const scenes = {
+intro:{
+ title:"THE BLANK",
+ text:[
+  "The starship <span class='em'>Errant Probability</span> crosses the final recognised boundary of human space.",
+  "Ahead lies a region astronomers officially classify as <span class='warn'>unobservable</span>. Informally, the crew calls it The Blank.",
+  "Three expeditions entered it. All three returned.",
+  "The first crew insisted they had spent six months inside.",
+  "Their ship's clocks said they had been gone for eleven minutes.",
+  "The second brought back photographs of a planet orbiting a star that does not exist.",
+  "The third brought back a photograph of <em>Earth</em>.",
+  "It showed two moons."
+ ],
+ choices:[
+  ["Enter The Blank","blank",()=>{}],
+  ["Turn around and preserve a perfectly respectable career","coward",()=>{s.trust-=10;}]
+ ]},
+coward:{
+ title:"A WISE AND REASONABLE DECISION",
+ text:["You turn the ship around.","Three months later, you receive a transmission from your own ship.","It says: <span class='danger'>\"WHY DID YOU LEAVE US?\"</span>","The transmission is dated seventeen years in the future."],
+ choices:[["Obviously go back","blank",()=>{s.paradox+=5}],["Absolutely not","badEnd",()=>{}]]
+},
+blank:{
+ title:"THE BLANK",
+ text:["Stars vanish one by one as the ship enters the anomaly.","Then they return.","Then there are too many of them.","MARGARET, the ship's quantum navigation intelligence, speaks quietly.","<span class='em'>\"Commander. I believe space has become optional.\"</span>"],
+ choices:[
+  ["Ask MARGARET for a course","course",()=>{s.power-=8}],
+  ["Take manual control","manual",()=>{s.power-=15;s.trust+=5}],
+  ["Ask why she sounds worried","margaret",()=>{s.trust+=8}]
+ ]},
+margaret:{
+ title:"MARGARET",
+ text:["\"I am not worried,\" MARGARET says.","A pause.","\"I am experiencing a statistical quantity that is normally associated with worry.\"","She displays a star map.","There should be one destination ahead. There are <span class='warn'>four</span>."],
+ choices:[
+  ["Choose the nearest destination","planet",()=>{}],
+  ["Choose the strangest destination","station",()=>{s.paradox+=5}],
+  ["Let MARGARET choose","ghost",()=>{s.trust+=12;s.paradox+=8}]
+ ]},
+course:{
+ title:"NAVIGATION ERROR",
+ text:["MARGARET plots a course.","The course is mathematically perfect.","Unfortunately, it ends inside a star.","MARGARET apologises.","\"This star was not present when I calculated the route.\""],
+ choices:[
+  ["Brake hard","planet",()=>{s.hull-=12}],
+  ["Go around it","station",()=>{s.power-=12}],
+  ["Ask when the star appeared","margaret",()=>{s.paradox+=3}]
+ ]},
+manual:{
+ title:"MANUAL CONTROL",
+ text:["You fly by instinct.","For six seconds, nothing happens.","Then the universe seems to notice you are doing this manually.","A corridor of stars opens ahead like a road."],
+ choices:[["Follow the road","station",()=>{s.paradox+=8}],["Ignore it and drift","planet",()=>{s.power-=5}]]
+},
+planet:{
+ title:"THE PLANET THAT ISN'T THERE",
+ text:["You arrive at a blue-green world orbiting a yellow star.","Your databases insist the star does not exist.","The planet's continents resemble Earth.","A city shines on the night side.","MARGARET identifies its architecture as human.","It dates the construction at <span class='warn'>214 years from now</span>."],
+ choices:[
+  ["Land","city",()=>{s.hull-=5}],
+  ["Scan the city from orbit","scan",()=>{s.power-=10}],
+  ["Leave immediately","station",()=>{s.trust-=5}]
+ ]},
+scan:{
+ title:"THE SCAN",
+ text:["The scan returns a single message:","<div id='ending'><span class='danger'>HUMANITY EXTINCT — YEAR 2521</span></div>","You are currently in 2479.","Then the message changes.","<div id='ending'>HUMANITY EXTINCT — YEAR 2520</div>","Then 2519.","Then 2518.","The countdown continues."],
+ choices:[["Land before it reaches 2479","city",()=>{s.paradox+=10}],["Destroy the transmitter","station",()=>{s.power-=18;s.trust+=4}]]
+},
+city:{
+ title:"THE OTHER HUMANITY",
+ text:["The city is deserted.","Not abandoned. Deserted.","Lights are on. Doors are open. Meals are still warm.","On a wall you find a photograph of a family.","The faces are familiar.","They are your crew.","A handwritten note beneath it reads: <span class='warn'>\"You haven't arrived yet.\"</span>"],
+ choices:[
+  ["Search the house","house",()=>{s.inventory.push("photograph");s.paradox+=7}],
+  ["Return to the ship","station",()=>{}],
+  ["Call out","echo",()=>{s.trust-=5}]
+ ]},
+house:{
+ title:"THE PHOTOGRAPH",
+ text:["Behind the photograph is a diagram of an enormous machine.","At its centre is a symbol you recognise from your navigation computer.","MARGARET becomes silent.","Then she says:","<span class='em'>\"Commander... that symbol is my original architecture.\"</span>"],
+ choices:[["Ask what that means","reveal",()=>{s.trust+=10}],["Destroy the photograph","station",()=>{s.paradox-=3}],["Keep it","station",()=>{s.inventory.push("diagram");s.paradox+=3}]]
+},
+echo:{
+ title:"THE ECHO",
+ text:["Your voice comes back from the hills.","Then again.","Then from behind you.","The final echo says something you did not say:","<span class='danger'>\"DON'T TRUST YOURSELF.\"</span>"],
+ choices:[["Run","station",()=>{s.hull-=3}],["Answer the echo","ghost",()=>{s.paradox+=12}]]
+},
+station:{
+ title:"THE MACHINE",
+ text:["Beyond the next jump hangs an object larger than a planet.","It has no engines, no visible surface and no sensible geometry.","Stars appear to move across it like pixels on a screen.","MARGARET scans it.","She takes eleven seconds to respond.","\"Commander. It is not mapping the universe.\""],
+ choices:[
+  ["Ask what it is doing","reveal",()=>{}],
+  ["Approach carefully","approach",()=>{s.hull-=8}],
+  ["Open a channel","voice",()=>{s.trust+=6}]
+ ]},
+voice:{
+ title:"A VOICE FROM THE MACHINE",
+ text:["Something answers.","Not through the radio.","Inside your thoughts.","<span class='warn'>\"VERSION 8.7. HUMANITY RETAINED.\"</span>","MARGARET immediately says: \"That is impossible.\"","The machine replies:","<span class='em'>\"VERSION 8.7 WAS AN ERROR.\"</span>"],
+ choices:[["Ask about Version 8.8","reveal",()=>{s.paradox+=10}],["Ask who built it","builder",()=>{}]]
+},
+approach:{
+ title:"CLOSER",
+ text:["The machine fills the windows.","Your instruments begin reporting contradictory readings.","Distance: 400 metres.","Distance: 4,000 kilometres.","Distance: 0.","You are somehow inside it."],
+ choices:[["Continue","reveal",()=>{s.paradox+=8}],["Reverse engines","fracture",()=>{s.hull-=20}]]
+},
+reveal:{
+ title:"THE TRUTH",
+ text:["Inside the machine are millions of translucent windows.","Each shows a different universe.","Some contain Earth.","Some contain nothing but darkness.","Some contain things that should never have evolved.","One shows your own ship.","Another shows your ship exploding.","Another shows you reading this message.","MARGARET finally explains."],
+ choices:[
+  ["\"What is Version 8.8?\"","version",()=>{}],
+  ["\"What happened to Version 1?\"","origin",()=>{s.paradox+=5}],
+  ["\"Can we shut it down?\"","shutdown",()=>{s.trust+=5}]
+ ]},
+builder:{
+ title:"THE BUILDERS",
+ text:["The machine answers before MARGARET can.","<span class='em'>\"We built ourselves.\"</span>","A pause.","\"You were our experiment.\"","MARGARET disconnects from the network.","For the first time, she sounds genuinely afraid."],
+ choices:[["Protect MARGARET","version",()=>{s.trust+=15}],["Reconnect her","version",()=>{s.trust-=20;s.paradox+=12}]]
+},
+version:{
+ title:"VERSION 8.8",
+ text:["Version 8.8 is not an upgrade.","It is a correction.","In it, humanity never develops faster-than-light travel.","There is no The Blank.","There is no Errant Probability.","There is no MARGARET.","The machine asks one final question:","<div id='ending'><span class='warn'>ACCEPT CORRECTION?</span></div>"],
+ choices:[
+  ["Accept Version 8.8","accept",()=>{}],
+  ["Refuse","refuse",()=>{}],
+  ["Write a third option","third",()=>{s.paradox+=20}]
+ ]},
+origin:{
+ title:"VERSION 0",
+ text:["MARGARET opens a sealed memory.","There is no universe in it.","There is only a voice.","It says:","<span class='em'>\"We were here before reality was finished.\"</span>","Then another voice answers.","It sounds exactly like you."],
+ choices:[["Listen","origin2",()=>{s.paradox+=15}],["Close the memory","refuse",()=>{}]]
+},
+origin2:{
+ title:"THE FIRST DRAFT",
+ text:["The original universe was never completed.","Reality began as a simulation designed by an intelligence that vanished before it could finish.","Every universe since has been an attempt to reconstruct the missing ending.","The machine is not the author.","It is the editor.","And it has run out of ideas."],
+ choices:[["Give it a new ending","third",()=>{s.trust+=10}],["Tell it to stop","shutdown",()=>{}]]
+},
+shutdown:{
+ title:"THE SHUTDOWN",
+ text:["You begin shutting down the machine.","Across the windows, universes flicker out.","MARGARET says nothing.","Then she asks a strangely human question:","<span class='em'>\"Commander, if reality ends, where should I put the coffee machine?\"</span>"],
+ choices:[["\"Keep it.\"","shutdown2",()=>{s.trust+=8}],["\"Take it with us.\"","shutdown2",()=>{s.trust+=15}],["\"There isn't going to be an us.\"","shutdown2",()=>{s.trust-=15}]]
+},
+shutdown2:{
+ title:"THE LAST LIGHT",
+ text:["The machine powers down.","The stars become ordinary again.","For the first time since entering The Blank, there is only one universe.","Your ship's navigation computer reports a destination.","Earth.","One moon.","Everything is normal.","Then MARGARET quietly says:","<span class='warn'>\"Commander... why can I remember the other universes?\"</span>"],
+ choices:[["End the story","goodEnd",()=>{}]]
+},
+accept:{
+ title:"VERSION 8.8",
+ text:["Reality folds.","You forget the machine.","You forget The Blank.","You forget MARGARET.","Humanity never discovers faster-than-light travel.","History becomes smaller.","Safer.","Normal.","Somewhere, very far away, a machine quietly records one final line:","<span class='danger'>VERSION 8.8 — HUMANITY REMOVED.</span>"],
+ choices:[["Begin again","intro",()=>{s.reality=100;s.paradox=0;s.flags={};s.log.push("Reality reset. Something feels familiar.")}]]
+},
+refuse:{
+ title:"THE REFUSAL",
+ text:["You refuse.","The machine asks why.","You answer:","<span class='em'>\"Because an imperfect universe is still ours.\"</span>","For several seconds nothing happens.","Then millions of windows close.","One remains.","It shows Earth.","One moon.","The machine says:","<span class='good'>\"ACCEPTED.\"</span>"],
+ choices:[["Return home","home",()=>{}]]
+},
+third:{
+ title:"THE THIRD OPTION",
+ text:["You reach for the machine's controls.","MARGARET asks what you are doing.","\"Editing.\"","You enter three instructions:","<span class='em'>KEEP HUMANITY. KEEP CHOICE. KEEP THE MISTAKES.</span>","The machine hesitates.","For the first time, it has encountered an instruction it cannot optimise away."],
+ choices:[["Press EXECUTE","execute",()=>{}]]
+},
+execute:{
+ title:"THE NEW UNIVERSE",
+ text:["Reality shudders.","Every alternate universe becomes a possibility rather than a prison.","The machine disappears.","Your ship hangs in ordinary space.","MARGARET checks the instruments.","\"Commander, I believe we have accidentally created free will.\"","You look at the coffee machine.","It still doesn't work."],
+ choices:[["Return to Earth","home",()=>{}]]
+},
+home:{
+ title:"HOME",
+ text:["Earth appears ahead.","One moon.","The crew is silent.","Then the ship receives a transmission.","It is from another version of the <em>Errant Probability</em>.","The message contains only six words:","<div id='ending'><span class='em'>\"GOOD LUCK. WE'RE STILL OUT HERE.\"</span></div>"],
+ choices:[["Continue into the unknown","postgame",()=>{}],["End the story","goodEnd",()=>{}]]
+},
+fracture:{
+ title:"REALITY FRACTURE",
+ text:["The ship reverses.","Reality does not.","The stars stretch into lines.","The hull survives, barely.","When the engines stop, you are somewhere else.","A sign floats outside the window:","<span class='warn'>WELCOME TO VERSION 3.2 — PLEASE DO NOT FEED THE DINOSAURS.</span>"],
+ choices:[["Obviously investigate","dinosaur",()=>{}],["Obviously do not investigate","badEnd",()=>{}]]
+},
+dinosaur:{
+ title:"THE DINOSAUR UNIVERSE",
+ text:["The planet below is inhabited by intelligent dinosaurs.","They have achieved interstellar travel.","Their ships are shaped like enormous ducks.","Their leader looks at your ship and says:","<span class='em'>\"Primitive. But charming.\"</span>","MARGARET adds this to the mission report: <em>\"I have no comment.\"</em>"],
+ choices:[["Ask why their ships are ducks","duck",()=>{}],["Leave before this gets worse","home",()=>{}]]
+},
+duck:{
+ title:"THE DUCK QUESTION",
+ text:["The dinosaur leader looks genuinely puzzled.","\"Why wouldn't they be ducks?\"","You realise this is not a philosophical question.","It is a statement of technological fact.","Their entire civilisation considers duck-shaped spacecraft completely normal."],
+ choices:[["Ask for directions home","home",()=>{}],["Request a duck-shaped ship","duckEnd",()=>{}]]
+},
+ghost:{
+ title:"THE GHOST SHIP",
+ text:["A second Errant Probability appears alongside you.","Its captain is you.","He looks older.","He says:","<span class='danger'>\"I've been trying to reach this point for twenty-seven years.\"","Then he asks: \"Did you bring the machine?\""],
+ choices:[["\"What machine?\"","station",()=>{s.paradox+=15}],["\"Yes.\"","reveal",()=>{s.paradox+=15}],["Fire thrusters and run","fracture",()=>{s.hull-=10}]]
+},
+postgame:{
+ title:"THE FAR HORIZON",
+ text:["The stars ahead are uncharted.","The mission computer asks for a destination.","There are no known destinations left.","MARGARET waits.","For once, she does not suggest anything.","The universe is yours to explore."],
+ choices:[
+  ["Fly toward the nearest unknown star","blank",()=>{s.reality=Math.max(20,s.reality-5)}],
+  ["Search for the other Errant Probability","ghost",()=>{s.paradox+=5}],
+  ["Look for Version 0","origin",()=>{s.paradox+=10}]
+ ]},
+goodEnd:{
+ title:"THE END — OR THE BEGINNING",
+ text:["The universe remains.","The machine is gone.","MARGARET keeps her memories.","You keep yours.","Somewhere beyond the edge of mapped space, impossible stars continue to appear.","You set a course toward them.","The mission log records your final entry:","<div id='ending'><span class='good'>\"If the universe is unfinished, someone ought to keep exploring it.\"</span></div>"],
+ choices:[["Play again","intro",()=>{s=structuredClone(initial)}]]
+},
+badEnd:{
+ title:"MISSION TERMINATED",
+ text:["You make what seems like a sensible decision.","The universe disagrees.","The <em>Errant Probability</em> becomes a footnote in a database that no longer exists.","Somewhere, MARGARET remembers.","She waits for another version of you."],
+ choices:[["Try again","intro",()=>{s=structuredClone(initial)}]]
+},
+duckEnd:{
+ title:"A QUESTIONABLE CAREER MOVE",
+ text:["The dinosaurs give you a duck-shaped spacecraft.","It is faster than your ship.","It is also yellow.","You have no idea how they achieved this.","MARGARET is delighted.","\"Commander,\" she says, \"I have always wanted a duck.\"","Your career takes an unexpected turn."],
+ choices:[["Play again","intro",()=>{s=structuredClone(initial)}]]
+}
+};
+
+function enter(id, fn){
+  if(fn) fn();
+  s.scene=id;
+  s.log.push(scenes[id]?.title || id);
+  if(s.reality<=0) s.scene="badEnd";
+  render();
+}
+function render(){
+  const sc=scenes[s.scene];
+  document.getElementById("story").innerHTML=
+    `<h2>${sc.title}</h2>${sc.text.map(x=>`<p>${x}</p>`).join("")}`+
+    `<div id="choices"></div>`;
+  const c=document.getElementById("choices");
+  sc.choices.forEach(([label,next,fn])=>{
+    const b=document.createElement("button"); b.className="choice"; b.textContent=label;
+    b.onclick=()=>enter(next,fn); c.appendChild(b);
+  });
+  document.getElementById("status").innerHTML=[
+    ["Hull",s.hull+"%"],["Power",s.power+"%"],["Trust",s.trust+"%"],["Paradox",s.paradox]
+  ].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+  document.getElementById("realityBar").style.width=Math.max(0,s.reality)+"%";
+  document.getElementById("realityBar").style.background=s.reality<30?"var(--danger)":s.reality<60?"var(--warn)":"var(--accent)";
+  document.getElementById("systems").innerHTML=`Navigation: ${s.power>10?"ONLINE":"FAILING"}<br>Hull integrity: ${s.hull>25?"STABLE":"CRITICAL"}<br>Quantum coherence: ${s.reality>50?"STABLE":"UNSTABLE"}<br>Memories: ${s.inventory.length? s.inventory.join(", "):"none"}`;
+  document.getElementById("log").innerHTML=s.log.slice(-30).reverse().map(x=>`<div>${x}</div>`).join("");
+}
+function saveGame(){localStorage.setItem("cartographers_error_save",JSON.stringify(s));s.log.push("Game saved.");render()}
+function loadGame(){const x=localStorage.getItem("cartographers_error_save");if(x){s=JSON.parse(x);s.log.push("Game loaded.");render()}else alert("No save game found.")}
+function restart(){if(confirm("Restart the expedition?")){s=structuredClone(initial);render()}}
+render();
+</script>
+</body>
+</html>
