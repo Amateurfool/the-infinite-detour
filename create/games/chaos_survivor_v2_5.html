@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaos Survivor - Ultimate Edition V2.5</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --panel: #1e1e1e;
+            --text: #e0e0e0;
+            --accent: #bb86fc;
+            --danger: #cf6679;
+            --success: #03dac6;
+            --warning: #f2a600;
+            --energy: #03a9f4;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        #game-container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+        .panel {
+            background: var(--panel);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            position: relative;
+        }
+        #main-view { display: flex; flex-direction: column; gap: 15px; }
+        #log {
+            height: 380px;
+            overflow-y: auto;
+            background: #000;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            border: 1px solid #444;
+            line-height: 1.4;
+        }
+        .log-entry { margin-bottom: 8px; border-bottom: 1px dashed #333; padding-bottom: 5px; }
+        .log-combat { color: var(--danger); }
+        .log-reward { color: var(--success); }
+        .log-town { color: var(--accent); }
+        .log-npc { color: var(--warning); }
+        .log-skill { color: var(--energy); }
+        
+        button {
+            background: #333; color: white; border: 1px solid #555;
+            padding: 10px; cursor: pointer; border-radius: 4px;
+            font-family: inherit; font-weight: bold; transition: 0.2s;
+        }
+        button:hover:not(:disabled) { background: #555; border-color: var(--accent); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .action-group { display: flex; flex-wrap: wrap; gap: 10px; }
+        .hidden { display: none !important; }
+        
+        h3 { margin-top: 0; border-bottom: 2px solid var(--accent); padding-bottom: 5px; margin-bottom: 10px; }
+        .stat-row { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 14px; }
+        .attr-row { color: var(--accent); font-weight: bold; }
+        
+        .sys-btn { padding: 5px 10px; font-size: 12px; margin-right: 5px; background: #004d40; border-color:#00796b; }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 100;
+        }
+        .modal-content {
+            background: var(--panel); padding: 20px; border: 1px solid var(--accent);
+            border-radius: 8px; width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto;
+        }
+        
+        /* Classes Grid */
+        .class-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .class-card { background: #222; padding: 15px; border: 1px solid #444; border-radius: 4px; cursor: pointer; }
+        .class-card:hover { border-color: var(--accent); background: #333; }
+        
+        /* Inventory List */
+        .inv-item { display: flex; justify-content: space-between; align-items: center; background: #222; margin-bottom: 8px; padding: 10px; border-radius: 4px; border-left: 4px solid; }
+        .inv-item-info { display: flex; flex-direction: column; }
+    </style>
+</head>
+<body>
+
+<div id="char-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h2 style="color: var(--accent); margin-top:0;">Select Your Survivor</h2>
+        <p>Before entering the chaos, who were you?</p>
+        <div class="class-grid">
+            <div class="class-card" data-class="brute">
+                <h3 style="color:var(--danger)">The Brute</h3>
+                <p>Starts with massive Strength, Stamina, and a Rusty Pipe.</p>
+            </div>
+            <div class="class-card" data-class="scoundrel">
+                <h3 style="color:var(--success)">The Scoundrel</h3>
+                <p>Starts with massive Agility, Dexterity, and 150 extra Gold.</p>
+            </div>
+            <div class="class-card" data-class="talker">
+                <h3 style="color:var(--warning)">The Smooth Talker</h3>
+                <p>Starts with massive Charisma. Shops charge 20% less for everything.</p>
+            </div>
+            <div class="class-card" data-class="cyborg">
+                <h3 style="color:var(--energy)">The Cyborg</h3>
+                <p>Balanced stats. Internal battery heals +2 HP every step you take.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="game-container" class="hidden">
+    <div id="main-view">
+        <div class="panel">
+            <div style="float:right;">
+                <button class="sys-btn" id="btn-save">Save</button>
+                <button class="sys-btn" id="btn-load">Load</button>
+            </div>
+            <h3>Adventure Log</h3>
+            <div id="log"></div>
+        </div>
+
+        <div class="panel" id="action-panel">
+            <h3>Actions</h3>
+            <div id="travel-actions" class="action-group hidden">
+                <button id="btn-travel-1" style="flex:1;">Path A</button>
+                <button id="btn-travel-2" style="flex:1;">Path B</button>
+                <button id="btn-travel-3" style="flex:1;">Path C</button>
+                <button id="btn-use-pack-travel" style="background: var(--success); color:black;">Use Health Pack</button>
+                <button id="btn-open-bag-travel" style="background: #3f51b5;">Open Bag</button>
+            </div>
+            
+            <div id="combat-actions" class="action-group hidden">
+                <button id="btn-attack" style="background: var(--danger);">Basic Attack</button>
+                <button id="btn-smash" style="background: var(--energy); color:black;">Power Smash (10 E)</button>
+                <button id="btn-talk" style="background: var(--warning); color:black;">Sweet Talk (20 E)</button>
+                <button id="btn-smoke" style="background: #757575; color:black;">Smoke Bomb (15 E)</button>
+                <button id="btn-flee">Flee</button>
+                <button id="btn-use-pack-combat">Heal</button>
+                <button id="btn-restart" class="hidden" style="background:var(--danger);">Start New Game</button>
+            </div>
+
+            <div id="shop-actions" class="action-group hidden">
+                <button data-buy="food" data-cost="10">Buy Food (10g)</button>
+                <button data-buy="pack" data-cost="25">Buy Health Pack (25g)</button>
+                <button data-buy="weapon" data-cost="75">Buy Weapon (75g)</button>
+                <button data-buy="armor" data-cost="75">Buy Armor (75g)</button>
+                <button data-buy="pet" data-cost="100" style="background: #9c27b0;">Adopt Pet (100g)</button>
+                <button id="btn-craft" style="background: #607d8b;">Craft Gear (5 Mats)</button>
+                <button id="btn-bounty" style="background: var(--warning); color:black;">Bounty Board</button>
+                <button id="btn-open-bag-town" style="background: #3f51b5;">Sell Bag Gear</button>
+                <button id="btn-leave-town" style="width:100%; margin-top:5px;">Leave Town</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Player Stats</h3>
+        <div class="stat-row" style="color:var(--accent);"><span>Class:</span> <span id="stat-class"></span></div>
+        <div class="stat-row"><span>Level:</span> <span id="stat-lvl">1</span></div>
+        <div class="stat-row"><span>XP:</span> <span id="stat-xp">0 / 20</span></div>
+        <div class="stat-row" style="color:var(--danger)"><span>HP:</span> <span id="stat-hp">100 / 100</span></div>
+        <div class="stat-row" style="color:var(--energy)"><span>Energy:</span> <span id="stat-en">50 / 50</span></div>
+        <div class="stat-row" style="color:var(--warning)"><span>Gold:</span> <span id="stat-gold">50</span></div>
+        <div class="stat-row"><span>Food:</span> <span id="stat-food">10</span></div>
+        <br>
+        
+        <h3>Attributes</h3>
+        <div class="stat-row attr-row"><span>Strength (Dmg):</span> <span id="stat-str"></span></div>
+        <div class="stat-row attr-row"><span>Dexterity (Crit):</span> <span id="stat-dex"></span></div>
+        <div class="stat-row attr-row"><span>Agility (Dodge):</span> <span id="stat-agi"></span></div>
+        <div class="stat-row attr-row"><span>Charisma (NPCs):</span> <span id="stat-cha"></span></div>
+        <div class="stat-row attr-row"><span>Stamina (HP):</span> <span id="stat-sta"></span></div>
+        <br>
+
+        <h3>Equipment</h3>
+        <div class="stat-row"><span>Weapon:</span> <span id="stat-weap"></span></div>
+        <div class="stat-row"><span>Armor:</span> <span id="stat-arm"></span></div>
+        <br>
+        
+        <h3>Companion</h3>
+        <div id="stat-pet" style="font-size:14px; color:#ba68c8;">None</div>
+        <button id="btn-feed-pet" class="hidden" style="width:100%; margin-top:5px; padding:5px; font-size:12px; background:#4a148c;">Feed Pet (5 Food)</button>
+        <br><br>
+
+        <h3>Inventory</h3>
+        <div class="stat-row"><span>Health Packs:</span> <span id="stat-packs">1</span></div>
+        <div class="stat-row"><span>Materials:</span> <span id="stat-mats">0</span></div>
+        <div id="stat-quest" style="font-size:12px; margin-top:10px; color:var(--warning);">Bounty: None</div>
+    </div>
+</div>
+
+<div id="inv-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <h2 style="margin-top:0;">Your Bag</h2>
+        <div id="inv-list"></div>
+        <br>
+        <button id="btn-close-inv" style="width:100%;">Close Bag</button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        let p = null;
+        let enemy = null;
+        let travelOptions = [];
+        const SAVE_KEY = "chaos_survivor_v2_save";
+        const SAVE_VERSION = 2.5;
+
+        const adjs = ["Quantum", "Radioactive", "Depressed", "Flaming", "Invisible", "Sarcastic", "Feral", "Neon", "Gelatinous", "Cursed"];
+        const nouns = ["Goblin", "Toaster", "Wizard", "Salesman", "Cactus", "Squid", "Mutant", "Tax Collector", "Vampire"];
+        const itemAdjs = ["Rusty", "Laser", "Diamond", "Spiky", "Ethereal", "Plasma", "Void"];
+        const weapons = ["Sword", "Blaster", "Stick", "Chainsaw", "Axe", "Hammer"];
+        const armors = ["Helmet", "Shield", "Trenchcoat", "Forcefield", "Plate"];
+        const locations = ["The Neon Void", "Abyssal Walmart", "Crystal Desert", "Shattered Suburbs", "Meat Forest"];
+
+        function r(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function safeNumber(v, fallback, min = -Infinity, max = Infinity) { const n = Number(v); return Number.isFinite(n) ? clamp(n, min, max) : fallback; }
+        function log(msg, type = "") { const box = document.getElementById("log"); if (!box) return; const e = document.createElement("div"); e.className = `log-entry ${type}`; e.innerHTML = msg; box.appendChild(e); box.scrollTop = box.scrollHeight; }
+        function defaultWeapon() { return {name:"Fists",stat:1,color:"#e0e0e0",rarity:"Common",isWeapon:true,element:"None"}; }
+        function defaultArmor() { return {name:"Rags",stat:0,color:"#e0e0e0",rarity:"Common",isWeapon:false,element:"None"}; }
+        function normaliseGear(item, isWeapon) { const d=isWeapon?defaultWeapon():defaultArmor(); if(!item||typeof item!=="object") return d; return {name:typeof item.name==="string"?item.name:d.name,stat:safeNumber(item.stat,d.stat,0,999),color:typeof item.color==="string"?item.color:d.color,rarity:typeof item.rarity==="string"?item.rarity:d.rarity,isWeapon,element:["None","Fire","Shock","Acid"].includes(item.element)?item.element:"None"}; }
+        function normaliseQuest(q) { if(!q||typeof q!=="object") return null; const target=safeNumber(q.target,1,1,999); return {target,progress:safeNumber(q.progress,0,0,target),reward:safeNumber(q.reward,50,0,999999)}; }
+        function normaliseCompanion(c) { if(!c||typeof c!=="object") return null; return {name:typeof c.name==="string"?c.name:"Mysterious Pet",level:safeNumber(c.level,1,1,999)}; }
+        function normaliseEnemy(e) { if(!e||typeof e!=="object") return null; const maxHp=safeNumber(e.maxHp,1,1,999999); return {name:typeof e.name==="string"?e.name:"Unknown Enemy",level:safeNumber(e.level,1,1,999),hp:safeNumber(e.hp,maxHp,0,maxHp),maxHp,str:safeNumber(e.str,1,1,9999),isBoss:Boolean(e.isBoss),stunned:Boolean(e.stunned)}; }
+
+        function createBasePlayer() { return {saveVersion:SAVE_VERSION,playerClass:"None",level:1,xp:0,nextXp:20,steps:0,hp:100,maxHp:100,energy:50,maxEnergy:50,gold:50,food:10,packs:1,materials:0,str:randInt(5,10),dex:randInt(5,10),agi:randInt(5,10),cha:randInt(5,10),sta:randInt(5,10),quest:null,storedGear:[],companion:null,weapon:defaultWeapon(),armor:defaultArmor(),state:"idle"}; }
+        function normalisePlayer(raw) { if(!raw||typeof raw!=="object") return null; const base=createBasePlayer(); const x={...base,...raw}; x.saveVersion=SAVE_VERSION; x.level=safeNumber(raw.level,1,1,999); x.xp=safeNumber(raw.xp,0,0,999999999); x.nextXp=safeNumber(raw.nextXp,20,1,999999999); x.steps=safeNumber(raw.steps,0,0,999999999); x.maxHp=safeNumber(raw.maxHp,base.maxHp,1,999999999); x.hp=safeNumber(raw.hp,x.maxHp,0,x.maxHp); x.maxEnergy=safeNumber(raw.maxEnergy,base.maxEnergy,1,999999999); x.energy=safeNumber(raw.energy,x.maxEnergy,0,x.maxEnergy); x.gold=safeNumber(raw.gold,50,0,999999999); x.food=safeNumber(raw.food,10,0,999999999); x.packs=safeNumber(raw.packs,1,0,999999999); x.materials=safeNumber(raw.materials,0,0,999999999); ["str","dex","agi","cha","sta"].forEach(k=>x[k]=safeNumber(raw[k],base[k],0,9999)); x.quest=normaliseQuest(raw.quest); x.companion=normaliseCompanion(raw.companion); x.weapon=normaliseGear(raw.weapon,true); x.armor=normaliseGear(raw.armor,false); x.storedGear=Array.isArray(raw.storedGear)?raw.storedGear.map(g=>normaliseGear(g,Boolean(g&&g.isWeapon))):[]; x.state=["idle","travel","combat","town","dead"].includes(raw.state)?raw.state:"idle"; return x; }
+        function buildSaveData() { return {version:SAVE_VERSION,player:p,enemy,travelOptions}; }
+        function restoreSave(raw) { if(raw&&raw.player){p=normalisePlayer(raw.player); enemy=normaliseEnemy(raw.enemy); travelOptions=Array.isArray(raw.travelOptions)?raw.travelOptions:[];} else {p=normalisePlayer(raw); enemy=null; travelOptions=[];} if(!p) throw new Error("Invalid save data"); if(p.state==="combat"&&!enemy){p.state="idle";generateTravelChoices();log("The saved combat encounter could not be restored. Your journey resumes safely.","log-npc");} else if(p.state==="idle"&&travelOptions.length!==3) generateTravelChoices(); if(p.state==="dead") enemy=null; }
+
+        function chooseClass(selectedClass) {
+            p=createBasePlayer();
+            if(selectedClass==="brute"){p.playerClass="The Brute";p.str+=15;p.sta+=15;p.weapon={name:"Rusty Pipe",stat:5,color:"#e0e0e0",rarity:"Common",isWeapon:true,element:"None"};}
+            else if(selectedClass==="scoundrel"){p.playerClass="The Scoundrel";p.dex+=15;p.agi+=15;p.gold+=150;}
+            else if(selectedClass==="talker"){p.playerClass="The Smooth Talker";p.cha+=25;}
+            else if(selectedClass==="cyborg"){p.playerClass="The Cyborg";p.str+=5;p.dex+=5;p.sta+=5;p.agi+=5;p.cha+=5;}
+            else p.playerClass="Unknown Survivor";
+            p.maxHp+=p.sta*2;p.hp=p.maxHp; document.getElementById("char-modal").classList.add("hidden"); document.getElementById("game-container").classList.remove("hidden"); log(`<b>Game Started! You are ${p.playerClass}.</b>`); generateTravelChoices(); updateUI();
+        }
+
+        function saveGame(){ if(!p)return; try{localStorage.setItem(SAVE_KEY,JSON.stringify(buildSaveData()));log("Game Saved to local storage!","log-reward");}catch(e){log("Unable to save the game in this browser.","log-combat");console.error(e);} }
+        function loadGame(){ const saved=localStorage.getItem(SAVE_KEY); if(!saved){alert("No saved game found!");return;} try{restoreSave(JSON.parse(saved));document.getElementById("char-modal").classList.add("hidden");document.getElementById("game-container").classList.remove("hidden");log(p.state==="dead"?"Game loaded. Your survivor is dead.":"Game Loaded successfully!",p.state==="dead"?"log-combat":"log-reward");updateUI();}catch(e){alert("The saved game is invalid or corrupted.");console.error(e);} }
+        function restartGame(){enemy=null;travelOptions=[];p=null;document.getElementById("log").innerHTML="";document.getElementById("inv-modal").classList.add("hidden");document.getElementById("game-container").classList.add("hidden");document.getElementById("char-modal").classList.remove("hidden");}
+
+        function updateUI(){ if(!p)return; document.getElementById("stat-class").innerText=p.playerClass;document.getElementById("stat-lvl").innerText=p.level;document.getElementById("stat-xp").innerText=`${p.xp} / ${p.nextXp}`;document.getElementById("stat-hp").innerText=`${p.hp} / ${p.maxHp}`;document.getElementById("stat-en").innerText=`${p.energy} / ${p.maxEnergy}`;document.getElementById("stat-gold").innerText=p.gold;document.getElementById("stat-food").innerText=p.food;["str","dex","agi","cha","sta"].forEach(k=>document.getElementById(`stat-${k}`).innerText=p[k]);document.getElementById("stat-quest").innerText=p.quest?`Bounty: ${p.quest.progress} / ${p.quest.target}`:"Bounty: None";document.getElementById("stat-packs").innerText=p.packs;document.getElementById("stat-mats").innerText=p.materials;document.getElementById("stat-weap").innerHTML=`<span style="color:${p.weapon.color}">${p.weapon.name} (+${p.weapon.stat}) ${elemIcon(p.weapon.element)}</span>`;document.getElementById("stat-arm").innerHTML=`<span style="color:${p.armor.color}">${p.armor.name} (+${p.armor.stat})</span>`;if(p.companion){document.getElementById("stat-pet").innerText=`${p.companion.name} (Lvl ${p.companion.level})`;document.getElementById("btn-feed-pet").classList.remove("hidden");}else{document.getElementById("stat-pet").innerText="None";document.getElementById("btn-feed-pet").classList.add("hidden");} document.getElementById("travel-actions").classList.toggle("hidden",p.state!=="idle");document.getElementById("combat-actions").classList.toggle("hidden",p.state!=="combat"&&p.state!=="dead");document.getElementById("shop-actions").classList.toggle("hidden",p.state!=="town");document.getElementById("btn-smash").disabled=p.state!=="combat"||p.energy<10;document.getElementById("btn-smoke").disabled=p.state!=="combat"||p.energy<15;document.getElementById("btn-talk").disabled=p.state!=="combat"||p.energy<20||!enemy||enemy.isBoss;document.getElementById("btn-attack").disabled=p.state!=="combat";document.getElementById("btn-flee").disabled=p.state!=="combat";document.getElementById("btn-use-pack-combat").disabled=p.state!=="combat"||p.packs<=0||p.hp>=p.maxHp;document.getElementById("btn-use-pack-travel").disabled=p.state!=="idle"||p.packs<=0||p.hp>=p.maxHp;document.getElementById("btn-restart").classList.toggle("hidden",p.state!=="dead");const pet=document.querySelector('[data-buy="pet"]');if(pet){pet.disabled=Boolean(p.companion);pet.innerText=p.companion?"Pet Adopted":"Adopt Pet (100g)";} }
+        function elemIcon(type){if(type==="Fire")return "🔥";if(type==="Shock")return "⚡";if(type==="Acid")return "🧪";return "";}
+
+        function generateTravelChoices(){ const types=[{type:"Safe",risk:.15},{type:"Normal",risk:.40},{type:"Dangerous",risk:.70}];travelOptions=types.map(x=>({type:x.type,location:r(locations),risk:x.risk}));[0,1,2].forEach(i=>{const b=document.getElementById(`btn-travel-${i+1}`);if(b){b.innerText=`${travelOptions[i].type}: ${travelOptions[i].location}`;b.dataset.index=String(i);}});log(`<span class="log-town">New routes available.</span>`); }
+        function startTravel(index){ if(!p||p.state!=="idle")return;const option=travelOptions[index];if(!option){generateTravelChoices();updateUI();return;}p.state="travel";p.steps++;p.food=Math.max(0,p.food-1);if(p.food===0){p.hp=Math.max(1,p.hp-2);log("You have no food and lose 2 HP from hunger.","log-combat");}if(p.playerClass==="The Cyborg"){p.hp=Math.min(p.maxHp,p.hp+2);log("Your internal battery restores 2 HP.","log-skill");}p.energy=Math.min(p.maxEnergy,p.energy+5);if(Math.random()<option.risk){createEnemy();p.state="combat";log(`You travel through <b>${option.location}</b> and encounter a ${enemy.name}!`,"log-combat");}else if(Math.random()<.35){const gold=randInt(10,30);p.gold+=gold;p.materials+=randInt(0,2);log(`You find ${gold} gold and some useful materials.`,"log-reward");finishStep();}else{const xp=randInt(3,8);gainXP(xp);log(`The route through <b>${option.location}</b> is quiet. You gain ${xp} XP.`,"log-town");finishStep();}updateUI(); }
+        function finishStep(){if(!p)return;if(Math.random()<.12){enterTown();return;}p.state="idle";if(p.food>0)p.hp=Math.min(p.maxHp,p.hp+1);generateTravelChoices();updateUI();}
+        function createEnemy(){const level=Math.max(1,p.level+randInt(-1,1));const boss=Math.random()<.10;const baseHp=25+level*8;enemy={name:`${r(adjs)} ${r(nouns)}`,level,hp:boss?baseHp*2:baseHp,maxHp:boss?baseHp*2:baseHp,str:4+level*2,isBoss:boss,stunned:false};if(boss)enemy.name=`BOSS: ${enemy.name}`;}
+
+        function playerDamage(multiplier=1){const base=p.str+p.weapon.stat+randInt(0,6);let damage=Math.max(1,Math.floor(base*multiplier));if(Math.random()<Math.min(.5,p.dex/100)){damage*=2;log("Critical hit!","log-skill");}return damage;}
+        function enemyTurn(){if(!enemy||enemy.hp<=0||p.state!=="combat")return;if(enemy.stunned){enemy.stunned=false;log(`${enemy.name} is stunned and misses its turn.`,`log-skill`);return;}const hitChance=Math.max(.35,.80-p.agi/100);if(Math.random()<hitChance){const damage=Math.max(1,enemy.str+randInt(0,5)-Math.floor(p.armor.stat/2));p.hp=Math.max(0,p.hp-damage);log(`${enemy.name} hits you for ${damage} damage.`,`log-combat`);}else log(`You dodge ${enemy.name}'s attack.`,`log-skill`);if(p.hp<=0){p.state="dead";enemy=null;log("<b>You have been defeated. Game over.</b>","log-combat");}}
+        function attack(){if(!enemy||p.state!=="combat")return;const damage=playerDamage();enemy.hp=Math.max(0,enemy.hp-damage);log(`You attack ${enemy.name} for ${damage} damage.`,`log-combat`);resolveCombat();}
+        function powerSmash(){if(!enemy||p.state!=="combat"||p.energy<10)return;p.energy-=10;const damage=playerDamage(1.8);enemy.hp=Math.max(0,enemy.hp-damage);enemy.stunned=Math.random()<.35;log(`Power Smash deals ${damage} damage!`,`log-skill`);resolveCombat();}
+        function sweetTalk(){if(!enemy||p.state!=="combat"||p.energy<20||enemy.isBoss)return;p.energy-=20;const chance=Math.min(.80,.25+p.cha/120);if(Math.random()<chance){log(`Your silver tongue convinces ${enemy.name} to leave.`,`log-npc`);enemy=null;finishStep();}else{log(`${enemy.name} isn't buying it.`,`log-npc`);enemyTurn();updateUI();}}
+        function smokeBomb(){if(!enemy||p.state!=="combat"||p.energy<15)return;p.energy-=15;const chance=Math.min(.90,.45+p.agi/100);if(Math.random()<chance){log("You vanish in a cloud of smoke and escape.","log-skill");enemy=null;finishStep();}else{log("The smoke fails to cover your escape.","log-combat");enemyTurn();updateUI();}}
+        function flee(){if(!enemy||p.state!=="combat")return;if(Math.random()<Math.min(.90,.35+p.agi/100)){log("You successfully flee!","log-skill");enemy=null;finishStep();}else{log("You fail to escape.","log-combat");enemyTurn();updateUI();}}
+        function resolveCombat(){if(!enemy)return;if(enemy.hp<=0){const defeated=enemy;const xp=10+defeated.level*5+(defeated.isBoss?25:0);const gold=randInt(10,25)*(defeated.isBoss?2:1);const mats=randInt(1,3)+(defeated.isBoss?2:0);p.gold+=gold;p.materials+=mats;log(`You defeat ${defeated.name}! +${xp} XP, +${gold} gold, +${mats} materials.`,`log-reward`);if(p.quest){p.quest.progress++;if(p.quest.progress>=p.quest.target){p.gold+=p.quest.reward;log(`Bounty complete! You receive ${p.quest.reward} gold.`,`log-reward`);p.quest=null;}}gainXP(xp);enemy=null;finishStep();}else enemyTurn();updateUI();}
+        function gainXP(amount){p.xp+=amount;while(p.xp>=p.nextXp){p.xp-=p.nextXp;p.level++;p.nextXp=Math.floor(p.nextXp*1.5);p.str++;p.dex++;p.agi++;p.cha++;p.sta++;p.maxHp+=2;p.hp=p.maxHp;p.maxEnergy+=2;p.energy=p.maxEnergy;log(`<b>LEVEL UP! You are now level ${p.level}.</b>`,`log-reward`);}}
+
+        function usePack(){if(!p||p.packs<=0||p.hp>=p.maxHp)return;p.packs--;const healed=Math.min(30,p.maxHp-p.hp);p.hp+=healed;log(`Health Pack restores ${healed} HP.`,`log-reward`);updateUI();}
+        function openBag(){if(!p)return;const list=document.getElementById("inv-list");list.innerHTML="";const items=[{name:"Health Packs",value:p.packs},{name:"Materials",value:p.materials}];p.storedGear.forEach((item,i)=>items.push({name:`${item.name} (+${item.stat})`,value:1,sell:Math.max(1,item.stat*15),gearIndex:i}));items.forEach(item=>{const row=document.createElement("div");row.className="inv-item";const info=document.createElement("span");info.className="inv-item-info";const b=document.createElement("b");b.textContent=item.name;const small=document.createElement("small");small.textContent=`Qty: ${item.value}`;info.append(b,small);row.appendChild(info);if(item.gearIndex!==undefined){const btn=document.createElement("button");btn.textContent=`Sell ${item.sell}g`;btn.onclick=()=>{const gear=p.storedGear[item.gearIndex];if(!gear)return;p.gold+=item.sell;p.storedGear.splice(item.gearIndex,1);log(`Sold ${gear.name} for ${item.sell} gold.`,`log-reward`);openBag();updateUI();};row.appendChild(btn);}list.appendChild(row);});document.getElementById("inv-modal").classList.remove("hidden");}
+        function buy(item,cost){if(!p||p.state!=="town")return;if(item==="pet"&&p.companion){log("You already have a companion.","log-npc");updateUI();return;}const finalCost=p.playerClass==="The Smooth Talker"?Math.ceil(cost*.8):cost;if(p.gold<finalCost){log("Not enough gold.","log-combat");return;}if(item==="weapon")p.storedGear.push(p.weapon);if(item==="armor")p.storedGear.push(p.armor);p.gold-=finalCost;if(item==="food")p.food+=5;else if(item==="pack")p.packs++;else if(item==="weapon"){p.weapon=makeGear(true);log(`You bought ${p.weapon.name}.`,`log-reward`);}else if(item==="armor"){p.armor=makeGear(false);log(`You bought ${p.armor.name}.`,`log-reward`);}else if(item==="pet"){p.companion={name:r(adjs)+" "+r(nouns),level:1};log(`You adopted ${p.companion.name}!`,`log-reward`);}updateUI();}
+        function makeGear(isWeapon){const adjective=r(itemAdjs);const base=isWeapon?r(weapons):r(armors);const stat=randInt(3,8)+Math.floor(p.level/2);const elements=["None","Fire","Shock","Acid"];return{name:`${adjective} ${base}`,stat,color:stat>=9?"#f2a600":"#e0e0e0",rarity:stat>=9?"Rare":"Common",isWeapon,element:r(elements)};}
+        function craft(){if(!p||p.state!=="town")return;if(p.materials<5){log("You need 5 materials to craft gear.","log-combat");return;}p.materials-=5;const gear=makeGear(Math.random()<.5);p.storedGear.push(gear);log(`You crafted ${gear.name} (+${gear.stat}). Open your bag to sell it.`,`log-reward`);updateUI();}
+        function bounty(){if(!p||p.state!=="town")return;if(p.quest){log(`Current bounty: defeat ${p.quest.target-p.quest.progress} more enemies.`,`log-npc`);return;}p.quest={target:randInt(2,5),progress:0,reward:randInt(50,120)};log(`New bounty: defeat ${p.quest.target} enemies for ${p.quest.reward} gold.`,`log-npc`);updateUI();}
+        function leaveTown(){if(!p||p.state!=="town")return;p.state="idle";generateTravelChoices();updateUI();}
+        function feedPet(){if(!p||!p.companion||p.food<5)return;p.food-=5;p.companion.level++;p.maxHp+=2;p.hp=Math.min(p.maxHp,p.hp+2);log(`${p.companion.name} enjoys the meal and reaches level ${p.companion.level}!`,`log-reward`);updateUI();}
+        function enterTown(){if(!p)return;p.state="town";log("You arrive at a ramshackle settlement. Welcome to town.","log-town");updateUI();}
+
+        document.querySelectorAll(".class-card").forEach(card=>card.addEventListener("click",()=>chooseClass(card.dataset.class)));
+        document.getElementById("btn-save").addEventListener("click",saveGame);document.getElementById("btn-load").addEventListener("click",loadGame);
+        document.getElementById("btn-travel-1").addEventListener("click",()=>startTravel(0));document.getElementById("btn-travel-2").addEventListener("click",()=>startTravel(1));document.getElementById("btn-travel-3").addEventListener("click",()=>startTravel(2));
+        document.getElementById("btn-use-pack-travel").addEventListener("click",usePack);document.getElementById("btn-open-bag-travel").addEventListener("click",openBag);
+        document.getElementById("btn-attack").addEventListener("click",attack);document.getElementById("btn-smash").addEventListener("click",powerSmash);document.getElementById("btn-talk").addEventListener("click",sweetTalk);document.getElementById("btn-smoke").addEventListener("click",smokeBomb);document.getElementById("btn-flee").addEventListener("click",flee);document.getElementById("btn-use-pack-combat").addEventListener("click",usePack);document.getElementById("btn-restart").addEventListener("click",restartGame);
+        document.getElementById("btn-close-inv").addEventListener("click",()=>document.getElementById("inv-modal").classList.add("hidden"));
+        document.querySelectorAll("[data-buy]").forEach(btn=>btn.addEventListener("click",()=>buy(btn.dataset.buy,Number(btn.dataset.cost))));
+        document.getElementById("btn-craft").addEventListener("click",craft);document.getElementById("btn-bounty").addEventListener("click",bounty);document.getElementById("btn-open-bag-town").addEventListener("click",openBag);document.getElementById("btn-leave-town").addEventListener("click",leaveTown);document.getElementById("btn-feed-pet").addEventListener("click",feedPet);
+        window.ChaosSurvivor={getState:()=>({player:p,enemy,travelOptions}),save:saveGame,load:loadGame,restart:restartGame};
+        updateUI();
+    });
+</script>
+</body>
+</html>
