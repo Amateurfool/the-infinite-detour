@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stationfall: A Text Adventure</title>
+<style>
+  :root { --bg:#070b12; --panel:#0d1420; --panel2:#101b29; --ink:#d7e5f5; --muted:#7f95ad; --accent:#61dafb; --good:#75e09a; --warn:#ffd166; --danger:#ff6b6b; --line:#233449; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 30% 10%, #142238 0, #070b12 45%); color:var(--ink); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; min-height:100vh; }
+  .wrap { max-width:1180px; margin:auto; padding:20px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:15px; }
+  h1 { margin:0; font-size:28px; letter-spacing:.08em; text-transform:uppercase; }
+  .subtitle { color:var(--muted); margin-top:5px; }
+  .grid { display:grid; grid-template-columns: 1.6fr .9fr; gap:15px; }
+  .panel { background:rgba(13,20,32,.94); border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 35px rgba(0,0,0,.25); overflow:hidden; }
+  .panel h2 { font-size:14px; margin:0; padding:11px 14px; border-bottom:1px solid var(--line); color:#9edfff; text-transform:uppercase; letter-spacing:.12em; }
+  #log { height:520px; overflow-y:auto; padding:15px; background:linear-gradient(#0c131e,#09111b); }
+  .entry { margin:0 0 14px; line-height:1.52; }
+  .entry .tag { color:var(--accent); }
+  .entry.good .tag { color:var(--good); }
+  .entry.warn .tag { color:var(--warn); }
+  .entry.danger .tag { color:var(--danger); }
+  .choices { display:flex; flex-wrap:wrap; gap:8px; padding:12px; border-top:1px solid var(--line); background:#0a111b; }
+  button { font:inherit; color:var(--ink); background:#112034; border:1px solid #2c4967; border-radius:7px; padding:9px 11px; cursor:pointer; transition:.15s; }
+  button:hover:not(:disabled) { border-color:var(--accent); color:#fff; transform:translateY(-1px); }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  .side { display:grid; grid-template-rows:auto auto 1fr; gap:15px; min-height:0; }
+  .stats { padding:14px; display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .stat { padding:9px; background:var(--panel2); border:1px solid var(--line); border-radius:8px; }
+  .stat b { display:block; color:#fff; margin-bottom:4px; }
+  .bar { height:7px; background:#1a2839; border-radius:999px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); width:100%; transition:.2s; }
+  .inventory { padding:12px 14px; min-height:150px; }
+  .item { display:flex; justify-content:space-between; gap:8px; padding:7px 0; border-bottom:1px dashed #233449; }
+  .item:last-child { border-bottom:0; }
+  .tiny { color:var(--muted); font-size:12px; }
+  .map { padding:12px 14px 15px; }
+  .mapgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .room { min-height:58px; border:1px solid #22354b; border-radius:6px; padding:7px; font-size:11px; color:#8ca0b5; background:#0c1623; }
+  .room.current { color:#07121a; background:var(--accent); border-color:var(--accent); font-weight:bold; }
+  .room.visited { color:#c7d5e5; border-color:#47627c; }
+  .room.locked { opacity:.55; }
+  .footer { margin-top:14px; text-align:center; color:#627990; font-size:12px; }
+  .ending { padding:25px; text-align:center; }
+  .ending h3 { color:var(--accent); font-size:22px; }
+  @media(max-width:900px){ .grid{grid-template-columns:1fr;} #log{height:430px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>STATIONFALL</h1>
+      <div class="subtitle">A procedural text adventure aboard the dying orbital station <b>Hecate</b>.</div>
+    </div>
+    <button id="restartBtn">Restart</button>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Ship's Log</h2>
+      <div id="log"></div>
+      <div class="choices" id="choices"></div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Status</h2>
+        <div class="stats">
+          <div class="stat"><b>Integrity</b><span id="hpText"></span><div class="bar"><div class="fill" id="hpBar"></div></div></div>
+          <div class="stat"><b>Alert</b><span id="alertText"></span><div class="bar"><div class="fill" id="alertBar"></div></div></div>
+          <div class="stat"><b>Power</b><span id="powerText"></span></div>
+          <div class="stat"><b>Location</b><span id="locText"></span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Inventory</h2>
+        <div class="inventory" id="inventory"></div>
+      </section>
+      <section class="panel">
+        <h2>Station Layout</h2>
+        <div class="map"><div class="mapgrid" id="map"></div></div>
+      </section>
+    </aside>
+  </div>
+  <div class="footer">Every run shuffles the station, clues, and encounters. There are three possible endgame scenarios.</div>
+</div>
+
+<script>
+'use strict';
+
+const LOCATIONS = [
+  ['Docking Ring','DCK'], ['Habitation','HAB'], ['Hydroponics','HYD'], ['Engineering','ENG'],
+  ['Med Bay','MED'], ['Security','SEC'], ['Archive','ARC'], ['Reactor Control','RCT'],
+  ['Observatory','OBS'], ['Cargo Hold','CRG'], ['Comms','COM'], ['Command Deck','CMD'],
+  ['Maintenance','MNT'], ['Machine Shop','MCH'], ['Science Lab','SCI'], ['Escape Pod Bay','POD']
+];
+
+const ITEM_DEFS = {
+  'access chip': 'A black ceramic access chip with a flickering blue edge.',
+  'fusion cell': 'A compact cell holding just enough power for one major system.',
+  'med-kit': 'A sealed trauma kit; old, but still pressurised.',
+  'plasma cutter': 'A maintenance cutter with three safe bursts remaining.',
+  'signal key': 'A hand-held transponder tuned to a rescue protocol.',
+  'red cipher': 'A strip of polymer marked with a sequence of red dots.',
+  'cryo key': 'A brass-coloured key embossed with a snowflake.',
+  'black box': 'A flight recorder labelled HECATE / INCIDENT 77.',
+  'reactor seal': 'A heavy magnetic seal used to isolate reactor conduits.'
+};
+
+let state = null;
+let gameOver = false;
+
+function rnd(n){ return Math.floor(Math.random()*n); }
+function pick(arr){ return arr[rnd(arr.length)]; }
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+function has(item){ return state.inv.has(item); }
+function add(item){ state.inv.add(item); log('FOUND', `${item}: ${ITEM_DEFS[item]||''}`, 'good'); render(); }
+function remove(item){ state.inv.delete(item); render(); }
+function log(tag, text, cls=''){ const el=document.createElement('div'); el.className='entry '+cls; el.innerHTML=`<span class="tag">[${tag}]</span> ${text}`; document.getElementById('log').appendChild(el); document.getElementById('log').scrollTop=1e9; }
+function choices(list){ const c=document.getElementById('choices'); c.innerHTML=''; list.forEach(x=>{const b=document.createElement('button'); b.textContent=x.text; b.disabled=!!x.disabled; b.onclick=x.action; c.appendChild(b);}); }
+function setChoice(text, fn, disabled=false){ choices([{text, action:fn, disabled}]); }
+
+function newGame(){
+  state={
+    hp:100, alert:18, power:62, turns:0, location:null, visited:new Set(), inv:new Set(), flags:{}, rooms:shuffle(LOCATIONS),
+    puzzleA:null, puzzleB:null, puzzleC:null, finalReady:false
+  };
+  gameOver=false;
+  document.getElementById('log').innerHTML='';
+  state.rooms.forEach(([n])=>{});
+  state.location=state.rooms[0][0];
+  state.visited.add(state.location);
+  add('access chip'); add('med-kit');
+  log('SYSTEM','01:13 station time. Docking clamps have failed. Hecate is losing power and falling toward the atmosphere. Emergency core containment is also unstable.','warn');
+  log('SYSTEM',`Your position has been randomised: <b>${state.location}</b>. Find a way to regain control before the station becomes unrecoverable.`);
+  log('OBJECTIVE','You need evidence from the Archive, a route through Engineering, and a choice at the endgame. You can escape, save the station, or expose what happened.');
+  enterLocation();
+}
+
+function locObj(){ return state.rooms.find(r=>r[0]===state.location); }
+function enterLocation(){
+  if(gameOver) return;
+  state.turns++;
+  state.visited.add(state.location);
+  render();
+  const [name,code]=locObj();
+  log(code, describe(name));
+  const encounterRoll=Math.random();
+  if(encounterRoll<0.28) encounter();
+  else if(encounterRoll<0.44) findItem();
+  else if(encounterRoll<0.60) ambient();
+  locationActions(name);
+}
+
+function describe(name){
+  const d={
+    'Docking Ring':'Emergency strobes paint the docking gantries red. A torn service cable thrashes against the hull.',
+    'Habitation':'Capsule doors stand open. Someone has left a kettle boiling in zero-g, droplets orbiting the ceiling.',
+    'Hydroponics':'Dark rows of plants sway as ventilation cuts in and out. Condensation makes the floor treacherous.',
+    'Engineering':'Pipes hiss behind inspection panels. A maintenance display flashes an error every seven seconds.',
+    'Med Bay':'Automated cabinets blink patiently in the half-dark. One diagnostic bed is occupied by a powered-down service drone.',
+    'Security':'A bank of cameras tracks you. The station security AI has not entirely forgotten its job.',
+    'Archive':'Cold storage racks hum. Somewhere in this room is the answer to why Hecate started dying.',
+    'Reactor Control':'A low vibration travels through the deck. Reactor containment is operating outside normal limits.',
+    'Observatory':'The stars look unnaturally still through the armoured glass. The planet below is already filling half the sky.',
+    'Cargo Hold':'Crates drift in microgravity, held by intermittent magnetic clamps.',
+    'Comms':'A weak rescue carrier comes and goes like a heartbeat. The transmitter is damaged but not dead.',
+    'Command Deck':'The bridge smells of overheated insulation. The master display still knows your name.',
+    'Maintenance':'Service ducts and cable trunks branch in every direction. Someone has recently been here.',
+    'Machine Shop':'Tools hang neatly on magnetic rails. One locker has been forced open from the inside.',
+    'Science Lab':'Experiment pods show signs of abrupt shutdown. A sample chamber remains sealed.',
+    'Escape Pod Bay':'Rows of emergency pods. Most status lights are dark; one pod is reporting READY.'
+  }; return d[name]||'The lights flicker and the station groans.';
+}
+
+function ambient(){
+  const lines=[
+    'A distant metallic knock travels through the station frame.',
+    'Gravity cuts for three seconds, then returns with an unpleasant jolt.',
+    'Your helmet speaker catches half a sentence: “…not supposed to wake…”',
+    'Something moves behind a pressure door. When it opens, there is nothing there.',
+    'A maintenance bot passes you, pauses, and quietly prints “RUN”.'
+  ]; log('AMBIENT',pick(lines),'warn');
+}
+
+function encounter(){
+  const events=[
+    ()=>{ log('ENCOUNTER','A panicked technician floats out of a hatch. “You are alive? Good. Take this — I cannot go back.”'); if(!has('fusion cell')) add('fusion cell'); state.alert=Math.min(100,state.alert+5); },
+    ()=>{ log('ENCOUNTER','A security drone locks onto you. Its IFF database is corrupted. You have seconds.','danger'); choices([{text:'Talk it down',action:()=>{state.alert=Math.max(0,state.alert-8); log('DRONE','Your old maintenance credentials somehow pass.','good'); locationActions(state.location); render();}}, {text:'Hide',action:()=>{state.hp-=8;state.alert+=4;log('DRONE','It fires into the corridor before losing you.','danger');locationActions(state.location);render();}}, {text:'Disable it',action:()=>{if(has('plasma cutter')){remove('plasma cutter');log('DRONE','Three plasma bursts later, the drone goes dark.','good');}else{state.hp-=20;state.alert+=10;log('DRONE','Without the proper tool, the attempt hurts more than the drone.','danger');}locationActions(state.location);render();}}]); },
+    ()=>{ state.alert=Math.min(100,state.alert+12); state.hp-=5; log('ENCOUNTER','A hull vent slams open. You survive, but the pressure shock leaves you bruised.','danger'); },
+    ()=>{ log('ENCOUNTER','You meet Mara, the station’s operations officer. She refuses to help until you prove you are not part of the sabotage.'); if(has('red cipher')){log('MARA','She recognises the cipher. “Fine. The reactor has a manual bypass. Find the black box.”','good'); state.flags.mara=true;} else {log('MARA','“Bring me the red cipher from Security. Then we talk.”');} }
+  ];
+  pick(events)();
+}
+
+function findItem(){
+  const possible=['fusion cell','plasma cutter','signal key','red cipher','cryo key','black box','reactor seal'];
+  const missing=possible.filter(x=>!has(x));
+  if(!missing.length) return;
+  const item=pick(missing);
+  log('SCAVENGE','You discover something useful among the debris.'); add(item);
+}
+
+function locationActions(name){
+  if(gameOver) return;
+  const a=[];
+  a.push({text:'Move to another location',action:moveMenu});
+  a.push({text:'Search the area',action:searchArea});
+  if(name==='Security') a.push({text:'Access security terminal',action:securityPuzzle});
+  if(name==='Archive') a.push({text:'Decode archived incident',action:archivePuzzle});
+  if(name==='Engineering') a.push({text:'Work on the reactor bypass',action:engineeringPuzzle});
+  if(name==='Comms') a.push({text:'Attempt emergency transmission',action:commsAction});
+  if(name==='Escape Pod Bay') a.push({text:'Inspect the READY escape pod',action:podAction});
+  if(name==='Command Deck') a.push({text:'Open the master control panel',action:commandAction});
+  if(name==='Med Bay') a.push({text:'Use med-kit',action:healAction,disabled:!has('med-kit')||state.hp>=100});
+  if(name==='Hydroponics') a.push({text:'Harvest emergency supplies',action:hydroAction});
+  if(name==='Cargo Hold') a.push({text:'Search sealed cargo',action:cargoAction});
+  choices(a);
+}
+
+function searchArea(){
+  state.turns++; state.alert=Math.min(100,state.alert+2); state.power=Math.max(0,state.power-2);
+  const [name]=locObj();
+  const special={
+    'Machine Shop':()=>{if(!has('plasma cutter')) add('plasma cutter'); else log('SEARCH','Only spare cutting discs remain.');},
+    'Maintenance':()=>{if(!has('reactor seal')) add('reactor seal'); else log('SEARCH','You find only cable ties and dust.');},
+    'Science Lab':()=>{if(!has('cryo key')) add('cryo key'); else log('SEARCH','A sample container is empty.');},
+    'Docking Ring':()=>{if(!has('signal key')) add('signal key'); else log('SEARCH','The docking bay is stripped bare.');},
+    'Command Deck':()=>{if(!has('black box')) add('black box'); else log('SEARCH','The command consoles are mostly dead.');}
+  };
+  if(special[name]) special[name](); else if(Math.random()<0.38) findItem(); else log('SEARCH','Nothing immediately useful, but you notice fresh tool marks on one of the access panels.');
+  checkFail();
+}
+
+function moveMenu(){
+  const options=shuffle(state.rooms).slice(0,6).map(([n,c])=>({text:`${n} [${c}]`,action:()=>{state.location=n;enterLocation();}}));
+  options.push({text:'Back',action:()=>locationActions(state.location)});
+  choices(options);
+}
+
+function securityPuzzle(){
+  if(state.flags.securitySolved){log('SECURITY','The terminal is already under your control.'); locationActions(state.location);return;}
+  log('PUZZLE','The security terminal asks for a four-symbol code. A note on the desk reads: “Watch, listen, then remember the lights.”');
+  const answer='7142'; state.puzzleA=answer;
+  log('CLUE','The terminal briefly flashes: GREEN = 7, BLUE = 1, WHITE = 4, RED = 2.');
+  choices(['7142','3816','5029'].map(x=>({text:x,action:()=>{if(x===answer){state.flags.securitySolved=true; state.alert=Math.max(0,state.alert-18); if(!has('red cipher')) add('red cipher'); log('SECURITY','Access granted. The red cipher is stored in a hidden drawer.','good');}else{state.hp-=7;state.alert+=8;log('SECURITY','Wrong code. A stun pulse catches your shoulder.','danger');}checkFail();locationActions(state.location);}})));
+}
+
+function archivePuzzle(){
+  if(state.flags.archiveSolved){log('ARCHIVE','Incident 77 is already decrypted.'); locationActions(state.location);return;}
+  if(!has('red cipher')){log('ARCHIVE','The archive requires a physical decryption key: a red cipher.','warn'); locationActions(state.location); return;}
+  log('PUZZLE','You insert the red cipher. The archive asks: “Which came first — the blackout, the reactor spike, or the false distress call?”');
+  const options=['blackout','reactor spike','false distress call'];
+  const answer='false distress call';
+  choices(options.map(x=>({text:x,action:()=>{if(x===answer){state.flags.archiveSolved=true;if(!has('black box')) add('black box');log('ARCHIVE','The recording reveals that someone deliberately created a false distress signal to lure a rescue ship — and trapped the crew inside.','good');}else{state.alert+=6;log('ARCHIVE','The archive rejects the answer and locks you out for thirty seconds.','danger');}checkFail();locationActions(state.location);}})));
+}
+
+function engineeringPuzzle(){
+  if(!state.flags.securitySolved){log('ENGINEERING','The bypass console rejects you. Security authorisation is required.'); locationActions(state.location);return;}
+  if(state.flags.engineeringSolved){log('ENGINEERING','The manual bypass is already configured.'); locationActions(state.location);return;}
+  if(!has('reactor seal')||!has('fusion cell')){log('ENGINEERING','The bypass needs a reactor seal and a fusion cell.'); locationActions(state.location);return;}
+  log('PUZZLE','Three valves: A feeds cooling, B feeds containment, C feeds reserve power. The display says: “Close the valve that is stealing power, not the one that is keeping you alive.”');
+  choices(['A','B','C'].map(x=>({text:`Close ${x}`,action:()=>{if(x==='C'){state.flags.engineeringSolved=true;state.power=100;remove('fusion cell');remove('reactor seal');log('ENGINEERING','You reroute reserve power, seal the reactor conduit, and stabilise the station.','good');}else{state.hp-=12;state.alert+=10;state.power=Math.max(0,state.power-8);log('ENGINEERING','The wrong valve dumps heat into the maintenance loop.','danger');}checkFail();locationActions(state.location);}})));
+}
+
+function commsAction(){
+  if(!has('signal key')){log('COMMS','The transmitter needs an external signal key.');locationActions(state.location);return;}
+  if(!state.flags.archiveSolved){log('COMMS','You can transmit, but without knowing the station’s story you cannot decide what message to send.');locationActions(state.location);return;}
+  state.flags.rescue=true; state.alert=Math.max(0,state.alert-15); log('COMMS','You send a clean distress call with the decoded incident attached. Something out there answers.','good'); locationActions(state.location);
+}
+
+function podAction(){
+  if(has('cryo key') && state.flags.securitySolved){ log('POD','The pod accepts the cryo key. Its navigation system can plot a safe trajectory.'); state.flags.podReady=true; } else log('POD','The pod is operational but locked behind a manual authorisation seal. You need the cryo key and Security clearance.','warn');
+  if(state.flags.podReady) setChoice('Launch the escape pod',endEscape);
+  else locationActions(state.location);
+}
+
+function commandAction(){
+  if(!state.flags.archiveSolved){log('COMMAND','The command panel is asking for incident authorisation. You need to know what happened first.');locationActions(state.location);return;}
+  log('COMMAND','You can now choose what Hecate becomes. The master panel offers three protocols.');
+  choices([
+    {text:'Save yourself — launch the escape pod',action:endEscape,disabled:!state.flags.podReady},
+    {text:'Save Hecate — attempt a full reactor stabilisation',action:endSaveStation,disabled:!state.flags.engineeringSolved},
+    {text:'Expose the crime — broadcast Incident 77 to every relay',action:endExpose,disabled:!state.flags.rescue}
+  ]);
+}
+
+function healAction(){if(has('med-kit')){remove('med-kit');state.hp=Math.min(100,state.hp+35);log('MED','You patch yourself up. +35 integrity.','good');}locationActions(state.location);}
+function hydroAction(){if(!state.flags.hydro){state.flags.hydro=true;state.hp=Math.min(100,state.hp+8);log('HYD','You find nutrient gel and sterile water. Your condition improves slightly.','good');}else log('HYD','You have already harvested the useful supplies.');locationActions(state.location);}
+function cargoAction(){if(!state.flags.cargo){state.flags.cargo=true;state.alert=Math.max(0,state.alert-5);log('CARGO','A sealed crate contains old repair foam. You reinforce a damaged section of your suit.','good');}else log('CARGO','Only empty containers remain.');locationActions(state.location);}
+
+function endEscape(){ending('ESCAPE','You launch from Hecate in the last functional pod. As the station dwindles behind you, you realise you are carrying the only complete copy of Incident 77. You survived — and tomorrow the authorities will have questions.');}
+function endSaveStation(){ending('WARDEN','You stay. The reactor screams as you manually balance the bypass, but the containment field finally settles. Hecate drops into a controllable orbit. Rescue ships will arrive. You will be the station’s reluctant warden until then.');}
+function endExpose(){ending('EXPOSURE','You route the archive to every surviving relay. Incident 77 becomes impossible to bury. The station may still be lost, but the people responsible cannot erase what happened. Somewhere beyond the blackout, a rescue carrier changes course toward you.');}
+function ending(title,text){gameOver=true;document.getElementById('choices').innerHTML='';log('ENDGAME',`<div class="ending"><h3>${title}</h3><p>${text}</p><p class="tiny">Run summary: ${state.turns} actions • ${state.visited.size} locations visited • ${state.inv.size} items remaining</p></div>`);}
+function checkFail(){
+  state.hp=Math.max(0,state.hp); state.alert=Math.max(0,Math.min(100,state.alert)); state.power=Math.max(0,state.power);
+  if(state.hp<=0 && !gameOver) ending('LOSS','Your suit fails before you can reach safety. Hecate continues its silent fall without you.');
+  if(state.power<=0 && !gameOver) ending('LOSS','The last emergency power reserve dies. Doors seal, lights vanish, and the station goes dark.');
+}
+
+function render(){
+  document.getElementById('hpText').textContent=`${state?.hp ?? 0}%`;
+  document.getElementById('hpBar').style.width=`${state?.hp ?? 0}%`;
+  document.getElementById('alertText').textContent=`${state?.alert ?? 0}%`;
+  document.getElementById('alertBar').style.width=`${state?.alert ?? 0}%`;
+  document.getElementById('powerText').textContent=`${state?.power ?? 0}%`;
+  document.getElementById('locText').textContent=state?.location||'-';
+  const inv=document.getElementById('inventory'); inv.innerHTML='';
+  if(!state||state.inv.size===0){inv.innerHTML='<div class="tiny">Empty</div>';} else state.inv.forEach(i=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<span>${i}</span><span class="tiny">${ITEM_DEFS[i]||''}</span>`;inv.appendChild(d);});
+  const map=document.getElementById('map'); map.innerHTML='';
+  (state?.rooms||[]).forEach(([n,c])=>{const d=document.createElement('div');d.className='room '+(n===state.location?'current ': '')+(state.visited.has(n)?'visited':'');d.innerHTML=`<b>${c}</b><br>${n}`;map.appendChild(d);});
+}
+
+document.getElementById('restartBtn').onclick=newGame;
+newGame();
+</script>
+</body>
+</html>
