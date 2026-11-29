@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autonomous Orbital Flight Simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050912;color:#dce9ff;font-family:Consolas,monospace;overflow:hidden}
+#wrap{display:flex;height:100vh}canvas{display:block;background:#02050a;flex:1}
+#panel{width:330px;background:#09111d;border-left:1px solid #24364d;padding:14px;overflow:auto}
+h1{font-size:18px;margin:0 0 8px;color:#7dd3fc}h2{font-size:13px;color:#a5b4fc;margin:16px 0 7px}
+.stat{display:flex;justify-content:space-between;padding:3px 0;font-size:12px;border-bottom:1px solid #152336}
+.val{color:#fff}.good{color:#67e8f9}.warn{color:#fbbf24}.bad{color:#fb7185}
+button{width:100%;margin:4px 0;padding:9px;background:#13243a;border:1px solid #31506f;color:#dce9ff;border-radius:4px;cursor:pointer;font:12px Consolas}
+button:hover{background:#1a3553}button.active{background:#155e75;border-color:#67e8f9}
+.small{font-size:10px;color:#8fa5be;line-height:1.45}.legend{font-size:11px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="wrap">
+<canvas id="sim"></canvas>
+<aside id="panel">
+<h1>AUTONOMOUS ORBITAL FLIGHT</h1>
+<div class="small">Self-flying spacecraft • Newtonian gravity • patched-conic style transfer • atmospheric drag • powered ascent • orbital rendezvous</div>
+<h2>MISSION</h2>
+<div class="stat"><span>Phase</span><span id="phase" class="val good">INITIALISING</span></div>
+<div class="stat"><span>Mission time</span><span id="time" class="val">0 s</span></div>
+<div class="stat"><span>Altitude</span><span id="alt" class="val">0 km</span></div>
+<div class="stat"><span>Velocity</span><span id="vel" class="val">0 km/s</span></div>
+<div class="stat"><span>Orbital speed</span><span id="orb" class="val">0 km/s</span></div>
+<div class="stat"><span>Fuel</span><span id="fuel" class="val">100%</span></div>
+<div class="stat"><span>Distance to station</span><span id="dist" class="val">—</span></div>
+<div class="stat"><span>Relative speed</span><span id="rel" class="val">—</span></div>
+<div class="stat"><span>G-load</span><span id="g" class="val">1.00 g</span></div>
+<h2>AUTOPILOT</h2>
+<button id="pause">PAUSE</button>
+<button id="reset">RESET MISSION</button>
+<div class="legend">
+<b>Flight computer:</b><br>
+1. Launch vertically through atmosphere<br>
+2. Pitch east and build orbital velocity<br>
+3. Circularise at target altitude<br>
+4. Phase orbit toward station<br>
+5. Execute Hohmann-style rendezvous<br>
+6. Match station velocity<br>
+7. Approach and dock automatically
+</div>
+<h2>SIMULATION</h2>
+<div class="stat"><span>Time scale</span><span id="scale" class="val">20×</span></div>
+<input id="speed" type="range" min="1" max="120" value="20" style="width:100%">
+<div class="small">Drag the slider to accelerate or slow simulation time. The visual display is not to scale; telemetry uses SI-based physics.</div>
+<h2>PHYSICS</h2>
+<div class="small">Earth-like body: μ = 3.986×10¹⁴ m³/s², radius = 6371 km. Spacecraft uses thrust-limited acceleration, inverse-square gravity, exponential atmosphere and a simple guidance/autopilot controller. Station follows a circular orbit.</div>
+</aside>
+</div>
+<script>
+const c=document.getElementById('sim'),ctx=c.getContext('2d');
+let W,H,D,paused=false,simTime=0,phase="LAUNCH",fuel=1,last=performance.now(),speedScale=20;
+const earth={R:6371e3,mu:3.986004418e14,rot:7.2921159e-5};
+const ship={m:42000,dry:16000,maxT:1.35e6,Isp:345,dragCd:.32,area:18,x:earth.R+10,y:0,vx:0,vy:0,heading:Math.PI/2,acc:0};
+const station={r:earth.R+400e3,theta:.15};
+const G0=9.80665;
+function reset(){
+ simTime=0;fuel=1;phase="LAUNCH";paused=false;
+ ship.x=earth.R+10;ship.y=0;ship.vx=0;ship.vy=0;ship.heading=Math.PI/2;
+ station.theta=.15; document.getElementById('pause').textContent="PAUSE";
+}
+function mag(x,y){return Math.hypot(x,y)}
+function wrap(a){return Math.atan2(Math.sin(a),Math.cos(a))}
+function state(){
+ const r=mag(ship.x,ship.y), rr=station.r;
+ const stx=rr*Math.cos(station.theta),sty=rr*Math.sin(station.theta);
+ const stv=Math.sqrt(earth.mu/rr),svx=-stv*Math.sin(station.theta),svy=stv*Math.cos(station.theta);
+ return {r,alt:r-earth.R,stx,sty,svx,svy,dist:Math.hypot(ship.x-stx,ship.y-sty),rel:Math.hypot(ship.vx-svx,ship.vy-svy),
+   radial:(ship.x*ship.vx+ship.y*ship.vy)/r,tan:(ship.x*ship.vy-ship.y*ship.vx)/r};
+}
+function guidance(dt){
+ const s=state(),r=s.r;
+ let thrust=0, desired=0;
+ if(phase==="LAUNCH"){
+   thrust=1;
+   if(s.alt>45e3) phase="GRAVITY TURN";
+ } else if(phase==="GRAVITY TURN"){
+   thrust=1;
+   desired=Math.atan2(ship.y,ship.x)+Math.PI/2;
+   // pitch progressively toward horizontal
+   const p=Math.min(1,(s.alt-45e3)/105e3);
+   desired=Math.atan2(ship.y,ship.x)+Math.PI/2*(0.15+0.85*p);
+   if(s.alt>180e3) phase="ORBIT INSERTION";
+ } else if(phase==="ORBIT INSERTION"){
+   thrust=1;
+   desired=Math.atan2(ship.y,ship.x)+Math.PI/2;
+   const vc=Math.sqrt(earth.mu/r);
+   if(s.tan>=vc*.997 && Math.abs(s.radial)<120) phase="ORBITAL PHASING";
+ } else if(phase==="ORBITAL PHASING"){
+   // Aim for the station's orbital altitude with a gently biased tangential burn.
+   const vc=Math.sqrt(earth.mu/r), target=station.r;
+   desired=Math.atan2(ship.y,ship.x)+Math.PI/2;
+   if(Math.abs(r-target)<1500 && Math.abs(s.radial)<10) phase="RENDEZVOUS";
+   // correct altitude/velocity continuously
+   const targetV=Math.sqrt(earth.mu/target);
+   const dv=(targetV-s.tan);
+   thrust=Math.min(1,Math.max(.12,Math.abs(dv)/120));
+   if(Math.abs(dv)<2 && Math.abs(r-target)<5000) thrust=.08;
+ } else if(phase==="RENDEZVOUS"){
+   const dx=s.stx-ship.x,dy=s.sty-ship.y;
+   const dvx=s.svx-ship.vx,dvy=s.svy-ship.vy;
+   // Proportional navigation / pursuit blended with velocity matching.
+   desired=Math.atan2(dy+dvx*160,dx+dvy*160);
+   const desiredSpeed=Math.min(120,Math.max(2,s.dist/250));
+   const cur=mag(ship.vx,ship.vy);
+   const err=desiredSpeed-cur;
+   thrust=Math.min(1,Math.max(.02,Math.abs(err)/40));
+   if(s.dist<1200 && s.rel<1.5) phase="FINAL APPROACH";
+ } else if(phase==="FINAL APPROACH"){
+   const dx=s.stx-ship.x,dy=s.sty-ship.y;
+   desired=Math.atan2(dy,dx);
+   thrust=Math.min(1,Math.max(.005,s.rel/8));
+   if(s.dist<25 && s.rel<.08){phase="DOCKED";ship.vx=s.svx;ship.vy=s.svy;thrust=0}
+ } else {thrust=0}
+ if(phase==="DOCKED") return {thrust:0,angle:ship.heading};
+ // Rotate spacecraft toward commanded vector, limited steering rate.
+ let da=wrap(desired-ship.heading),maxTurn=0.035*dt;
+ ship.heading+=Math.max(-maxTurn,Math.min(maxTurn,da));
+ return {thrust,angle:ship.heading};
+}
+function step(dt){
+ if(paused)return;
+ const s=state();
+ station.theta=wrap(station.theta+Math.sqrt(earth.mu/station.r**3)*dt);
+ const guide=guidance(dt);
+ let T=0;
+ if(fuel>0 && guide.thrust>0 && phase!=="DOCKED"){
+   T=ship.maxT*guide.thrust;
+   const flow=T/(345*G0);
+   const dm=flow*dt;
+   fuel=Math.max(0,fuel-dm/(ship.m-ship.dry));
+ } else T=0;
+ const r=mag(ship.x,ship.y),alt=r-earth.R;
+ const gx=-earth.mu*ship.x/(r*r*r),gy=-earth.mu*ship.y/(r*r*r);
+ // Exponential atmosphere, with rotating atmosphere for drag.
+ let dx=0,dy=0;
+ if(alt<150e3){
+   const rho0=1.225,scaleH=8500;
+   const rho=rho0*Math.exp(-Math.max(0,alt)/scaleH);
+   const avx=-earth.rot*ship.y,avy=earth.rot*ship.x;
+   const rvx=ship.vx-avx,rvy=ship.vy-avy;
+   const q=.5*rho*mag(rvx,rvy)**2;
+   dx=-q*ship.dragCd*ship.area*rvx/(ship.m);
+   dy=-q*ship.dragCd*ship.area*rvy/(ship.m);
+ }
+ const tx=Math.cos(guide.angle)*T/ship.m,ty=Math.sin(guide.angle)*T/ship.m;
+ const ax=gx+dx+tx,ay=gy+dy+ty;
+ ship.vx+=ax*dt;ship.vy+=ay*dt;ship.x+=ship.vx*dt;ship.y+=ship.vy*dt;
+ if(alt<0){ship.x*=earth.R/r;ship.y*=earth.R/r;ship.vx*=.2;ship.vy*=.2;phase="IMPACT / ABORT"}
+ simTime+=dt;
+ ship.acc=Math.hypot(ax,ay)/G0;
+}
+function draw(){
+ W=c.width=innerWidth-330;H=c.height=innerHeight;
+ ctx.fillStyle="#02050a";ctx.fillRect(0,0,W,H);
+ // stars
+ const seed=12345;
+ for(let i=0;i<180;i++){let x=(i*97.31)%W,y=(i*53.17)%H,a=.25+.45*((i*17)%10)/10;ctx.fillStyle=`rgba(190,220,255,${a})`;ctx.fillRect(x,y,1,1)}
+ const s=state();
+ const scale=Math.min(W,H)*.36/(earth.R+station.r);
+ const cx=W/2,cy=H/2;
+ function P(x,y){return [cx+x*scale,cy-y*scale]}
+ // planet
+ const er=earth.R*scale;
+ ctx.beginPath();ctx.arc(cx,cy,er,0,Math.PI*2);ctx.fillStyle="#173c5a";ctx.fill();
+ ctx.strokeStyle="#2d789c";ctx.stroke();
+ // atmosphere
+ ctx.beginPath();ctx.arc(cx,cy,er+150e3*scale,0,Math.PI*2);ctx.strokeStyle="rgba(91,210,255,.22)";ctx.stroke();
+ // orbit
+ ctx.beginPath();ctx.arc(cx,cy,station.r*scale,0,Math.PI*2);ctx.strokeStyle="rgba(120,180,220,.35)";ctx.setLineDash([5,6]);ctx.stroke();ctx.setLineDash([]);
+ // station
+ const sp=P(station.r*Math.cos(station.theta),station.r*Math.sin(station.theta));
+ ctx.save();ctx.translate(sp[0],sp[1]);ctx.rotate(-station.theta);
+ ctx.fillStyle="#dbeafe";ctx.fillRect(-12,-3,24,6);ctx.fillStyle="#60a5fa";ctx.fillRect(-28,-2,12,4);ctx.fillRect(16,-2,12,4);ctx.restore();
+ // ship
+ const pp=P(ship.x,ship.y);
+ ctx.save();ctx.translate(pp[0],pp[1]);ctx.rotate(-ship.heading);
+ ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-8,-5);ctx.lineTo(-5,0);ctx.lineTo(-8,5);ctx.closePath();ctx.fillStyle="#f8fafc";ctx.fill();
+ ctx.fillStyle="#67e8f9";ctx.fillRect(-7,-2,5,4);
+ ctx.restore();
+ // target line
+ if(phase==="RENDEZVOUS"||phase==="FINAL APPROACH"){
+  ctx.beginPath();ctx.moveTo(pp[0],pp[1]);ctx.lineTo(sp[0],sp[1]);ctx.strokeStyle="rgba(103,232,249,.5)";ctx.stroke();
+ }
+ ctx.fillStyle="#bfe7ff";ctx.font="12px Consolas";
+ ctx.fillText("AUTONOMOUS FLIGHT COMPUTER",18,24);
+ ctx.fillText("Earth-like gravity field • orbital reference frame",18,42);
+}
+function ui(){
+ const s=state();
+ const q=id=>document.getElementById(id);
+ q('phase').textContent=phase;
+ q('time').textContent=simTime.toFixed(0)+" s";
+ q('alt').textContent=(s.alt/1000).toFixed(1)+" km";
+ q('vel').textContent=(mag(ship.vx,ship.vy)/1000).toFixed(3)+" km/s";
+ q('orb').textContent=(Math.sqrt(earth.mu/s.r)/1000).toFixed(3)+" km/s";
+ q('fuel').textContent=(fuel*100).toFixed(1)+"%";
+ q('dist').textContent=phase==="LAUNCH"||phase==="GRAVITY TURN"||phase==="ORBIT INSERTION" ? "—" : (s.dist/1000).toFixed(2)+" km";
+ q('rel').textContent=phase==="LAUNCH"||phase==="GRAVITY TURN"||phase==="ORBIT INSERTION" ? "—" : (s.rel*1000).toFixed(1)+" m/s";
+ q('g').textContent=ship.acc.toFixed(2)+" g";
+ q('scale').textContent=speedScale+"×";
+}
+document.getElementById('pause').onclick=()=>{paused=!paused;document.getElementById('pause').textContent=paused?"RESUME":"PAUSE"};
+document.getElementById('reset').onclick=reset;
+document.getElementById('speed').oninput=e=>speedScale=+e.target.value;
+function loop(now){
+ const real=Math.min(.05,(now-last)/1000);last=now;
+ if(!paused){
+   let remaining=real*speedScale;
+   while(remaining>0){let dt=Math.min(.05,remaining);step(dt);remaining-=dt}
+ }
+ draw();ui();requestAnimationFrame(loop);
+}
+addEventListener('resize',draw);reset();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
