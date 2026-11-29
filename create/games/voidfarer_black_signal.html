@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOIDFARER: The Black Signal</title>
+<style>
+:root{--bg:#070b12;--panel:#101824;--panel2:#0c131e;--line:#26384c;--text:#d9e7f5;--muted:#8095aa;--cyan:#57d9ff;--amber:#ffc857;--red:#ff637d;--green:#70e39b;--purple:#bd8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#172a40 0,#070b12 45%);color:var(--text);font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+#app{max-width:1450px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:8px 4px 14px}
+h1{margin:0;font-size:25px;letter-spacing:3px;color:#eaf7ff}.subtitle{color:var(--muted);font-size:12px;letter-spacing:1px}
+button{background:#142335;border:1px solid #34506a;color:var(--text);padding:9px 12px;border-radius:5px;cursor:pointer;font-weight:650}button:hover{border-color:var(--cyan);background:#193149}button:disabled{opacity:.35;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:285px 1fr 330px;gap:12px;margin-top:12px}.panel{background:linear-gradient(180deg,#111b28,#0b121b);border:1px solid var(--line);border-radius:7px;box-shadow:0 8px 25px #0005}.pad{padding:14px}
+h2,h3{margin:0 0 9px}.section{margin-bottom:13px}.label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted)}
+.stat{display:flex;justify-content:space-between;margin:5px 0}.bar{height:7px;background:#05080d;border-radius:4px;overflow:hidden;margin:4px 0 9px}.fill{height:100%;transition:.25s}.cyan{background:var(--cyan)}.green{background:var(--green)}.amber{background:var(--amber)}.red{background:var(--red)}.purple{background:var(--purple)}
+#screen{min-height:640px}.titleRow{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:10px}.location{font-size:23px}.coords{color:var(--muted);font-family:monospace}
+.log{height:205px;overflow:auto;background:#060a10;border:1px solid #1d2b3a;border-radius:5px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:12px}.log div{margin-bottom:6px}.time{color:#5f7890}.event{color:#a9dfff}.danger{color:var(--red)}.good{color:var(--green)}.warning{color:var(--amber)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.actions button{min-height:43px}
+.card{background:#0a1119;border:1px solid #203044;border-radius:6px;padding:11px;margin:8px 0}.card h3{font-size:15px}.small{font-size:12px;color:var(--muted)}.tag{display:inline-block;padding:2px 6px;border:1px solid #36536c;border-radius:10px;font-size:10px;margin:2px;color:#9fc5dc}
+#map{height:350px;position:relative;background:radial-gradient(circle at center,#0c1b29,#05080d 70%);overflow:hidden;border:1px solid #203044;border-radius:5px}.star{position:absolute;width:2px;height:2px;background:#9eb8cc;border-radius:50%}.node{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid var(--cyan);background:#07101a;transform:translate(-50%,-50%);cursor:pointer;z-index:2}.node:hover{box-shadow:0 0 16px var(--cyan)}.node.visited{border-color:#71859a}.node.current{background:var(--cyan);box-shadow:0 0 18px var(--cyan)}.node.dangerNode{border-color:var(--red)}.route{position:absolute;height:1px;background:#294458;transform-origin:left center;z-index:1}
+.choice{display:block;width:100%;text-align:left;margin:7px 0}.choice strong{color:var(--cyan)}.disabledText{color:#627789}.crew{display:flex;gap:9px;align-items:center}.avatar{width:38px;height:38px;border:1px solid #45627a;border-radius:50%;display:grid;place-items:center;background:#152433;font-weight:800}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:10}.modal.show{display:grid}.modalBox{width:min(760px,92vw);max-height:85vh;overflow:auto;background:#0c151f;border:1px solid #3a566e;border-radius:8px;padding:20px;box-shadow:0 20px 70px #000}.terminal{font-family:ui-monospace,Consolas,monospace;color:#a9dfff;white-space:pre-wrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.inventory{display:flex;flex-wrap:wrap;gap:5px}.footer{margin-top:10px;color:#52687a;text-align:center;font-size:11px}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}#screen{grid-column:1/-1;grid-row:1}.left{grid-column:1}.right{grid-column:2}}@media(max-width:700px){.grid{display:block}.panel{margin-bottom:10px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="top"><div><h1>VOIDFARER</h1><div class="subtitle">THE BLACK SIGNAL // DEEP-SPACE SALVAGE & EXPLORATION</div></div><div><button onclick="saveGame()">SAVE</button> <button onclick="loadGame()">LOAD</button> <button onclick="newGame()">NEW SHIP</button></div></div>
+
+<div class="grid">
+<aside class="panel left pad">
+<div class="section"><div class="label">Vessel</div><h2 id="shipName">VFS Wayfarer</h2><div class="small" id="shipClass">Survey Corvette • Mk II</div></div>
+<div class="section">
+<div class="stat"><span>Hull</span><b id="hullText"></b></div><div class="bar"><div id="hullBar" class="fill cyan"></div></div>
+<div class="stat"><span>Shields</span><b id="shieldText"></b></div><div class="bar"><div id="shieldBar" class="fill purple"></div></div>
+<div class="stat"><span>Fuel</span><b id="fuelText"></b></div><div class="bar"><div id="fuelBar" class="fill amber"></div></div>
+<div class="stat"><span>Reactor</span><b id="reactorText"></b></div><div class="bar"><div id="reactorBar" class="fill green"></div></div>
+</div>
+<div class="section"><div class="label">Captain</div><div id="captain">Unassigned</div></div>
+<div class="section"><div class="label">Crew</div><div id="crew"></div></div>
+<div class="section"><div class="label">Resources</div><div class="stat"><span>Credits</span><b id="credits"></b></div><div class="stat"><span>Data</span><b id="data"></b></div><div class="stat"><span>Relics</span><b id="relics"></b></div></div>
+<div class="section"><div class="label">Ship modules</div><div id="modules"></div></div>
+</aside>
+
+<main id="screen" class="panel pad">
+<div class="titleRow"><div><div class="location" id="locName">Hangar Ring</div><div class="coords" id="locDesc"></div></div><div id="threat"></div></div>
+<div id="content"></div>
+</main>
+
+<aside class="panel right pad">
+<div class="section"><div class="label">Star chart</div><div id="map"></div><div class="small">Click a connected system to travel. Unknown systems may contain things that really wish you hadn't arrived.</div></div>
+<div class="section"><div class="label">Ship's log</div><div class="log" id="log"></div></div>
+<div class="section"><div class="label">Objectives</div><div id="objectives"></div></div>
+</aside>
+</div>
+<div class="footer">VOIDFARER — a systems-driven sci-fi adventure. No lasers were harmed in the making of this prototype.</div>
+</div>
+
+<div id="modal" class="modal"><div class="modalBox"><div id="modalBody"></div><br><button onclick="closeModal()">Close</button></div></div>
+
+<script>
+const systems=[
+{id:"solace",name:"Solace Station",x:14,y:78,type:"station",desc:"A battered freeport orbiting a dead moon.",links:["kestrel","icarus"],shop:true},
+{id:"kestrel",name:"Kestrel Drift",x:30,y:54,type:"nebula",desc:"A blue-green ion cloud hides a field of ancient wrecks.",links:["solace","morrow","vesper"],anomaly:true},
+{id:"morrow",name:"Morrow",x:45,y:36,type:"planet",desc:"A tidally locked world. Night-side cities still transmit.",links:["kestrel","helios","black"],colony:true},
+{id:"vesper",name:"Vesper Reach",x:48,y:72,type:"asteroid",desc:"Mining rocks, pirate beacons and one impossible signal.",links:["kestrel","icarus","black"],pirates:true},
+{id:"icarus",name:"Icarus Gate",x:68,y:82,type:"station",desc:"A military listening post guarding the frontier.",links:["solace","vesper","helios"],shop:true,military:true},
+{id:"helios",name:"Helios Prime",x:72,y:43,type:"star",desc:"A dying star surrounded by automated research platforms.",links:["morrow","icarus","null"],research:true},
+{id:"black",name:"Black Orchard",x:64,y:22,type:"anomaly",desc:"There is no star here. There should be.",links:["morrow","vesper","null"],alien:true},
+{id:"null",name:"Null Sector",x:86,y:30,type:"void",desc:"Navigation solutions disagree about whether this place exists.",links:["helios","black","terminus"],anomaly:true},
+{id:"terminus",name:"Terminus",x:91,y:67,type:"planet",desc:"The last mapped system before interstellar dark.",links:["null"],finale:true}
+];
+const crewPool=[
+{name:"Mara Venn",role:"Pilot",skill:"evasion",bio:"Ex-orbital racer. Treats manoeuvring thrusters as a suggestion.",bonus:"+15% evasion"},
+{name:"Dr. Elias Rook",role:"Xenobiologist",skill:"science",bio:"Has catalogued 41 lifeforms and been bitten by 9 of them.",bonus:"+25% science"},
+{name:"Niko Vale",role:"Engineer",skill:"repair",bio:"Can repair almost anything, provided you don't ask what he used.",bonus:"+25% repairs"},
+{name:"Sable-7",role:"Synthetic",skill:"systems",bio:"A decommissioned survey intelligence with an inconvenient memory.",bonus:"Finds hidden signals"},
+{name:"Lt. Aya Mercer",role:"Security",skill:"combat",bio:"Former fleet boarding officer. Calm under fire. Usually.",bonus:"+20% weapons"}
+];
+let G;
+function fresh(){return{ship:"VFS Wayfarer",loc:"solace",hull:100,maxHull:100,shield:60,maxShield:60,fuel:100,maxFuel:100,reactor:100,maxReactor:100,credits:650,data:0,relics:0,crew:[crewPool[0],crewPool[2]],modules:["survey scanner","cargo bay"],visited:["solace"],flags:{},log:[],turn:1,combat:null,ending:null}}
+function init(){G=fresh(); addLog("SYSTEM ONLINE. Welcome aboard, Captain.","event"); addLog("Long-range receivers have detected a repeating signal beyond the frontier.","warning"); render()}
+function addLog(t,c=""){G.log.push({t,c,n:G.turn});if(G.log.length>80)G.log.shift();renderLog()}
+function renderLog(){document.getElementById("log").innerHTML=G.log.slice(-18).map(x=>`<div class="${x.c}"><span class="time">T${x.n.toString().padStart(3,"0")}</span> ${x.t}</div>`).join("");let l=document.getElementById("log");l.scrollTop=l.scrollHeight}
+function current(){return systems.find(s=>s.id===G.loc)}
+function render(){
+let s=current();document.getElementById("locName").textContent=s.name;document.getElementById("locDesc").textContent=s.desc;
+document.getElementById("hullText").textContent=`${Math.max(0,G.hull)}/${G.maxHull}`;document.getElementById("shieldText").textContent=`${Math.max(0,G.shield)}/${G.maxShield}`;
+document.getElementById("fuelText").textContent=`${Math.max(0,G.fuel)}/${G.maxFuel}`;document.getElementById("reactorText").textContent=`${Math.max(0,G.reactor)}/${G.maxReactor}`;
+for(let [id,v,m] of [["hullBar",G.hull,G.maxHull],["shieldBar",G.shield,G.maxShield],["fuelBar",G.fuel,G.maxFuel],["reactorBar",G.reactor,G.maxReactor]])document.getElementById(id).style.width=Math.max(0,v/m*100)+"%";
+document.getElementById("credits").textContent="₡"+G.credits;document.getElementById("data").textContent=G.data;document.getElementById("relics").textContent=G.relics;
+document.getElementById("captain").innerHTML=G.crew.length?`<b>${G.crew[0].name}</b><div class="small">${G.crew[0].role} — ${G.crew[0].bonus}</div>`:"None";
+document.getElementById("crew").innerHTML=G.crew.map(c=>`<div class="card crew"><div class="avatar">${c.name[0]}</div><div><b>${c.name}</b><div class="small">${c.role}</div></div></div>`).join("");
+document.getElementById("modules").innerHTML=G.modules.map(m=>`<span class="tag">${m}</span>`).join("");
+document.getElementById("threat").innerHTML=s.pirates?'<span class="tag" style="color:var(--red)">HOSTILES POSSIBLE</span>':s.alien||s.anomaly?'<span class="tag" style="color:var(--purple)">ANOMALOUS</span>':'';
+renderMap();renderLog();renderObjectives();renderContent();
+}
+function renderMap(){
+let map=document.getElementById("map");map.innerHTML="";
+for(let s of systems){for(let id of s.links){let t=systems.find(a=>a.id===id);if(s.id<id){let x1=s.x,y1=s.y,x2=t.x,y2=t.y,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI;let r=document.createElement("div");r.className="route";r.style.left=x1+"%";r.style.top=y1+"%";r.style.width=len+"%";r.style.transform=`rotate(${ang}deg)`;map.appendChild(r)}}}
+systems.forEach(s=>{let n=document.createElement("div");n.className="node "+(G.visited.includes(s.id)?"visited ":"")+(s.id===G.loc?"current ":"")+(s.pirates?"dangerNode":"");n.style.left=s.x+"%";n.style.top=s.y+"%";n.title=s.name;n.onclick=()=>travel(s.id);map.appendChild(n)})
+}
+function renderObjectives(){let o=[];if(!G.flags.signalDecoded)o.push("Decode the mysterious repeating signal.");else o.push("Signal decoded: follow its origin.");if(G.relics<3)o.push(`Recover alien relics (${G.relics}/3).`);if(G.flags.metSable)o.push("Decide what to do with Sable-7's memory.");if(G.loc==="terminus"&&!G.ending)o.push("Investigate the impossible transmission.");document.getElementById("objectives").innerHTML=o.map(x=>`<div class="card small">◆ ${x}</div>`).join("")}
+function renderContent(){
+let s=current(),c=document.getElementById("content");
+if(G.combat){renderCombat(c);return}
+let html="";
+if(s.id==="solace")html+=stationHTML();
+else html+=`<div class="card"><h3>${s.type==="anomaly"?"Anomaly Space":"System Overview"}</h3><p>${s.desc}</p><div class="small">Sensor sweep: ${G.visited.includes(s.id)?"completed":"partial"}.</div></div>`;
+if(s.id==="kestrel")html+=kestrelHTML();
+if(s.id==="morrow")html+=morrowHTML();
+if(s.id==="vesper")html+=vesperHTML();
+if(s.id==="icarus")html+=icarusHTML();
+if(s.id==="helios")html+=heliosHTML();
+if(s.id==="black")html+=blackHTML();
+if(s.id==="null")html+=nullHTML();
+if(s.id==="terminus")html+=terminusHTML();
+html+=`<div class="actions"><button onclick="scan()">Run Deep Scan</button><button onclick="rest()">Power Down & Repair</button></div>`;
+c.innerHTML=html;
+}
+function btn(txt,fn,dis=""){return`<button class="choice" onclick="${fn}" ${dis}><strong>${txt}</strong></button>`}
+function stationHTML(){return`<div class="card"><h3>Solace Station Services</h3><p>Docking clamps lock around the Wayfarer. The station's markets are crowded with salvagers, mercenaries and people who insist their cargo is absolutely legal.</p>${btn("Refuel — ₡40","buyFuel()")}${btn("Repair hull — ₡70","repair()")}${btn("Upgrade shields — ₡300","upgrade('shields')",G.modules.includes("shield lattice")?"disabled":"")}${btn("Upgrade reactor — ₡350","upgrade('reactor')",G.modules.includes("reactor overdrive")?"disabled":"")}${btn("Buy advanced scanner — ₡450","upgrade('scanner')",G.modules.includes("deep scanner")?"disabled":"")}</div>`}
+function kestrelHTML(){return`<div class="card"><h3>The Wreck Field</h3><p>Dozens of derelicts drift inside the nebula. Some are centuries old. One is transmitting a distress call using a language that predates human radio.</p>${btn("Salvage the nearest wreck","salvage()")}${btn("Trace the ancient distress signal","ancientSignal()")}</div>`}
+function morrowHTML(){return`<div class="card"><h3>Night-Side City</h3><p>A city glitters beneath permanent darkness. Its orbital elevator is still powered, but nobody answers hails.</p>${btn("Descend to the city","city()")}${btn("Scan the elevator network","scanElevator()")}</div>`}
+function vesperHTML(){return`<div class="card"><h3>Vesper Mining Belt</h3><p>Industrial drones circle the rocks. A pirate clan controls the local jump beacon.</p>${btn("Broadcast a false corporate transponder","bluffPirates()")}${btn("Raid the pirate cache","pirateRaid()")}${btn("Approach openly","pirateFight()")}</div>`}
+function icarusHTML(){return`<div class="card"><h3>Icarus Gate</h3><p>The fleet station will trade information, fuel and ammunition — but its officers are nervous about recent sensor anomalies.</p>${btn("Trade 100 data for ₡500","sellData()")}${btn("Ask Fleet Intelligence about the Black Orchard","intel()")}</div>`}
+function heliosHTML(){return`<div class="card"><h3>Helios Research Array</h3><p>Autonomous labs orbit a red giant. The scientists vanished 17 years ago. Their experiments did not.</p>${btn("Board Research Platform 7","research()")}${btn("Download the forbidden star map","starMap()")}</div>`}
+function blackHTML(){return`<div class="card"><h3>THE BLACK ORCHARD</h3><p class="warning">The stars ahead have disappeared from the viewport. Your instruments insist there is a volume of space here. Your eyes disagree.</p>${btn("Enter the dark region","enterBlack()")}${btn("Deploy a quantum beacon","beacon()")}</div>`}
+function nullHTML(){return`<div class="card"><h3>NULL SECTOR</h3><p class="warning">Every navigation system reports a different position. Something is moving between those solutions.</p>${btn("Follow the impossible coordinate","nullFollow()")}${btn("Turn back","turnBack()")}</div>`}
+function terminusHTML(){return`<div class="card"><h3>TERMINUS — THE EDGE OF THE MAP</h3><p>The signal is overwhelming now. It is not a distress call. It is an invitation.</p>${btn("Open the transmission","finalSignal()")}${btn("Transmit a reply","replySignal()")}${btn("Destroy the source","destroySource()")}</div>`}
+
+function travel(id){
+if(id===G.loc)return;
+let s=current();if(!s.links.includes(id)){addLog("No plotted route to that system.","warning");return}
+let cost=10+Math.floor(Math.random()*8);if(G.fuel<cost){addLog("INSUFFICIENT FUEL.","danger");return}
+G.fuel-=cost;G.turn++;G.loc=id;if(!G.visited.includes(id))G.visited.push(id);
+addLog(`Jump complete. Arrived at ${systems.find(x=>x.id===id).name}. Fuel -${cost}.`,"event");
+randomEncounter();render();
+}
+function randomEncounter(){let r=Math.random();if(r<.13 && current().id!=="solace"&&!G.flags.combatSeen){startCombat("Unknown interceptor");G.flags.combatSeen=true}else if(r<.28){G.data+=15;addLog("Long-range sweep recovered 15 units of navigational data.","good")}}
+function scan(){G.turn++;G.reactor=Math.max(0,G.reactor-8);let s=current();if(G.modules.includes("deep scanner")){G.data+=25;addLog("Deep scan complete: 25 data recovered. Hidden structures detected.","good")}else{G.data+=10;addLog("Survey scan complete: 10 data recovered.","good")}if(s.anomaly&&Math.random()<.6)G.relics++;render()}
+function rest(){if(G.loc!=="solace"){G.reactor=Math.max(0,G.reactor-5);G.hull=Math.min(G.maxHull,G.hull+6);G.shield=Math.min(G.maxShield,G.shield+12);addLog("Drift repairs complete. Hull and shields restored.","good")}else repair();render()}
+function buyFuel(){if(G.credits<40)return addLog("Not enough credits.","danger");G.credits-=40;G.fuel=G.maxFuel;addLog("Fuel tanks topped off.","good");render()}
+function repair(){if(G.credits<70)return addLog("Not enough credits.","danger");G.credits-=70;G.hull=G.maxHull;addLog("Hull repaired and sealant cured.","good");render()}
+function upgrade(x){let cost={shields:300,reactor:350,scanner:450}[x];if(G.credits<cost)return addLog("Insufficient credits.","danger");G.credits-=cost;if(x==="shields"){G.maxShield+=35;G.shield=G.maxShield;G.modules.push("shield lattice")}if(x==="reactor"){G.maxReactor+=30;G.reactor=G.maxReactor;G.modules.push("reactor overdrive")}if(x==="scanner")G.modules.push("deep scanner");addLog("Module installed successfully.","good");render()}
+function salvage(){G.turn++;let r=Math.random();if(r<.25){startCombat("Derelict defence drone");return}G.credits+=120;G.data+=20;if(Math.random()<.35){G.relics++;addLog("Recovered an unknown artefact. It is warm despite the vacuum.","warning")}else addLog("Salvage operation recovered ₡120 and 20 data.","good");render()}
+function ancientSignal(){G.turn++;G.data+=35;G.flags.signalDecoded=true;G.relics++;addLog("Signal decoded. It contains a star map pointing toward the Black Orchard.","warning");render()}
+function city(){G.turn++;if(!G.flags.city){G.flags.city=true;G.data+=40;G.credits+=180;addLog("The city is abandoned, but its automated treasury still functions. +₡180, +40 data.","good")}else addLog("The city has nothing more to offer.","warning");render()}
+function scanElevator(){G.data+=25;G.flags.elevator=true;addLog("The elevator's original destination is missing from every database: NULL SECTOR.","warning");render()}
+function bluffPirates(){G.turn++;if(Math.random()<.72){G.credits+=90;addLog("Pirates accepted the forged transponder and sold you stolen navigation data. +₡90.","good")}else startCombat("Pirate raider");render()}
+function pirateRaid(){G.turn++;if(G.crew.some(c=>c.skill==="combat")&&Math.random()<.75){G.credits+=300;G.data+=30;addLog("Boarding action successful. Pirate cache seized: ₡300 + 30 data.","good")}else startCombat("Pirate raider");render()}
+function pirateFight(){startCombat("Vesper pirate gunship")}
+function sellData(){if(G.data<100)return addLog("You need 100 data.","danger");G.data-=100;G.credits+=500;addLog("Fleet Intelligence purchased your survey data. +₡500.","good");render()}
+function intel(){G.data+=20;G.flags.intel=true;addLog("Fleet files confirm that ships entering Black Orchard return years before they left.","warning");render()}
+function research(){G.turn++;if(!G.flags.research){G.flags.research=true;G.relics++;G.data+=70;addLog("You recovered a living specimen in suspended animation. +70 data. +1 relic.","warning")}else addLog("The research platform has been stripped of anything useful.","warning");render()}
+function starMap(){G.flags.starMap=true;G.data+=80;addLog("Forbidden map downloaded. It depicts a civilisation on the far side of the galaxy — dated 400,000 years ago.","warning");render()}
+function enterBlack(){G.turn++;G.relics++;G.flags.black=true;addLog("The ship crosses the boundary. For three seconds, every instrument displays the same word: REMEMBER.","warning");render()}
+function beacon(){G.data+=50;G.flags.beacon=true;addLog("Quantum beacon deployed. Something answered from inside the dark.","danger");render()}
+function nullFollow(){G.turn++;G.flags.null=true;G.data+=60;addLog("You followed a coordinate that did not exist. You arrived anyway.","warning");render()}
+function turnBack(){G.fuel=Math.max(0,G.fuel-15);addLog("You retreat from the Null Sector.","event");render()}
+function finalSignal(){if(G.relics>=3||G.flags.signalDecoded){endGame("CONTACT","You open the transmission. A voice speaks through every speaker: “You found the door.” The stars rearrange into a map. The Wayfarer vanishes — and reappears somewhere no human telescope has ever seen.","You became the first human explorer to cross the Black Orchard. The expedition is classified. Your crew knows the truth.");}else{addLog("The transmission is encrypted. You need more relics or a decoded signal.","danger");}}
+function replySignal(){if(G.data<100)return addLog("You lack enough signal data to formulate a stable reply.","danger");endGame("THE INVITATION","You transmit a simple message: WE ARE HERE. Something replies instantly: WE KNOW.","The reply becomes humanity's first confirmed evidence of another intelligence. The galaxy will never be the same.");}
+function destroySource(){if(G.modules.includes("reactor overdrive"))endGame("SILENCE","You overload the reactor and fire everything into the signal source. The impossible star goes dark.","History records the event as the Terminus Flash. You saved human space — perhaps from salvation, perhaps from catastrophe.");else addLog("Your reactor cannot generate enough power for the attempt.","danger")}
+function endGame(title,scene,result){G.ending={title,scene,result};render();openModal(`<h2>${title}</h2><p>${scene}</p><div class="card"><b>EPILOGUE</b><p>${result}</p></div><p class="small">Relics: ${G.relics} · Data: ${G.data} · Systems visited: ${G.visited.length}/${systems.length}</p>`)}
+function startCombat(enemy){G.combat={enemy,hp:enemy.includes("drone")?55:enemy.includes("pirate")?90:80,max:enemy.includes("drone")?55:enemy.includes("pirate")?90:80,shield:35};addLog(`${enemy} drops out of the dark. Weapons lock on.`,"danger");render()}
+function renderCombat(c){let e=G.combat; c.innerHTML=`<div class="card"><h2 class="danger">COMBAT: ${e.enemy}</h2><p>The tactical display shows a hostile vessel closing fast.</p><div class="stat"><span>Enemy hull</span><b>${e.hp}/${e.max}</b></div><div class="bar"><div class="fill red" style="width:${e.hp/e.max*100}%"></div></div><div class="stat"><span>Enemy shields</span><b>${e.shield}/35</b></div><div class="actions">${btn("Railgun volley","attack('rail')")}${btn("Ion pulse","attack('ion')")}${btn("Emergency evasive burn","attack('evade')")}${btn("Attempt surrender","surrender()")}</div></div>`}
+function attack(type){let e=G.combat;let dmg=type==="rail"?28:type==="ion"?16:4;if(type==="ion")e.shield=Math.max(0,e.shield-20);else{dmg+=Math.floor(Math.random()*9);if(e.shield>0){let s=Math.min(e.shield,dmg);e.shield-=s;dmg-=s}e.hp-=dmg}if(type==="evade"&&Math.random()<.65){addLog("Evasive burn successful. Enemy fire misses.","good")}else{let hit=8+Math.floor(Math.random()*14);if(G.crew.some(c=>c.skill==="evasion"))hit=Math.floor(hit*.8);G.shield=Math.max(0,G.shield-hit);if(G.shield===0)G.hull=Math.max(0,G.hull-Math.floor(hit*.55));addLog(`Combat exchange: your ${type} attack inflicted ${dmg} damage.`)}if(e.hp<=0){G.combat=null;G.credits+=160;G.data+=20;addLog("Hostile destroyed. Salvage crews recover ₡160 and 20 data.","good")}if(G.hull<=0){endGame("LOST IN THE DARK","The Wayfarer breaks apart. The signal continues without you.","The Black Signal remains unanswered.")}render()}
+function surrender(){G.fuel=Math.max(0,G.fuel-20);G.credits=Math.max(0,G.credits-100);G.combat=null;addLog("The hostile accepts your surrender, takes a toll and departs.","warning");render()}
+function openModal(x){document.getElementById("modalBody").innerHTML=x;document.getElementById("modal").classList.add("show")}function closeModal(){document.getElementById("modal").classList.remove("show")}
+function saveGame(){localStorage.setItem("voidfarerSave",JSON.stringify(G));addLog("Game saved to local storage.","good")}
+function loadGame(){let x=localStorage.getItem("voidfarerSave");if(!x)return addLog("No save found.","danger");G=JSON.parse(x);render();addLog("Save restored.","good")}
+function newGame(){if(confirm("Start a new expedition?"))init()}
+init();
+</script>
+</body>
+</html>
