@@ -128,3 +128,16 @@
 .story-reader .story-return{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:24px}
 @media(max-width:600px){.story-reader{padding:24px 18px 48px;font-size:17px}.story-reader nav ol{columns:1}.story-reader h2{font-size:1.45rem}}
 @media print{.site-header,.site-footer,.story-back,.story-return,.skip-link{display:none!important}.story-reader{max-width:none;color:#111;background:#fff}.story-reader h1,.story-reader h2,.story-reader h3{color:#111}.story-reader .story-cover,.story-reader nav,.story-reader blockquote,.story-reader .system,.story-reader pre{background:#fff;color:#111}}
+
+/* Flagship writing project */
+.writing-page .writing-feature{display:grid;grid-template-columns:1fr 1.15fr;min-height:320px;margin-bottom:24px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s,background .2s}
+.writing-page .writing-feature:hover,.writing-page .writing-feature:focus-visible{border-color:var(--accent);background:var(--panel-hover)}
+.writing-page .writing-feature-art{position:relative;min-height:260px;background:linear-gradient(0deg,rgba(12,18,24,.65),transparent 70%),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85') center/cover no-repeat,#17232e}
+.writing-page .writing-feature-art span{position:absolute;bottom:20px;left:22px;color:#edf0ed;font:10px 'DM Mono',monospace;letter-spacing:.12em}
+.writing-page .writing-feature-copy{padding:clamp(24px,4vw,46px);align-self:center}
+.writing-page .writing-feature-copy h3{font:600 clamp(32px,5vw,56px)/1.08 'Playfair Display',Georgia,serif;margin:0 0 12px;letter-spacing:-.035em}
+.writing-page .writing-feature-copy h3 em{color:var(--accent);font-weight:500}
+.writing-page .writing-feature-copy p:not(.eyebrow){color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 14px}
+.writing-page .writing-feature-copy .writing-feature-subtitle{font-weight:600;color:var(--text)}
+.writing-page .writing-feature-copy .story-tile-link{display:inline-block;margin-top:12px}
+@media(max-width:720px){.writing-page .writing-feature{grid-template-columns:1fr}.writing-page .writing-feature-art{min-height:210px}}
