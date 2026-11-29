@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STARFALL STATION — A Point & Click Adventure</title>
+<style>
+  :root{
+    --bg:#090b12;
+    --panel:#111624;
+    --panel2:#171d2f;
+    --ink:#e8eefc;
+    --muted:#94a0bb;
+    --accent:#72d6ff;
+    --gold:#ffd36a;
+    --danger:#ff7272;
+    --green:#7dffac;
+    --line:#33405f;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:radial-gradient(circle at 50% 0%,#18203a 0,#090b12 55%);
+    color:var(--ink);font-family:Consolas,Monaco,monospace;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:14px;
+  }
+  #game{width:min(1180px,100%);background:#0b0e18;border:2px solid #394665;
+    box-shadow:0 0 0 4px #05060a,0 16px 60px #000;overflow:hidden}
+  #topbar{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;
+    border-bottom:2px solid var(--line);background:#0f1422;font-size:12px}
+  #title{color:var(--gold);font-weight:bold;letter-spacing:1px}
+  #status{color:var(--muted);text-align:right}
+  #screen{position:relative;height:500px;background:#060912;overflow:hidden}
+  #scene{position:absolute;inset:0}
+  canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+  #hotspots{position:absolute;inset:0}
+  .hotspot{
+    position:absolute;border:1px solid transparent;background:transparent;color:transparent;
+    cursor:pointer;outline:none
+  }
+  .hotspot:hover{border-color:rgba(114,214,255,.75);background:rgba(114,214,255,.07)}
+  .hotspot .tag{display:none}
+  .exitHotspot{
+    position:absolute;border:1px solid rgba(255,211,106,.55);background:rgba(255,211,106,.06);
+    color:#ffd36a;cursor:pointer;outline:none;z-index:5;font:12px Consolas,monospace;
+    text-shadow:0 1px 2px #000
+  }
+  .exitHotspot:hover{background:rgba(114,214,255,.13);border-color:var(--accent);color:#fff}
+  .exitHotspot span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+  .hotspot:hover .tag{
+    display:block;position:absolute;left:4px;top:4px;color:#dff7ff;background:#08121b;
+    border:1px solid #2c6072;padding:2px 4px;font-size:11px;white-space:nowrap
+  }
+  #hud{
+    position:absolute;left:10px;right:10px;bottom:10px;pointer-events:none;
+    display:flex;justify-content:space-between;gap:10px
+  }
+  #roomLabel{background:rgba(5,8,14,.85);border:1px solid var(--line);padding:5px 8px;color:var(--accent);font-size:12px}
+  #hintLabel{background:rgba(5,8,14,.85);border:1px solid var(--line);padding:5px 8px;color:#c6d0e6;font-size:11px;max-width:70%;text-align:right}
+  #lower{display:grid;grid-template-columns:1fr 300px;border-top:2px solid var(--line)}
+  #mainpanel{padding:10px;background:linear-gradient(#101625,#0d1220)}
+  #verbs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+  .verb{
+    font:inherit;font-size:12px;color:#dce6ff;background:#161d2e;border:1px solid #425170;
+    padding:7px 10px;cursor:pointer;min-width:72px
+  }
+  .verb:hover{border-color:var(--accent);color:#fff}
+  .verb.active{background:#24415a;border-color:var(--accent);color:#fff;box-shadow:inset 0 -2px 0 var(--accent)}
+  #actionLine{min-height:42px;padding:8px;background:#070a11;border:1px solid #26314a;
+    color:#b9c7e5;font-size:12px;line-height:1.45}
+  #messages{height:112px;overflow:auto;margin-top:8px;padding:8px;background:#080b12;border:1px solid #26314a;
+    font-size:12px;line-height:1.45}
+  .msg{margin:0 0 5px}.msg.system{color:var(--muted)}.msg.speech{color:#eaf2ff}.msg.good{color:var(--green)}.msg.bad{color:var(--danger)}
+  #sidebar{border-left:2px solid var(--line);background:#0c111d;padding:10px}
+  .sideTitle{color:var(--gold);font-size:12px;margin-bottom:6px;border-bottom:1px dashed #35405e;padding-bottom:4px}
+  #inventory{display:flex;flex-wrap:wrap;gap:6px;min-height:112px}
+  .item{
+    width:84px;min-height:55px;background:#151b2a;border:1px solid #39445f;padding:5px;
+    cursor:pointer;font-size:10px;color:#dce6ff;text-align:center
+  }
+  .item:hover{border-color:var(--accent)}
+  .item.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .item .icon{font-size:22px;display:block;margin-bottom:2px}
+  #controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+  .ctrl{font:inherit;font-size:11px;padding:7px 4px;background:#121829;color:#cdd7ef;border:1px solid #34405c;cursor:pointer}
+  .ctrl:hover{border-color:var(--accent)}
+  #dialogue{
+    position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(92%,820px);
+    background:rgba(7,10,18,.96);border:2px solid #536586;box-shadow:0 8px 30px #000;
+    padding:12px;z-index:20;display:none
+  }
+  #dialogue h3{margin:0 0 8px;color:var(--gold);font-size:14px}
+  #dialogueText{font-size:12px;line-height:1.5;min-height:46px}
+  #choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .choice{font:inherit;font-size:11px;text-align:left;color:#d9e7ff;background:#151d30;border:1px solid #425174;
+    padding:8px 10px;cursor:pointer;flex:1 1 180px}
+  .choice:hover{border-color:var(--accent)}
+  #modal{
+    position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:100
+  }
+  #modalBox{width:min(700px,92%);background:#0e1422;border:2px solid #485678;padding:16px;box-shadow:0 20px 80px #000}
+  #modalTitle{color:var(--gold);margin:0 0 10px}
+  #modalText{font-size:12px;line-height:1.6;white-space:pre-wrap;color:#d8e0f4}
+  #modalBtns{display:flex;gap:8px;margin-top:12px}
+  #modalBtns button{font:inherit;font-size:11px;padding:8px 12px;background:#172039;border:1px solid #425174;color:#e6eeff;cursor:pointer}
+  @media(max-width:860px){
+    #screen{height:400px}
+    #lower{grid-template-columns:1fr}
+    #sidebar{border-left:0;border-top:2px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+<div id="game">
+  <div id="topbar">
+    <div id="title">STARFALL STATION // THE LAST SHIFT</div>
+    <div id="status">DAY 19 · 03:17 · REACTOR STABLE</div>
+  </div>
+  <div id="screen">
+    <div id="scene"><canvas id="canvas" width="960" height="500"></canvas></div>
+    <div id="hotspots"></div>
+    <div id="hud"><div id="roomLabel"></div><div id="hintLabel"></div></div>
+
+    <div id="dialogue">
+      <h3 id="dialogueName"></h3>
+      <div id="dialogueText"></div>
+      <div id="choices"></div>
+      <button id="dialogueClose" class="choice" style="margin-top:8px;display:block;max-width:160px;flex:none">CLOSE</button>
+    </div>
+  </div>
+
+  <div id="lower">
+    <div id="mainpanel">
+      <div id="verbs">
+        <button class="verb active" data-verb="look">LOOK</button>
+        <button class="verb" data-verb="use">USE</button>
+        <button class="verb" data-verb="take">TAKE</button>
+        <button class="verb" data-verb="talk">TALK</button>
+        <button class="verb" data-verb="open">OPEN</button>
+        <button class="verb" data-verb="push">PUSH</button>
+        <button class="verb" data-verb="pull">PULL</button>
+        <button class="verb" data-verb="give">GIVE</button>
+        <button class="verb" data-verb="walk">WALK</button>
+      </div>
+      <div id="actionLine">LOOK at something.</div>
+      <div id="messages"></div>
+    </div>
+    <aside id="sidebar">
+      <div class="sideTitle">INVENTORY</div>
+      <div id="inventory"></div>
+      <div class="sideTitle" style="margin-top:10px">SYSTEM</div>
+      <div id="controls">
+        <button class="ctrl" id="saveBtn">SAVE</button>
+        <button class="ctrl" id="loadBtn">LOAD</button>
+        <button class="ctrl" id="restartBtn">NEW GAME</button>
+      </div>
+      <div style="font-size:10px;color:#667390;margin-top:9px;line-height:1.4">
+        Tip: verbs work like the old adventure games. Click a verb, then click an object, character, or item.
+        Try combinations.
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="modal">
+  <div id="modalBox">
+    <h2 id="modalTitle"></h2>
+    <div id="modalText"></div>
+    <div id="modalBtns">
+      <button id="modalOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const G = {
+  room: "docking",
+  verb: "look",
+  selectedItem: null,
+  flags: {
+    metRhea:false, gotCard:false, gotWrench:false, openedLocker:false,
+    talkedMilo:false, fixedConduit:false, gotFuse:false, restoredLift:false,
+    accessedBridge:false, learnedCode:false, ventOpen:false, foundCore:false,
+    coreUnshielded:false, finalReady:false, stationSaved:false, stationLost:false
+  },
+  inventory: [
+    {id:"credits",name:"27 Credits",icon:"¤",desc:"Not enough to retire on."},
+    {id:"scanner",name:"Pocket Scanner",icon:"⌁",desc:"A battered all-purpose diagnostic scanner."}
+  ],
+  log:[]
+};
+
+const rooms = {
+  docking:{
+    name:"D-07 DOCKING RING",
+    desc:"Cargo containers drift in a magnetic loading cradle. Through the viewport, a gas giant fills half the sky.",
+    bg:"docking",
+    exits:{north:"market",east:"service",west:"airlock"},
+    hotspots:[
+      ["crate","Cargo Crate",8,54,18,20],
+      ["console","Dock Console",67,30,18,16],
+      ["viewport","Viewport",76,5,20,28],
+      ["hatch","Station Hatch",43,42,13,25],
+      ["rhea","Rhea the Dockmaster",28,45,15,34]
+    ]
+  },
+  market:{
+    name:"PROMENADE // OLD MARKET",
+    desc:"A strip of neon stalls and humming vending machines. Someone is selling antique cassette players.",
+    bg:"market",
+    exits:{south:"docking",east:"lift"},
+    hotspots:[
+      ["milo","Milo the Bartender",71,39,13,34],
+      ["terminal","Public Terminal",16,43,16,22],
+      ["locker","Maintenance Locker",39,45,11,18],
+      ["machine","Vending Machine",52,49,14,21],
+      ["sign","Old Sign",8,13,28,16]
+    ]
+  },
+  service:{
+    name:"SERVICE CORRIDOR 3",
+    desc:"A narrow corridor full of pipework. Something drips with maddening regularity.",
+    bg:"service",
+    exits:{west:"docking",north:"engineering",east:"cargo"},
+    hotspots:[
+      ["panel","Open Panel",28,31,16,24],
+      ["conduit","Power Conduit",57,25,14,40],
+      ["door","Sealed Door",80,24,13,37],
+      ["cart","Tool Cart",8,59,19,21]
+    ]
+  },
+  airlock:{
+    name:"AIRLOCK 2",
+    desc:"The airlock is empty except for a faded EVA warning and a locker with a stubborn latch.",
+    bg:"airlock",
+    exits:{east:"docking",north:"observation"},
+    hotspots:[
+      ["locker2","EVA Locker",38,36,16,26],
+      ["warning","EVA Warning",58,11,23,22],
+      ["inner","Inner Door",14,24,17,38]
+    ]
+  },
+  engineering:{
+    name:"ENGINEERING",
+    desc:"The station's ancient heart. Generators throb like sleepy monsters.",
+    bg:"engineering",
+    exits:{south:"service",east:"reactor"},
+    hotspots:[
+      ["milo2","Maintenance Robot",10,55,19,25],
+      ["console2","Engineering Console",40,28,24,25],
+      ["lift","Maintenance Lift",70,31,19,33],
+      ["cabinet","Fuse Cabinet",26,11,17,21]
+    ]
+  },
+  cargo:{
+    name:"CARGO BAY 4",
+    desc:"Rows of containers vanish into darkness. A battered freight loader waits beside a locked cage.",
+    bg:"cargo",
+    exits:{west:"service",north:"bridge"},
+    hotspots:[
+      ["loader","Freight Loader",8,47,24,32],
+      ["cage","Security Cage",60,28,20,37],
+      ["manifest","Cargo Manifest",41,10,17,19]
+    ]
+  },
+  lift:{
+    name:"UTILITY LIFT",
+    desc:"The lift shudders every time it moves. A hand-painted arrow points upward: 'BRIDGE-ish'.",
+    bg:"lift",
+    exits:{west:"market",north:"bridge",south:"engineering"},
+    hotspots:[
+      ["buttons","Lift Controls",37,26,15,29],
+      ["panel3","Service Panel",60,37,15,25]
+    ]
+  },
+  observation:{
+    name:"OBSERVATION DECK",
+    desc:"Stars glitter beyond a huge curved window. A maintenance alcove hides beneath the viewing platform.",
+    bg:"observation",
+    exits:{south:"airlock",east:"bridge"},
+    hotspots:[
+      ["stars","Observation Window",29,7,49,39],
+      ["alcove","Maintenance Alcove",8,55,25,26],
+      ["bench","Viewing Bench",57,54,24,19]
+    ]
+  },
+  reactor:{
+    name:"REACTOR CHAMBER",
+    desc:"Blue-white radiation pulses behind layers of shielding. The warning lights blink slowly.",
+    bg:"reactor",
+    exits:{west:"engineering",north:"bridge"},
+    hotspots:[
+      ["core","Reactor Core",38,12,25,42],
+      ["shield","Shield Controls",68,41,20,22],
+      ["catwalk","Catwalk",8,65,26,18]
+    ]
+  },
+  bridge:{
+    name:"COMMAND BRIDGE",
+    desc:"Six dead consoles face a panoramic window. Captain's chair: impressively ugly, surprisingly comfortable.",
+    bg:"bridge",
+    exits:{south:"cargo",west:"observation",down:"lift",east:"reactor"},
+    hotspots:[
+      ["helm","Helm Console",23,30,24,25],
+      ["captain","Captain's Chair",53,30,19,28],
+      ["starMap","Star Map",65,7,28,25],
+      ["security","Security Terminal",8,31,14,25]
+    ]
+  }
+};
+
+const items = {
+  accesscard:{id:"accesscard",name:"Access Card",icon:"▣",desc:"A black card belonging to a station officer."},
+  wrench:{id:"wrench",name:"Magnetic Wrench",icon:"🔧",desc:"Heavy, ugly, and exactly the right kind of useful."},
+  fuse:{id:"fuse",name:"Reactor Fuse",icon:"◈",desc:"A replacement fuse rated for old station hardware."},
+  code:{id:"code",name:"Bridge Code",icon:"⌬",desc:"A handwritten note: 4-1-7-9. Someone really liked prime numbers."},
+  key:{id:"key",name:"Brass Service Key",icon:"⚿",desc:"An absurdly old physical key."},
+  corechip:{id:"corechip",name:"Core Control Chip",icon:"▰",desc:"A station-grade control module."}
+};
+
+function has(id){ return G.inventory.some(x=>x.id===id); }
+function add(id){ if(!has(id)) G.inventory.push(items[id]); renderInv(); }
+function remove(id){ G.inventory=G.inventory.filter(x=>x.id!==id); if(G.selectedItem===id) G.selectedItem=null; renderInv(); }
+function log(t, cls=""){ G.log.unshift({t,cls}); G.log=G.log.slice(0,80); renderLog(); }
+function say(name,t){
+  const d=document.getElementById("dialogue");
+  document.getElementById("dialogueName").textContent=name;
+  document.getElementById("dialogueText").textContent=t;
+  document.getElementById("choices").innerHTML="";
+  document.getElementById("dialogueClose").style.display="block";
+  d.style.display="block";
+}
+
+document.getElementById("dialogueClose").onclick=()=>{
+  document.getElementById("dialogue").style.display="none";
+};
+
+document.addEventListener("keydown",(e)=>{
+  if(e.key==="Escape") document.getElementById("dialogue").style.display="none";
+});
+function choices(arr){
+  const wrap=document.getElementById("choices");
+  wrap.innerHTML="";
+  arr.forEach(c=>{
+    const b=document.createElement("button"); b.className="choice"; b.textContent=c.label;
+    b.onclick=()=>{ c.fn(); if(c.close!==false) document.getElementById("dialogue").style.display="none"; };
+    wrap.appendChild(b);
+  });
+}
+function sceneTransition(room){
+  G.room=room; G.verb="look"; G.selectedItem=null;
+  updateVerbButtons(); render();
+  log("You walk into " + rooms[room].name + ".", "system");
+}
+function go(dir){
+  const dest=rooms[G.room].exits[dir];
+  if(!dest){ log("There isn't a usable route that way.","bad"); return; }
+  if(dest==="bridge" && !G.flags.restoredLift && G.room==="lift"){
+    log("The lift can only reach the bridge when its emergency override is restored.","bad"); return;
+  }
+  sceneTransition(dest);
+}
+function renderInv(){
+  const el=document.getElementById("inventory"); el.innerHTML="";
+  G.inventory.forEach(it=>{
+    const b=document.createElement("button"); b.className="item"+(G.selectedItem===it.id?" selected":"");
+    b.innerHTML=`<span class="icon">${it.icon}</span>${it.name}`;
+    b.title=it.desc;
+    b.onclick=()=>{
+      G.selectedItem = G.selectedItem===it.id ? null : it.id;
+      if(G.selectedItem) log("Selected " + it.name + ".");
+      renderInv();
+      if(G.selectedItem) document.getElementById("actionLine").textContent="Now choose USE, GIVE, or click something to try it.";
+    };
+    el.appendChild(b);
+  });
+}
+function renderLog(){
+  document.getElementById("messages").innerHTML=G.log.map(x=>`<div class="msg ${x.cls||""}">${escapeHtml(x.t)}</div>`).join("");
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function updateVerbButtons(){
+  document.querySelectorAll(".verb").forEach(b=>b.classList.toggle("active",b.dataset.verb===G.verb));
+  const map={
+    look:"LOOK at something.",
+    use:"USE an inventory item on something.",
+    take:"TAKE something that looks portable.",
+    talk:"TALK to a person or terminal.",
+    open:"OPEN a door, locker, panel, or machine.",
+    push:"PUSH something.",
+    pull:"PULL something.",
+    give:"GIVE the selected item to someone.",
+    walk:"WALK through an exit or use the room's routes."
+  };
+  document.getElementById("actionLine").textContent=map[G.verb]||"";
+}
+document.querySelectorAll(".verb").forEach(b=>b.onclick=()=>{G.verb=b.dataset.verb;updateVerbButtons();});
+
+function render(){
+  const r=rooms[G.room];
+  document.getElementById("roomLabel").textContent=r.name;
+  document.getElementById("hintLabel").textContent=r.desc;
+  drawScene(r.bg);
+  const hs=document.getElementById("hotspots"); hs.innerHTML="";
+  r.hotspots.forEach(h=>{
+    const [id,label,x,y,w,hh]=h;
+    if(id==="core" && G.flags.foundCore) return;
+    const el=document.createElement("button"); el.className="hotspot";
+    el.style.left=x+"%"; el.style.top=y+"%"; el.style.width=w+"%"; el.style.height=hh+"%";
+    el.innerHTML=`<span class="tag">${label}</span>`;
+    el.onclick=()=>interact(id,label);
+    hs.appendChild(el);
+  });
+
+  // Always-visible classic adventure navigation zones.
+  const exitLayout={
+    north:{left:"42%",top:"1%",width:"16%",height:"12%",label:"▲ NORTH"},
+    south:{left:"42%",top:"87%",width:"16%",height:"12%",label:"▼ SOUTH"},
+    west:{left:"1%",top:"43%",width:"13%",height:"14%",label:"◀ WEST"},
+    east:{left:"86%",top:"43%",width:"13%",height:"14%",label:"EAST ▶"},
+    up:{left:"42%",top:"1%",width:"16%",height:"12%",label:"▲ UP"},
+    down:{left:"42%",top:"87%",width:"16%",height:"12%",label:"▼ DOWN"}
+  };
+  Object.keys(r.exits).forEach(dir=>{
+    const p=exitLayout[dir]; if(!p) return;
+    const el=document.createElement("button"); el.className="exitHotspot";
+    el.style.left=p.left; el.style.top=p.top; el.style.width=p.width; el.style.height=p.height;
+    el.innerHTML=`<span>${p.label}</span>`;
+    el.title="Walk " + dir;
+    el.onclick=()=>go(dir);
+    hs.appendChild(el);
+  });
+  renderInv(); renderLog(); updateVerbButtons();
+}
+
+function interact(id,label){
+  if(G.verb==="walk"){ handleWalkObject(id,label); return; }
+  if(G.verb==="look"){ lookAt(id,label); return; }
+  if(G.verb==="take"){ take(id,label); return; }
+  if(G.verb==="talk"){ talk(id,label); return; }
+  if(G.verb==="open"){ openObj(id,label); return; }
+  if(G.verb==="push"){ pushObj(id,label); return; }
+  if(G.verb==="pull"){ pullObj(id,label); return; }
+  if(G.verb==="give"){ giveObj(id,label); return; }
+  if(G.verb==="use"){ useObj(id,label); return; }
+}
+
+function selectedName(){ const it=G.inventory.find(x=>x.id===G.selectedItem); return it?it.name:"nothing"; }
+
+function lookAt(id,label){
+  const lines={
+    crate:"A cargo crate stamped with three different shipping authorities and one coffee ring.",
+    console:"The dock console says: AUTHORITY TOKEN REQUIRED.",
+    viewport:"Beyond the glass is a spectacular gas giant and a tiny tugboat making an extremely brave docking attempt.",
+    hatch:"The main station hatch. Functional, boring, reassuring.",
+    rhea:"Rhea wears a grease-stained flight suit and the expression of someone who has met every possible idiot.",
+    milo:"Milo polishes a glass that is already spotless. He has the suspicious calm of a bartender who knows everything.",
+    terminal:"The public terminal is running a version of a dating app called LOVE.EXE. Somehow this station has survived three decades.",
+    locker:"A maintenance locker. The latch is jammed.",
+    machine:"The vending machine offers soup, batteries, and 'mystery tube'.",
+    sign:"A faded sign reads: BEWARE THE LOWER DECK — THINGS BUMP IN THE VENTS.",
+    panel:"An open electrical panel exposes a dead emergency conduit.",
+    conduit:"The power conduit is cracked. It could maybe be repaired with the right tool.",
+    door:"A sealed service door. A tiny lamp says LOCKED.",
+    cart:"A tool cart with several empty slots. One magnetic wrench would fit nicely.",
+    locker2:"An EVA locker with a manual latch and a tiny brass keyhole.",
+    warning:"An old EVA warning. It mentions vacuum as though vacuum needed advertising.",
+    inner:"The inner airlock door works normally.",
+    milo2:"A maintenance robot labelled MILO-2. It has one wheel and far too much authority.",
+    console2:"Engineering diagnostics. One line keeps repeating: BRIDGE LIFT OVERRIDE OFFLINE.",
+    lift:"A battered maintenance lift. It smells like warm wiring.",
+    cabinet:"The fuse cabinet is missing exactly one reactor fuse.",
+    loader:"A freight loader with the power disconnected.",
+    cage:"Security cage. Inside is a pile of retired control hardware.",
+    manifest:"Cargo manifest. Item 77-B is listed as 'antique brass service equipment'.",
+    buttons:"Lift controls. The bridge button is physically locked behind a cover.",
+    panel3:"A service panel containing the bridge override module.",
+    stars:"Stars. So many stars. It makes the station feel very small.",
+    alcove:"A cramped maintenance alcove. Something metallic glints inside.",
+    bench:"A bench with a handwritten note tucked underneath.",
+    core:"The reactor core is behind heavy shielding. There is a missing fuse slot.",
+    shield:"Shield controls. They display: MANUAL ACCESS REQUIRED.",
+    catwalk:"A catwalk over machinery that would prefer you stayed on the ground.",
+    helm:"A dead helm console waiting for a command authority token.",
+    captain:"The captain's chair has moulded itself around several generations of tired commanders.",
+    starMap:"A star map with a blinking marker around the outer system.",
+    security:"Security terminal. It requests a numeric access code."
+  };
+  log(lines[id]||label+".","system");
+  if(id==="bench" && !has("code") && !G.flags.learnedCode){
+    log("You find a note: 'Bridge code 4-1-7-9. Do NOT write it on the terminal.'","good");
+    G.flags.learnedCode=true; add("code");
+  }
+}
+
+function take(id,label){
+  const takeable=["crate","locker2","cart","cabinet","alcove","cage","manifest"];
+  if(id==="crate"){ log("You open the crate. Mostly socks. Then, underneath the socks: an access card.","good"); add("accesscard"); G.flags.gotCard=true; return; }
+  if(id==="cart" && !G.flags.gotWrench){ log("You take the Magnetic Wrench.","good"); add("wrench"); G.flags.gotWrench=true; return; }
+  if(id==="alcove"){ if(!G.flags.foundCore){ log("Inside the alcove you find a brass service key.","good"); add("key"); G.flags.foundCore=true; } else log("It's empty now."); return; }
+  log("You can't sensibly carry the "+label.toLowerCase()+".","bad");
+}
+function talk(id,label){
+  if(id==="rhea"){
+    if(!G.flags.metRhea){
+      G.flags.metRhea=true;
+      say("Rhea the Dockmaster","You're awake. Good. I was worried we'd have to explain the station's problems to someone else.");
+      choices([
+        {label:"\"What's wrong with the station?\"",fn:()=>say("Rhea","Someone triggered an automated lockdown. The bridge is sealed, the reactor is running on one redundant fuse, and Captain Vale is apparently off-grid."),close:false},
+        {label:"\"How do I reach the bridge?\"",fn:()=>say("Rhea","Restore the maintenance lift override in Engineering. The old service route still works."),close:false},
+        {label:"\"You seem unusually calm.\"",fn:()=>say("Rhea","I've been here eleven years. After year three, calm becomes cheaper than panic."),close:false}
+      ]); return;
+    }
+    say("Rhea","You again. Please tell me you've done something useful."); return;
+  }
+  if(id==="milo"){
+    if(!G.flags.talkedMilo){
+      G.flags.talkedMilo=true;
+      say("Milo","I can offer you three things: coffee, gossip, and a deeply questionable sandwich.");
+      choices([
+        {label:"\"Gossip.\"",fn:()=>say("Milo","The captain used the brass service equipment from Cargo Bay 4 to build an emergency bridge override years ago. Don't ask me why."),close:false},
+        {label:"\"Coffee.\"",fn:()=>{log("The coffee is free. It tastes like it has a criminal record.","bad");say("Milo","That was the good batch.");},close:false},
+        {label:"\"Sandwich.\"",fn:()=>say("Milo","No. I have standards."),close:false}
+      ]); return;
+    }
+    say("Milo","Bridge code's on that viewing-bench note. I saw you reading it."); return;
+  }
+  if(id==="milo2"){
+    if(!G.flags.fixedConduit){
+      say("MILO-2","ERROR. HUMAN INTERFERENCE DETECTED. REQUEST: WRENCH.");
+      choices([
+        {label:"\"Why?\"",fn:()=>say("MILO-2","POWER CONDUIT REPAIR REQUIRES MANUAL TORQUE. YOUR HANDS ARE ADEQUATE."),close:false},
+        {label:"Use the wrench.",fn:()=>{ if(has("wrench")){G.flags.fixedConduit=true;log("MILO-2 grudgingly accepts the wrench and repairs the conduit.","good");say("MILO-2","TASK COMPLETE. YOU MAY NOW HAVE THAT BACK."); add("wrench");}else log("You need the Magnetic Wrench.","bad"); },close:false}
+      ]);
+    } else say("MILO-2","POWER FLOW NOMINAL. HUMAN ACCEPTABLE.");
+    return;
+  }
+  log(label+" doesn't seem interested in conversation.","bad");
+}
+function openObj(id,label){
+  if(id==="locker"){
+    if(!G.flags.openedLocker){
+      if(!has("key")){log("The latch won't budge. There's a brass keyhole.");return;}
+      remove("key"); G.flags.openedLocker=true; log("The brass service key opens the locker. Inside: a reactor fuse.","good"); add("fuse"); G.flags.gotFuse=true; return;
+    }
+    log("The locker is open and gloriously mundane.");return;
+  }
+  if(id==="locker2"){log("It opens easily. Inside: a stale EVA suit and a note that says 'NO FREE SNACKS'.");return;}
+  if(id==="panel"){
+    if(!G.flags.fixedConduit){log("You can expose the conduit, but without a wrench it's not going anywhere.");}
+    else log("The panel is safely secured after the repair."); return;
+  }
+  if(id==="door"){ if(has("accesscard")){log("The access card opens the service door, but it leads only to Cargo Bay.");go("east");} else log("Locked. An access card reader blinks patiently.");return; }
+  log("You can't open that in any useful sense.","bad");
+}
+function pushObj(id,label){
+  if(id==="captain"){log("You push the captain's chair. It rolls forward three inches, revealing a hidden maintenance hatch.","good");G.flags.accessedBridge=true;return;}
+  if(id==="machine"){log("You push the vending machine. It does not appreciate this.");return;}
+  if(id==="loader"){if(has("fuse")){log("You push the loader into a charging socket. Absolutely nothing happens.");}else log("The loader is immovable.");return;}
+  log("Pushing it achieves very little.","bad");
+}
+function pullObj(id,label){
+  if(id==="locker" && has("key")) return openObj(id,label);
+  if(id==="alcove"){log("You pull at a loose metal panel and uncover the brass service key.");if(!has("key")){add("key");G.flags.foundCore=true;}return;}
+  if(id==="security"){log("The terminal's keyboard tray extends.");return;}
+  log("You pull. Nothing dramatic occurs.","bad");
+}
+function giveObj(id,label){
+  if(id!=="milo" && id!=="rhea" && id!=="milo2"){log("Giving "+selectedName()+" to that doesn't seem productive.","bad");return;}
+  if(!G.selectedItem){log("Select an inventory item first.","bad");return;}
+  if(id==="milo" && G.selectedItem==="credits"){
+    remove("credits"); log("Milo accepts the credits and slides a suspiciously official note across the bar.","good"); add("code"); G.flags.learnedCode=true; return;
+  }
+  log("They politely decline your "+selectedName()+".","bad");
+}
+function useObj(id,label){
+  const item=G.selectedItem;
+  if(!item){log("Select an inventory item first.","bad");return;}
+  if(item==="accesscard" && id==="console"){log("The access card authenticates. Dock controls are fully operational.");return;}
+  if(item==="wrench" && id==="conduit"){
+    if(!G.flags.fixedConduit){G.flags.fixedConduit=true;log("You tighten the cracked conduit with the Magnetic Wrench. The station lights brighten.","good");}
+    else log("The conduit is already repaired."); return;
+  }
+  if(item==="fuse" && id==="core"){
+    if(!G.flags.restoredLift){
+      remove("fuse"); G.flags.restoredLift=true; log("You install the reactor fuse. Power surges through the station; the maintenance lift override comes online.","good");
+      return;
+    }
+  }
+  if(item==="code" && id==="security"){log("You enter 4-1-7-9. The security terminal accepts it and unlocks the bridge systems.","good");G.flags.accessedBridge=true;return;}
+  if(item==="key" && id==="locker"){openObj(id,label);return;}
+  if(item==="corechip" && id==="helm"){finishGame();return;}
+  if(item==="wrench" && id==="panel3"){log("The panel is secured by a hidden magnetic lock. The wrench gets it open.");G.flags.restoredLift=true;return;}
+  log("Using "+selectedName()+" on "+label+" doesn't do anything useful.","bad");
+}
+function handleWalkObject(id,label){
+  if(rooms[G.room].exits[id]) { go(id); return; }
+  // The main docking hatch is the north route into the Promenade.
+  if(G.room==="docking" && id==="hatch"){ go("north"); return; }
+  log("You can't walk through "+label+".","bad");
+}
+
+function finishGame(){
+  if(!G.flags.accessedBridge){log("The helm won't accept you. The bridge systems still require authorisation.","bad");return;}
+  if(!G.flags.foundCore){log("You need the control chip hidden in the observation alcove.","bad");return;}
+  showEnding();
+}
+function showEnding(){
+  let ending,txt;
+  if(G.flags.coreUnshielded){
+    ending="THE LOUD ENDING";
+    txt="You slot the Core Control Chip into the helm and override the reactor safeguards. The station leaps to life, every alarm becomes a siren, and Starfall Station departs under manual control.\n\nCaptain Vale will later ask why you did this.\n\nYou will later ask why the engines were labelled 'DO NOT USE UNLESS EXTREMELY FUNNY'.";
+  } else if(G.flags.fixedConduit && G.flags.restoredLift){
+    ending="THE HEROIC ENDING";
+    txt="With the station's power restored and the bridge unlocked, you transfer control back to Captain Vale. Starfall Station survives another day.\n\nRhea gives you a promotion.\n\nMilo gives you the sandwich.\n\nIt is, technically, an honour.";
+  } else {
+    ending="THE COMMITTEE ENDING";
+    txt="You convince the station's systems that everything is fine, mostly by pressing enough buttons until the computer gets embarrassed.\n\nStarfall Station remains operational.\n\nNobody is entirely sure what you actually fixed.";
+  }
+  openModal(ending,txt+"\\n\\nTHE END",true);
+}
+function openModal(title,text,withRestart=false){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalText").textContent=text;
+  const btns=document.getElementById("modalBtns");
+  btns.innerHTML="";
+  const ok=document.createElement("button");ok.textContent=withRestart?"PLAY AGAIN":"OK";ok.onclick=()=>{document.getElementById("modal").style.display="none";if(withRestart) newGame();};
+  btns.appendChild(ok);
+  if(withRestart){
+    const b=document.createElement("button");b.textContent="CLOSE";b.onclick=()=>document.getElementById("modal").style.display="none";btns.appendChild(b);
+  }
+  document.getElementById("modal").style.display="flex";
+}
+
+function newGame(){
+  localStorage.removeItem("starfall_save");
+  G.room="docking";G.verb="look";G.selectedItem=null;
+  G.flags=Object.fromEntries(Object.keys(G.flags).map(k=>[k,false]));
+  G.inventory=[
+    {id:"credits",name:"27 Credits",icon:"¤",desc:"Not enough to retire on."},
+    {id:"scanner",name:"Pocket Scanner",icon:"⌁",desc:"A battered all-purpose diagnostic scanner."}
+  ];
+  G.log=[];log("You wake up in Docking Ring D-07. Your head hurts. The station seems to be having a worse day.","system");
+  log("Somebody has locked the bridge. Naturally, this means it is now your problem.","system");
+  render();
+}
+function saveGame(){
+  localStorage.setItem("starfall_save",JSON.stringify(G));
+  log("Game saved.","good");
+}
+function loadGame(){
+  const s=localStorage.getItem("starfall_save");
+  if(!s){log("No saved game found.","bad");return;}
+  try{Object.assign(G,JSON.parse(s));log("Game loaded.","good");render();}
+  catch(e){log("The save file appears to have gone through a black hole.","bad");}
+}
+document.getElementById("saveBtn").onclick=saveGame;
+document.getElementById("loadBtn").onclick=loadGame;
+document.getElementById("restartBtn").onclick=()=>openModal("START OVER","Start a completely new game?",false);
+document.getElementById("restartBtn").addEventListener("click",()=>{
+  document.getElementById("modalBtns").innerHTML="";
+  const yes=document.createElement("button");yes.textContent="NEW GAME";yes.onclick=()=>{document.getElementById("modal").style.display="none";newGame();};
+  const no=document.createElement("button");no.textContent="CANCEL";no.onclick=()=>document.getElementById("modal").style.display="none";
+  document.getElementById("modalBtns").append(yes,no);
+});
+
+function drawScene(kind){
+  const c=document.getElementById("canvas"),x=c.getContext("2d"),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);
+  x.fillStyle="#050812";x.fillRect(0,0,W,H);
+
+  // background stars / panels
+  for(let i=0;i<95;i++){
+    const sx=(i*83)%W, sy=(i*47)%260;
+    const a=.25+((i*17)%75)/100;
+    x.fillStyle=`rgba(210,230,255,${a})`;x.fillRect(sx,sy,1+(i%2),1+(i%2));
+  }
+
+  function rect(px,py,pw,ph,fill,stroke="#2d3852",sw=2){
+    x.fillStyle=fill;x.fillRect(px,py,pw,ph);
+    x.strokeStyle=stroke;x.lineWidth=sw;x.strokeRect(px,py,pw,ph);
+  }
+  function text(t,px,py,size=14,fill="#dce8ff"){x.fillStyle=fill;x.font=`${size}px Consolas, monospace`;x.fillText(t,px,py);}
+  function grid(y0,h,cols=12){
+    x.strokeStyle="rgba(102,124,166,.18)";x.lineWidth=1;
+    for(let i=0;i<=cols;i++){let xx=i*W/cols;x.beginPath();x.moveTo(xx,y0);x.lineTo(xx,y0+h);x.stroke();}
+    for(let j=0;j<=Math.floor(h/25);j++){let yy=y0+j*25;x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke();}
+  }
+
+  if(kind==="docking"){
+    rect(0,260,W,240,"#0c1220");grid(260,240);
+    rect(70,290,230,130,"#121a2b");rect(95,315,120,78,"#1c2840","#556686");
+    rect(660,275,210,160,"#111827");rect(700,300,130,75,"#1b263a","#657693");
+    rect(410,320,125,95,"#151d2d");text("D-07",436,350,20,"#72d6ff");
+    rect(730,44,180,170,"#081221","#37526d");for(let i=0;i<18;i++){x.fillStyle="#7cc8ff";x.fillRect(745+(i*31)%155,60+(i*43)%130,2,2)}
+    text("DOCKING RING",22,40,18,"#ffd36a"); text("MAG-RAIL ACTIVE",22,65,11,"#73ffb2");
+    // person
+    x.fillStyle="#d69f7b";x.beginPath();x.arc(360,345,16,0,Math.PI*2);x.fill();
+    rect(343,360,35,62,"#7d5b87");rect(345,417,11,35,"#566b8c");rect(365,417,11,35,"#566b8c");
+  } else if(kind==="market"){
+    rect(0,300,W,200,"#111827");grid(300,200);
+    rect(40,90,250,225,"#16223a");rect(330,75,280,240,"#18253d");rect(660,100,250,215,"#142039");
+    text("OLD MARKET",30,42,20,"#ffd36a"); text("NEON / FOOD / PARTS / RUMOURS",30,67,11,"#76d8ff");
+    ["SOUP","BATTERIES","PARTS","LOVE.EXE"].forEach((t,i)=>{rect(65+i*205,120,125,70,"#0e1422","#6c5da2");text(t,77+i*205,160,15,"#e4c7ff")});
+    rect(710,320,95,112,"#5f6659");x.fillStyle="#9b7759";x.beginPath();x.arc(758,308,22,0,Math.PI*2);x.fill();rect(742,330,33,80,"#7f4f4f");
+    text("MILO'S",700,470,15,"#ffd36a");
+  } else if(kind==="service"){
+    rect(0,270,W,230,"#0e1522");grid(270,230);
+    for(let i=0;i<7;i++){x.strokeStyle="#27334b";x.lineWidth=16;x.beginPath();x.moveTo(40,110+i*28);x.lineTo(920,110+i*16);x.stroke();}
+    rect(240,250,185,130,"#152139");rect(555,230,160,185,"#152139");rect(795,195,120,210,"#121b2d");
+    text("SERVICE CORRIDOR 3",25,40,19,"#ffd36a");text("AUTHORIZED PERSONNEL ONLY",25,66,11,"#ff8c8c");
+    rect(290,290,85,70,"#09101d","#69d1ff");for(let i=0;i<5;i++)rect(307,300+i*11,50,4,"#1f6680");
+  } else if(kind==="airlock"){
+    rect(0,280,W,220,"#0c111d");grid(280,220);
+    x.strokeStyle="#46536d";x.lineWidth=5;x.strokeRect(315,105,335,285);rect(360,160,245,180,"#09111e","#7788a6");
+    rect(70,145,160,200,"#111a2b");text("AIRLOCK 2",28,42,19,"#ffd36a");text("VACUUM IS NOT A PLACE",30,68,11,"#72d6ff");
+    rect(725,120,160,230,"#121b2d");text("EVA",775,175,24,"#e9e3b3");
+  } else if(kind==="engineering"){
+    rect(0,270,W,230,"#111827");grid(270,230);
+    for(let i=0;i<4;i++){x.strokeStyle=["#9d6b3a","#6c7f91","#53664a","#806868"][i];x.lineWidth=18;
+      x.beginPath();x.moveTo(40,100+i*55);x.lineTo(910,180+i*50);x.stroke();}
+    rect(365,130,260,190,"#14233a");rect(720,110,170,220,"#10192a");
+    x.fillStyle="#79d7ff";x.beginPath();x.arc(500,220,50,0,Math.PI*2);x.fill();x.fillStyle="#10253d";x.beginPath();x.arc(500,220,35,0,Math.PI*2);x.fill();
+    text("ENGINEERING",25,40,19,"#ffd36a");text("HEART OF STARFALL",25,66,11,"#72d6ff");
+    x.fillStyle="#d69f7b";x.beginPath();x.arc(180,335,17,0,Math.PI*2);x.fill();rect(163,350,36,65,"#3c7b8c");
+  } else if(kind==="cargo"){
+    rect(0,280,W,220,"#0e1420");grid(280,220);
+    for(let i=0;i<4;i++){rect(50+i*205,120-(i%2)*15,165,165,"#223149","#697b99");text("77-"+(i+1),88+i*205,152-(i%2)*15,17,"#ffd36a")}
+    rect(615,315,245,115,"#11192a","#6c7890");text("SECURITY",675,360,20,"#ff8d8d");text("CAGE",710,388,20,"#ff8d8d");
+    text("CARGO BAY 4",24,40,19,"#ffd36a");
+  } else if(kind==="lift"){
+    rect(0,300,W,200,"#121a27");grid(300,200);
+    rect(285,70,390,345,"#1b2434","#64708f");rect(330,115,300,250,"#07101d","#384c6e");
+    rect(90,95,130,220,"#111a2a");rect(735,90,125,230,"#101828");
+    text("UTILITY LIFT",30,40,19,"#ffd36a");text("BRIDGE-ish",36,68,12,"#74d9ff");
+    for(let i=0;i<3;i++)for(let j=0;j<2;j++)rect(112+j*46,130+i*48,30,26,"#27354f","#7080a0");
+  } else if(kind==="observation"){
+    rect(0,310,W,190,"#0d1524");grid(310,190);
+    x.fillStyle="#07101d";x.fillRect(120,65,720,265);x.strokeStyle="#5d6a86";x.lineWidth=8;x.strokeRect(120,65,720,265);
+    for(let i=0;i<120;i++){x.fillStyle=`rgba(190,220,255,${.2+((i*13)%70)/100})`;x.fillRect(140+(i*71)%680,80+(i*37)%230,2,2)}
+    rect(70,350,780,65,"#162036");text("OBSERVATION DECK",24,40,19,"#ffd36a");
+  } else if(kind==="reactor"){
+    rect(0,290,W,210,"#101624");grid(290,210);
+    rect(320,90,320,300,"#172033","#586684");
+    x.fillStyle="rgba(100,220,255,.9)";x.beginPath();x.arc(480,235,84,0,Math.PI*2);x.fill();
+    x.fillStyle="#06101a";x.beginPath();x.arc(480,235,56,0,Math.PI*2);x.fill();
+    for(let i=0;i<8;i++){x.strokeStyle=`rgba(120,220,255,.65)`;x.lineWidth=4;x.beginPath();x.arc(480,235,100+i*8,Math.random(),Math.random()+1.7);x.stroke();}
+    rect(700,320,170,110,"#111a2b");text("RADIATION",723,355,15,"#ff8d8d");text("WARNING",735,381,15,"#ff8d8d");
+    text("REACTOR CHAMBER",24,40,19,"#ffd36a");
+  } else if(kind==="bridge"){
+    rect(0,300,W,200,"#0f1626");grid(300,200);
+    x.strokeStyle="#455776";x.lineWidth=6;x.strokeRect(140,55,680,245);
+    for(let i=0;i<100;i++){x.fillStyle="#cce7ff";x.fillRect(160+(i*53)%640,70+(i*29)%205,2,2)}
+    rect(180,225,190,105,"#1a263a");rect(470,215,180,115,"#1b263a");rect(675,230,120,95,"#172238");
+    rect(515,250,95,45,"#243653","#7184a2");text("BRIDGE",22,40,19,"#ffd36a");
+  }
+}
+
+function setupInitial(){
+  G.log=[];
+  log("You wake up in Docking Ring D-07. Your head hurts. The station seems to be having a worse day.","system");
+  log("Your objective: get to the bridge and find out why Starfall Station is locked down.","system");
+  render();
+}
+setupInitial();
+</script>
+</body>
+</html>
