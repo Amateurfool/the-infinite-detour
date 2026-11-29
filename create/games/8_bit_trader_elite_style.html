@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8-Bit Trader — Browser Space Sim</title>
+<style>
+:root{--g:#00ff66;--gd:#063b1d;--bg:#000;--amber:#ffb000}
+*{box-sizing:border-box}html,body{margin:0;background:#000;color:var(--g);font-family:"Courier New",monospace;height:100%;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#wrap{width:min(1200px,100vw);height:min(760px,100vh);display:grid;grid-template-columns:1fr 310px;grid-template-rows:1fr 112px;background:#000;border:2px solid #164d2b}
+#space{position:relative;overflow:hidden;border-right:1px solid #164d2b}
+canvas{display:block;width:100%;height:100%;background:#000}
+#hud{position:absolute;inset:0;pointer-events:none}
+.readout{position:absolute;background:rgba(0,10,3,.76);padding:5px 8px;border:1px solid #073f20;font-size:13px;line-height:1.35}
+#top{left:8px;top:8px}.right{right:8px;top:8px;text-align:right}
+#msg{left:8px;bottom:8px;max-width:75%;color:#fff}
+#side{padding:12px;background:#010601;border-left:1px solid #073f20;overflow:auto}
+h1{font-size:18px;margin:0 0 10px;color:#fff}
+h2{font-size:13px;color:var(--amber);border-bottom:1px solid #174c29;padding-bottom:4px}
+.row{display:flex;justify-content:space-between;gap:8px;margin:4px 0}
+button{background:#001508;border:1px solid #1b7338;color:var(--g);font:inherit;padding:7px 8px;cursor:pointer;margin:2px}
+button:hover{background:#063b1d;color:#fff}button:disabled{opacity:.35;cursor:not-allowed}
+#market button{width:100%;text-align:left}.small{font-size:11px;color:#72ad86}
+#controls{grid-column:1/-1;border-top:1px solid #164d2b;padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:#010401}
+.key{color:#fff}.warn{color:#ffb000}.danger{color:#ff4444}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;text-align:center;padding:25px;z-index:5}
+.overlay.show{display:flex}.panel{max-width:650px;border:1px solid #238548;padding:25px;background:#010a04}
+input{background:#000;border:1px solid #1b7338;color:var(--g);font:inherit;padding:6px;width:100%}
+@media(max-width:850px){#wrap{grid-template-columns:1fr;grid-template-rows:1fr auto 120px}#side{display:none}.right{font-size:11px}.readout{font-size:11px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<section id="space">
+<canvas id="game"></canvas>
+<div id="hud">
+ <div id="top" class="readout"></div>
+ <div class="right readout" id="status"></div>
+ <div id="msg" class="readout"></div>
+</div>
+<div id="intro" class="overlay show"><div class="panel">
+<h1>8-BIT TRADER</h1>
+<p>A tribute to the classic 8-bit space-trading tradition.</p>
+<p>Buy low. Sell high. Navigate a procedurally generated galaxy. Upgrade your ship. Survive pirates. Earn enough credits to become a legendary commander.</p>
+<p class="small">Original implementation and original presentation; no original game assets are used.</p>
+<button onclick="startGame()">BEGIN MISSION</button>
+</div></div>
+<div id="gameover" class="overlay"><div class="panel">
+<h1>SHIP DESTROYED</h1><p id="death"></p><button onclick="location.reload()">NEW COMMANDER</button>
+</div></div>
+</section>
+<aside id="side">
+<h1>COMMAND CONSOLE</h1>
+<div class="row"><span>Commander</span><b id="cmd"></b></div>
+<div class="row"><span>Credits</span><b id="credits"></b></div>
+<div class="row"><span>Legal status</span><b id="legal"></b></div>
+<div class="row"><span>Fuel</span><b id="fuel"></b></div>
+<div class="row"><span>Cargo</span><b id="cargo"></b></div>
+<h2>LOCAL SYSTEM</h2>
+<div id="system"></div>
+<h2>MARKET</h2><div id="market"></div>
+<h2>SHIPYARD</h2>
+<div id="shipyard">
+<button onclick="buyUpgrade('fuel')">Fuel Tank +2 ly — 500₠</button>
+<button onclick="buyUpgrade('laser')">Laser Upgrade — 800₠</button>
+<button onclick="buyUpgrade('shield')">Shield Upgrade — 700₠</button>
+<button onclick="buyUpgrade('cargo')">Cargo Bay +2 — 600₠</button>
+</div>
+<h2>JUMP</h2><div id="jump"></div>
+</aside>
+<div id="controls">
+<div><span class="key">W/S</span> pitch &nbsp; <span class="key">A/D</span> yaw &nbsp; <span class="key">Q/E</span> roll</div>
+<div><span class="key">↑/↓</span> thrust &nbsp; <span class="key">SPACE</span> fire &nbsp; <span class="key">R</span> recharge</div>
+<div><span class="key">H</span> hyperspace &nbsp; <span class="key">D</span> dock when near station &nbsp; <span class="key">P</span> pause</div>
+</div>
+</div>
+<script>
+"use strict";
+const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+let W,H,keys={},paused=false,started=false,last=0,stars=[],enemies=[],shots=[],particles=[],msgTimer=0;
+let commander={name:"JAMESON",credits:1000,fuel:7,maxFuel:7,cargo:20,maxCargo:10,legal:0,rank:0};
+let ship={x:0,y:0,z:900,pitch:0,yaw:0,roll:0,speed:80,maxSpeed:210,hull:100,maxHull:100,laser:1,shield:1};
+let galaxy=[],system,station={x:0,y:0,z:650,r:48};
+const goods=[
+ ["Food",6,18,14],["Textiles",8,24,9],["Radioactives",20,48,18],["Slaves",15,45,12],
+ ["Liquor",24,62,11],["Luxuries",30,75,8],["Machinery",18,55,16],["Computers",35,90,7],
+ ["Firearms",28,82,6],["Furs",16,51,10],["Minerals",3,16,22],["Gold",38,110,5]
+];
+let cargo={};
+goods.forEach(g=>cargo[g[0]]=0);
+
+function resize(){const r=canvas.getBoundingClientRect();canvas.width=Math.floor(r.width*devicePixelRatio);canvas.height=Math.floor(r.height*devicePixelRatio);W=canvas.width;H=canvas.height;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=r.width;H=r.height}
+addEventListener("resize",resize);resize();
+addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if([" ","ArrowUp","ArrowDown"].includes(e.key))e.preventDefault();if(e.key.toLowerCase()==="p")paused=!paused;if(started&&e.key.toLowerCase()==="h")hyperspace();if(started&&e.key.toLowerCase()==="d")dock();if(started&&e.key.toLowerCase()==="r")ship.shield=Math.min(ship.maxHull,ship.shield+15)});
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+
+function hash(n){let x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+function makeGalaxy(){
+ galaxy=[];let seed=42;
+ for(let i=0;i<256;i++){
+  let x=Math.floor(hash(i+seed)*256),y=Math.floor(hash(i*7+seed)*256);
+  let names=["Lave","Zaonce","Leesti","Diso","Riedquat","Tibedied","Reinen","Esbeus","Usleri","Xexedi","Aronar","Inbibe","Oresri","Terea","Quator","Dene"];
+  let name=names[i%names.length]+(i<16?"":("-"+(i+1)));
+  galaxy.push({i,x,y,name,economy:Math.floor(hash(i+12)*8),tech:Math.floor(hash(i+31)*8),gov:Math.floor(hash(i+77)*8),population:Math.floor(2+hash(i+55)*18)});
+ }
+ system=galaxy[7]; station.x=0;station.y=0;station.z=650;
+}
+function enterSystem(s){
+ system=s;commander.fuel=Math.max(0,commander.fuel);
+ enemies=[];shots=[];ship.x=0;ship.y=0;ship.z=900;ship.pitch=0;ship.yaw=0;
+ spawnStars();makeEnemies();message("Arrived at "+system.name+". Scan the market or hunt for trouble.");
+}
+function marketPrice(g){
+ const [name,min,max,base]=g, swing=(hash(system.i*100+g[0].charCodeAt(0))-0.5)*8;
+ let p=base + system.economy*(min-base)/8 + system.tech*(max-base)/12 + swing;
+ return Math.max(2,Math.round(p));
+}
+function cargoUsed(){return Object.values(cargo).reduce((a,b)=>a+b,0)}
+function buy(i){
+ if(!started)return;let g=goods[i],p=marketPrice(g);
+ if(cargoUsed()>=commander.maxCargo)return message("Cargo bay full.");
+ if(commander.credits<p)return message("Insufficient credits.");
+ commander.credits-=p;cargo[g[0]]++;updateUI();message("Purchased 1t "+g[0]+".");
+}
+function sell(i){
+ let g=goods[i],name=g[0];
+ if(!cargo[name])return message("No "+name+" aboard.");
+ let p=marketPrice(g);commander.credits+=p;cargo[name]--;updateUI();message("Sold 1t "+name+" for "+p+"₠.");
+}
+function buyUpgrade(t){
+ let costs={fuel:500,laser:800,shield:700,cargo:600},c=costs[t];
+ if(commander.credits<c)return message("Not enough credits.");
+ if(t==="fuel"){commander.maxFuel+=2;commander.fuel=commander.maxFuel}
+ if(t==="laser")ship.laser++;
+ if(t==="shield"){ship.shield++;ship.maxHull+=15;ship.hull=ship.maxHull}
+ if(t==="cargo")commander.maxCargo+=2;
+ commander.credits-=c;message("Upgrade installed.");updateUI();
+}
+function spawnStars(){stars=[];for(let i=0;i<180;i++)stars.push({x:(Math.random()-.5)*1800,y:(Math.random()-.5)*1100,z:Math.random()*1800+50,s:Math.random()*1.5+.4})}
+function makeEnemies(){
+ let n=2+Math.floor(Math.random()*4);
+ for(let i=0;i<n;i++)enemies.push({x:(Math.random()-.5)*500,y:(Math.random()-.5)*350,z:450+Math.random()*1000,life:40+Math.random()*30,type:Math.random()<.3?"pirate":"scavenger",cool:Math.random()*2});
+}
+function project(o){
+ let z=o.z;if(z<20)return null;
+ let f=420/z;return{x:W/2+o.x*f,y:H/2+o.y*f,s:Math.max(.4,12*f)};
+}
+function fire(){
+ if(ship.z>1300)return;
+ shots.push({x:0,y:0,z:ship.z-70,v:380,life:2});
+ ship.hull-=0;message("Laser fired.");
+}
+function damage(n){
+ let absorbed=Math.min(ship.shield,n*0.55);ship.shield-=absorbed;n-=absorbed;ship.hull-=n;
+ if(ship.hull<=0){document.getElementById("death").textContent="Your ship was destroyed in the "+system.name+" system.";document.getElementById("gameover").classList.add("show");started=false}
+}
+function hyperspace(){
+ if(!started)return;
+ let dx=(Math.random()-.5)*80,dy=(Math.random()-.5)*80;
+ let dist=Math.sqrt(dx*dx+dy*dy)/10;
+ if(dist>commander.fuel)return message("Not enough fuel for that jump.");
+ commander.fuel-=Math.ceil(dist);
+ let target=galaxy[Math.floor(Math.random()*galaxy.length)];
+ enterSystem(target);
+}
+function dock(){
+ let d=Math.hypot(ship.x-station.x,ship.y-station.y,ship.z-station.z);
+ if(d<130){ship.speed=0;ship.hull=ship.maxHull;ship.shield=ship.maxHull;commander.fuel=Math.min(commander.maxFuel,commander.fuel+1);message("Docked. Hull repaired and fuel resupplied.");}
+ else message("Too far from the station to dock.");
+}
+function update(dt){
+ if(!started||paused)return;
+ if(keys["w"])ship.pitch-=dt*1.5;if(keys["s"])ship.pitch+=dt*1.5;
+ if(keys["a"])ship.yaw-=dt*1.5;if(keys["d"])ship.yaw+=dt*1.5;
+ if(keys["q"])ship.roll-=dt*1.5;if(keys["e"])ship.roll+=dt*1.5;
+ if(keys["arrowup"])ship.speed=Math.min(ship.maxSpeed,ship.speed+100*dt);
+ if(keys["arrowdown"])ship.speed=Math.max(0,ship.speed-120*dt);
+ ship.z-=ship.speed*dt;
+ if(ship.z<80){ship.z=80;ship.speed=0}
+ if(ship.z>1700)ship.z=1700;
+ if(keys[" "]&&Math.random()<dt*5)fire();
+ for(let s of shots){s.z-=s.v*dt;s.life-=dt}
+ shots=shots.filter(s=>s.life>0);
+ for(let e of enemies){
+  e.cool-=dt;
+  let dz=e.z-ship.z;
+  if(Math.abs(dz)<500){e.x*=1-dt*.1;e.y*=1-dt*.1;e.z-=Math.sin(performance.now()/800+e.x)*dt*10}
+  if(e.cool<=0&&Math.abs(dz)<500){e.cool=1.2+Math.random()*2;damage(3+Math.random()*5)}
+ }
+ for(let s of shots)for(let e of enemies){
+  if(Math.abs(s.z-e.z)<45&&Math.hypot(s.x-e.x,s.y-e.y)<80){e.life-=12*ship.laser;s.life=0;if(e.life<=0){commander.credits+=35+Math.floor(Math.random()*100);commander.legal++;message("Target destroyed. Salvage recovered.");}}
+ }
+ enemies=enemies.filter(e=>e.life>0);
+ if(Math.random()<dt*.002)makeEnemies();
+ msgTimer-=dt;if(msgTimer<0)document.getElementById("msg").textContent="";
+ updateUI();
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#052714";ctx.strokeRect(0,0,W,H);
+ for(let st of stars){
+  let z=(st.z-ship.z*0.15);if(z<25)z+=1800;
+  let p=project({x:st.x,y:st.y,z});if(!p)continue;
+  ctx.fillStyle="#d8ffe3";ctx.fillRect(p.x,p.y,p.s,p.s);
+ }
+ drawStation();for(let e of enemies)drawShip(e,"#ff5a5a");for(let s of shots)drawShot(s);
+ drawCrosshair();
+ if(paused){ctx.fillStyle="rgba(0,0,0,.65)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="22px monospace";ctx.textAlign="center";ctx.fillText("PAUSED",W/2,H/2)}
+}
+function drawCrosshair(){ctx.strokeStyle="#00ff66";ctx.lineWidth=1;ctx.beginPath();ctx.arc(W/2,H/2,14,0,Math.PI*2);ctx.moveTo(W/2-22,H/2);ctx.lineTo(W/2-8,H/2);ctx.moveTo(W/2+8,H/2);ctx.lineTo(W/2+22,H/2);ctx.moveTo(W/2,H/2-22);ctx.lineTo(W/2,H/2-8);ctx.moveTo(W/2,H/2+8);ctx.lineTo(W/2,H/2+22);ctx.stroke()}
+function drawStation(){
+ let p=project(station);if(!p)return;
+ ctx.strokeStyle="#00ff66";ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,p.s*3.5,0,Math.PI*2);ctx.stroke();
+ ctx.beginPath();ctx.arc(p.x,p.y,p.s*1.7,0,Math.PI*2);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(p.x-p.s*4,p.y);ctx.lineTo(p.x+p.s*4,p.y);ctx.moveTo(p.x,p.y-p.s*4);ctx.lineTo(p.x,p.y+p.s*4);ctx.stroke();
+}
+function drawShip(e,color){
+ let p=project(e);if(!p)return;let s=p.s*4;
+ ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();
+ ctx.moveTo(p.x,p.y-s);ctx.lineTo(p.x-s*.7,p.y+s*.5);ctx.lineTo(p.x,p.y+s*.15);ctx.lineTo(p.x+s*.7,p.y+s*.5);ctx.closePath();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(p.x-s*.7,p.y+s*.5);ctx.lineTo(p.x+s*.7,p.y+s*.5);ctx.stroke();
+}
+function drawShot(s){let p=project(s);if(!p)return;ctx.fillStyle="#fff";ctx.fillRect(p.x-2,p.y-2,4,4)}
+function updateUI(){
+ document.getElementById("cmd").textContent=commander.name;
+ document.getElementById("credits").textContent=commander.credits+"₠";
+ document.getElementById("legal").textContent=commander.legal>5?"WANTED":"CLEAN";
+ document.getElementById("fuel").textContent=commander.fuel+"/"+commander.maxFuel+" ly";
+ document.getElementById("cargo").textContent=cargoUsed()+"/"+commander.maxCargo+" t";
+ document.getElementById("top").innerHTML=`SYSTEM: <b>${system.name}</b><br>ECON ${system.economy}/7 &nbsp; TECH ${system.tech}/7<br>SPEED ${Math.round(ship.speed)} &nbsp; HULL ${Math.max(0,Math.round(ship.hull))}% &nbsp; SHIELD ${Math.max(0,Math.round(ship.shield))}%`;
+ document.getElementById("status").innerHTML=`CONTACTS ${enemies.length}<br>LASER Mk${ship.laser} &nbsp; RANK ${commander.rank}`;
+ document.getElementById("system").innerHTML=`Government: ${["Anarchy","Feudal","Multi-gov","Dictatorship","Communist","Confederacy","Democracy","Corporate"][system.gov]}<br>Population: ${system.population} billion`;
+ let m="";goods.forEach((g,i)=>{let p=marketPrice(g);m+=`<button onclick="buy(${i})">${g[0]} <span style="float:right">${p}₠</span><br><span class="small">Cargo: ${cargo[g[0]]}t — <u>BUY</u> / <u onclick="event.stopPropagation();sell(${i})">SELL</u></span></button>`});document.getElementById("market").innerHTML=m;
+ let options=galaxy.filter(s=>s!==system).map((s,i)=>({s,d:Math.hypot(s.x-system.x,s.y-system.y)})).sort((a,b)=>a.d-b.d).slice(0,7);
+ document.getElementById("jump").innerHTML=options.map(o=>`<button onclick="jumpTo(${o.s.i})">${o.s.name} — ${Math.ceil(o.d/8)} ly</button>`).join("");
+}
+function jumpTo(i){
+ let t=galaxy[i],d=Math.hypot(t.x-system.x,t.y-system.y)/8;
+ if(d>commander.fuel)return message("Insufficient fuel.");
+ commander.fuel-=Math.ceil(d);enterSystem(t);
+}
+function message(t){document.getElementById("msg").textContent=t;msgTimer=4}
+function startGame(){
+ document.getElementById("intro").classList.remove("show");started=true;makeGalaxy();spawnStars();enterSystem(galaxy[7]);updateUI();requestAnimationFrame(loop)
+}
+function loop(t){let dt=Math.min(.05,(t-last)/1000||0);last=t;update(dt);draw();if(started)requestAnimationFrame(loop)}
+makeGalaxy();
+</script>
+</body>
+</html>
