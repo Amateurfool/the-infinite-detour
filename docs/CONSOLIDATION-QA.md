@@ -11,3 +11,8 @@ Source changes proposed, not visually certified.
 
 ## Automated review branch checks
 Run `python scripts/audit_site.py` for the local reference inventory. `scripts/browser_audit.py` uses Playwright with a local server mounted at `/the-infinite-detour/`. The non-deploying Consolidation quality checks workflow runs on maintenance branch pushes; it uploads JSON findings and screenshots. Findings are reported even if checks finish successfully. Review them before merging; use `--strict` to fail on findings. This is a local simulation, not verification of live Cloudflare or GitHub Pages routing, font loading, or visual design.
+
+## First full QA result (run 46482595734)
+- Static: 249 HTML files (188 editorial, 42 redirects, 17 standalone games, 2 other); no reported issues; one empty asset-directory placeholder.
+- Browser: 934 checks, 124 screenshots; 60 overflow findings (30 pages at 320px in both themes), 8 false-positive active-link findings for the 404 page, 187 external-image load failures covering 44 distinct reported sources. No local image failures were reported.
+- Follow-up: narrow header sizing fixes, more detailed overflow diagnostics, explicit 404 navigation exception, and a non-destructive image failure notice for externally hosted figures. External source failures are separately reported; they are not assumed to be permanently broken or fixed by the notice. A second run is required to confirm the layout changes.

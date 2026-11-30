@@ -71,6 +71,29 @@
     });
   });
 
+  // Retain the original image reference and caption if an external host fails.
+  function noteImageFailure(img) {
+    const original = img.getAttribute('src');
+    if (!original || img.hasAttribute('data-load-failed')) return;
+    const url = new URL(original, location.href);
+    if (!/^https?:$/.test(url.protocol) || url.origin === location.origin) return;
+    img.setAttribute('data-load-failed', 'true');
+    const figure = img.closest('figure');
+    if (!figure || img.closest('a')) return;
+    const note = document.createElement('p');
+    note.className = 'image-load-note';
+    note.append('Image temporarily unavailable. ');
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.textContent = 'Open original image';
+    note.append(link);
+    figure.appendChild(note);
+  }
+  document.querySelectorAll('main img[src]').forEach(img => {
+    img.addEventListener('error', () => noteImageFailure(img));
+    if (img.complete && img.naturalWidth === 0) noteImageFailure(img);
+  });
+
   const menuButton = document.querySelector('.menu-toggle');
   const mobileNav = document.querySelector('#mobile-nav');
   const closeMenu = () => {

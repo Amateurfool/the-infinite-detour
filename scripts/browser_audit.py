@@ -15,7 +15,7 @@ SAMPLE=["","create/","explore/","technology/","learning/","adhd/","faith/","jour
 NAV=["Home","Create","Explore","Technology","Learning","ADHD & Me","Faith","Journal","About"]
 widths=[320,390,768,1100,1440]
 base="http://127.0.0.1:8000/the-infinite-detour/"
-issues=[];checked=0;screen_count=0
+issues=[];external_images=[];checked=0;screen_count=0
 def issue(path,theme,width,message):
     issues.append(dict(path=path,theme=theme,width=width,message=message))
 with sync_playwright() as p:
@@ -45,24 +45,29 @@ with sync_playwright() as p:
                 page.wait_for_timeout(40)
                 checked+=1
                 if page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"):
-                    issue(path,theme,width,"Horizontal document overflow")
+                    details=page.evaluate("""() => ({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',left:Math.round(e.getBoundingClientRect().left),right:Math.round(e.getBoundingClientRect().right)})).filter(e=>e.right>innerWidth+2).slice(0,12)})""")
+                    issue(path,theme,width,"Horizontal document overflow: "+json.dumps(details))
                 for sel in (".desktop-nav","#mobile-nav"):
                     nav=page.locator(sel)
                     if nav.count():
                         labels=nav.locator("a").all_text_contents()
                         if [x.strip() for x in labels]!=NAV:issue(path,theme,width,f"Unexpected {sel} labels/order")
-                        if nav.locator("a.active").count()!=1:issue(path,theme,width,f"Expected one active {sel} link")
+                        expected_active=0 if path=="404.html" else 1
+                        if nav.locator("a.active").count()!=expected_active:issue(path,theme,width,f"Expected {expected_active} active {sel} links")
                 if page.locator(".menu-toggle").count() and width<=1100:
                     if not page.locator(".menu-toggle").is_visible():issue(path,theme,width,"Mobile menu toggle not visible")
                 broken=page.evaluate("Array.from(document.images).filter(i=>i.complete && i.naturalWidth===0 && i.getAttribute('src')).map(i=>i.getAttribute('src'))")
-                for image in broken:issue(path,theme,width,f"Image did not load: {image}")
+                for image in broken:
+                    if image.startswith(("https://","http://","//")):
+                        external_images.append(dict(path=path,theme=theme,width=width,source=image))
+                    else:issue(path,theme,width,f"Local image did not load: {image}")
                 if path in SAMPLE and width in (390,1440):
                     name=(path.strip("/").replace("/","_") or "home").replace(".html","")
                     page.screenshot(path=str(OUT/f"{name}-{theme}-{width}.png"),timeout=10000)
                     screen_count+=1
             except Exception as ex:issue(path,theme,width,str(ex)[:250])
     browser.close()
-result={"checks":checked,"screenshots":screen_count,"issues":issues}
+result={"checks":checked,"screenshots":screen_count,"issues":issues,"external_image_failures":external_images}
 (OUT/"browser-audit.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
 print(json.dumps(result,indent=2))
 if "--strict" in sys.argv and issues:sys.exit(1)

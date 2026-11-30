@@ -257,3 +257,24 @@ main { min-height: 55vh; }
 
 /* Compatibility aliases for shared technical profile components. */
 :root { --surface: var(--panel); --border: var(--line); }
+
+/* Narrow viewport: retain 44px controls and let the wordmark wrap. */
+.header-inner { min-width: 0; }
+.brand { min-width: 0; }
+.brand-mark { flex: 0 0 34px; }
+.header-actions { flex: 0 0 auto; }
+@media (max-width: 380px) {
+  .header-inner { gap: 10px; padding-inline: 14px; }
+  .header-actions { gap: 6px; }
+  .brand { gap: 7px; white-space: normal; }
+  .brand-words { font-size: 10px; letter-spacing: .08em; overflow-wrap: anywhere; }
+  .brand-words strong { display: block; }
+  .hero { grid-template-columns: minmax(0,1fr); }
+  .hero-art { width: 100%; transform: none; }
+  .hero-art .orbit { max-width: 100%; }
+  .footer-inner > * { min-width: 0; max-width: 100%; }
+}
+main { min-width: 0; }
+img[data-load-failed] { color: var(--muted); background: var(--bg-soft); font-size: 13px; }
+.image-load-note { margin: 8px 0; color: var(--muted); font: 12px/1.6 var(--font-body); overflow-wrap: anywhere; }
+.image-load-note a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
