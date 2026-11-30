@@ -79,7 +79,7 @@
       },
       {
         "page": "technology/hardware/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Acorn%20BBC%20Micro.jpg",
+        "original": "../../assets/images/licensed/acorn-bbc-micro-87fb7fe6.webp",
         "replacement_alt": null
       }
     ]
@@ -409,7 +409,7 @@
       },
       {
         "page": "explore/places/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Aspendos.jpg?width=1400",
+        "original": "../../assets/images/licensed/aspendos-9daf77f4.webp",
         "replacement_alt": null
       }
     ]
@@ -1094,8 +1094,8 @@
     "uses": [
       {
         "page": "technology/hardware/computers/atari-st/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Atari-520ST.jpg",
-        "replacement_alt": "Atari 520 ST computer"
+        "original": "../../../../assets/images/licensed/atari-520-st-54863064505-5b675c00.webp",
+        "replacement_alt": null
       }
     ]
   },
@@ -1114,7 +1114,7 @@
     "uses": [
       {
         "page": "technology/hardware/computers/commodore/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Commodore%202001%20Series-IMG%200448b.jpg",
+        "original": "../../../../assets/images/licensed/commodore-2001-series-img-0448b-3a70a1cd.webp",
         "replacement_alt": null
       }
     ]
@@ -1134,8 +1134,8 @@
     "uses": [
       {
         "page": "technology/hardware/computers/ibm-pc/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/IBM%20PC%205150.jpg",
-        "replacement_alt": "IBM PC 5150 computer"
+        "original": "../../../../assets/images/licensed/ibm-pc-5150-1-f7e56626.webp",
+        "replacement_alt": null
       }
     ]
   },
@@ -1154,7 +1154,7 @@
     "uses": [
       {
         "page": "technology/hardware/computers/other-8-bit/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Oric%20Atmos%20%28CNAM-IMG%200579%29.jpg",
+        "original": "../../../../assets/images/licensed/oric-atmos-cnam-img-0579-fb6ad3a7.webp",
         "replacement_alt": null
       }
     ]
@@ -1174,7 +1174,7 @@
     "uses": [
       {
         "page": "technology/hardware/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Commodore-64-Computer-BL.jpg",
+        "original": "../../assets/images/licensed/commodore-64-computer-bl-c639dd3c.webp",
         "replacement_alt": null
       }
     ]
@@ -1194,7 +1194,7 @@
     "uses": [
       {
         "page": "technology/hardware/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Sinclair%20ZX%20spectrum%2C%20personal%20computer%2C%201982.jpg",
+        "original": "../../assets/images/licensed/sinclair-zx-spectrum-personal-computer-1982-198dc68e.webp",
         "replacement_alt": null
       }
     ]
@@ -1214,7 +1214,7 @@
     "uses": [
       {
         "page": "technology/hardware/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Commodore%20AMIGA%20A-500.jpg",
+        "original": "../../assets/images/licensed/commodore-amiga-a-500-e61fb5a9.webp",
         "replacement_alt": null
       }
     ]
@@ -1234,7 +1234,7 @@
     "uses": [
       {
         "page": "technology/hardware/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Acorn%20Archimedes%20A3000%20Computer%20Main%20Unit.jpg",
+        "original": "../../assets/images/licensed/acorn-archimedes-a3000-computer-main-unit-da6e2940.webp",
         "replacement_alt": null
       }
     ]
@@ -1254,7 +1254,7 @@
     "uses": [
       {
         "page": "technology/hardware/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Classic%20desktop%20computer.jpg",
+        "original": "../../assets/images/licensed/classic-desktop-computer-bb035e72.webp",
         "replacement_alt": null
       }
     ]
@@ -1274,7 +1274,7 @@
     "uses": [
       {
         "page": "technology/hardware/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Early%2090s%20Hard%20Disk%20Drive.jpg",
+        "original": "../../assets/images/licensed/early-90s-hard-disk-drive-2fdb718b.webp",
         "replacement_alt": null
       }
     ]
@@ -1294,7 +1294,7 @@
     "uses": [
       {
         "page": "technology/hardware/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Forty%20years%20of%20Removable%20Storage.jpg",
+        "original": "../../assets/images/licensed/forty-years-of-removable-storage-46da330f.webp",
         "replacement_alt": null
       }
     ]
@@ -1314,7 +1314,7 @@
     "uses": [
       {
         "page": "technology/hardware/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Raspberry%20Pi%205.jpg",
+        "original": "../../assets/images/licensed/raspberry-pi-5-9381b701.webp",
         "replacement_alt": null
       }
     ]
@@ -1334,7 +1334,7 @@
     "uses": [
       {
         "page": "explore/articles/bass-line/index.html",
-        "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/George_Gabriel.jpeg/1280px-George_Gabriel.jpeg",
+        "original": "../../../assets/images/licensed/george-gabriel-81d6f17d.webp",
         "replacement_alt": null
       }
     ]
@@ -1354,12 +1354,12 @@
     "uses": [
       {
         "page": "explore/articles/bass-line/index.html",
-        "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Bass_guitar_player_on_stage.jpg/1280px-Bass_guitar_player_on_stage.jpg",
+        "original": "../../../assets/images/licensed/bass-guitar-player-on-stage-46502786.webp",
         "replacement_alt": null
       },
       {
         "page": "explore/music/index.html",
-        "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Bass_guitar_player_on_stage.jpg/1280px-Bass_guitar_player_on_stage.jpg",
+        "original": "../../assets/images/licensed/bass-guitar-player-on-stage-46502786.webp",
         "replacement_alt": null
       }
     ]
@@ -1379,12 +1379,12 @@
     "uses": [
       {
         "page": "explore/articles/bass-tone/index.html",
-        "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kay_Electric_Bass_Guitar.jpg/960px-Kay_Electric_Bass_Guitar.jpg",
+        "original": "../../../assets/images/licensed/kay-electric-bass-guitar-d780a742.webp",
         "replacement_alt": null
       },
       {
         "page": "explore/articles/bass-tone/index.html",
-        "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kay_Electric_Bass_Guitar.jpg/960px-Kay_Electric_Bass_Guitar.jpg",
+        "original": "../../../assets/images/licensed/kay-electric-bass-guitar-d780a742.webp",
         "replacement_alt": null
       }
     ]
@@ -1404,7 +1404,7 @@
     "uses": [
       {
         "page": "explore/articles/bass-tone/index.html",
-        "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Bass_rig_with_Behringer_amp_and_three_Boss_pedals.jpg/960px-Bass_rig_with_Behringer_amp_and_three_Boss_pedals.jpg",
+        "original": "../../../assets/images/licensed/bass-rig-with-behringer-amp-and-three-boss-pedals-216634fd.webp",
         "replacement_alt": null
       }
     ]
@@ -1424,18 +1424,18 @@
     "uses": [
       {
         "page": "explore/articles/random-places/index.html",
-        "original": "https://media.cntraveller.com/photos/611beebeaac234341a8946b5/master/w_1024%2Cc_limit/portmeirion-gettyimages-1273362936.jpg",
-        "replacement_alt": "Central piazza and colourful buildings at Portmeirion"
+        "original": "../../../assets/images/licensed/portmeirion-central-piazza-1c3259cd.webp",
+        "replacement_alt": null
       },
       {
         "page": "explore/articles/random-places/index.html",
-        "original": "https://media.cntraveller.com/photos/611beebeaac234341a8946b5/master/w_1024%2Cc_limit/portmeirion-gettyimages-1273362936.jpg",
-        "replacement_alt": "Central piazza and colourful buildings at Portmeirion"
+        "original": "../../../assets/images/licensed/portmeirion-central-piazza-1c3259cd.webp",
+        "replacement_alt": null
       },
       {
         "page": "explore/places/index.html",
-        "original": "https://media.cntraveller.com/photos/611beebeaac234341a8946b5/master/w_1024%2Cc_limit/portmeirion-gettyimages-1273362936.jpg",
-        "replacement_alt": "Central piazza and colourful buildings at Portmeirion"
+        "original": "../../assets/images/licensed/portmeirion-central-piazza-1c3259cd.webp",
+        "replacement_alt": null
       }
     ]
   },
@@ -1454,8 +1454,8 @@
     "uses": [
       {
         "page": "explore/articles/random-places/index.html",
-        "original": "https://static.independent.co.uk/2025/03/04/11/36/iStock-2148126312.jpeg",
-        "replacement_alt": "Eastgate Clock in Chester"
+        "original": "../../../assets/images/licensed/eastgate-clock-chester-cheshire-england-f70777cc.webp",
+        "replacement_alt": null
       }
     ]
   },
@@ -1474,8 +1474,168 @@
     "uses": [
       {
         "page": "explore/articles/random-places/index.html",
-        "original": "https://c02.purpledshub.com/uploads/sites/47/2025/08/Smeatons-Tower-Plymouth.jpg?w=1200&webp=1",
-        "replacement_alt": "Smeaton's Tower on Plymouth Hoe"
+        "original": "../../../assets/images/licensed/smeaton-s-tower-plymouth-hoe-geograph-org-uk-2937004-0c6aab8b.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Crazy Golf, sea front, Hastings - geograph.org.uk - 1051057.jpg",
+    "creator": "Nigel Chadwick",
+    "source": "https://commons.wikimedia.org/wiki/File:Crazy_Golf,_sea_front,_Hastings_-_geograph.org.uk_-_1051057.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "local": "assets/images/licensed/crazy-golf-sea-front-hastings-geograph-org-uk-1051057-26af2085.webp",
+    "width": 640,
+    "height": 430,
+    "bytes": 65324,
+    "sha256": "6627068e10ee85dee3d17e304fb4f8eb38c7e592d54db2e27cb12662a68b7f01",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/articles/crazy-golf/index.html",
+        "original": "https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg",
+        "replacement_alt": "Archival photograph of crazy golf on Hastings seafront"
+      },
+      {
+        "page": "explore/articles/crazy-golf/index.html",
+        "original": "https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg",
+        "replacement_alt": "Archival photograph of crazy golf on Hastings seafront"
+      },
+      {
+        "page": "explore/places/index.html",
+        "original": "https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg",
+        "replacement_alt": "Archival photograph of crazy golf on Hastings seafront"
+      }
+    ]
+  },
+  {
+    "file": "Library books (3553821419).jpg",
+    "creator": "CCAC North Library",
+    "source": "https://commons.wikimedia.org/wiki/File:Library_books_(3553821419).jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "local": "assets/images/licensed/library-books-3553821419-d623198e.webp",
+    "width": 1280,
+    "height": 851,
+    "bytes": 70476,
+    "sha256": "8ed13541bf5e2cc30e3cc7aa8b0d282a6141a2d758c96e08183469a2aa197042",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/film-books/index.html",
+        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Bookshelves in a library"
+      },
+      {
+        "page": "explore/index.html",
+        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85",
+        "replacement_alt": "Bookshelves in a library"
+      },
+      {
+        "page": "learning/index.html",
+        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85",
+        "replacement_alt": "Bookshelves in a library"
+      },
+      {
+        "page": "learning/reference/index.html",
+        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Bookshelves in a library"
+      }
+    ]
+  },
+  {
+    "file": "Small Bedroom Studio (31906778417).jpg",
+    "creator": "Dejan Krsmanovic",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_Bedroom_Studio_(31906778417).jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "local": "assets/images/licensed/small-bedroom-studio-31906778417-47bda6e4.webp",
+    "width": 1280,
+    "height": 1946,
+    "bytes": 301634,
+    "sha256": "f0acdbc25d8b07abf86948fb5a55f137a270002435fa73421c2761830ddbbd62",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/index.html",
+        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1000&q=85",
+        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+      },
+      {
+        "page": "learning/index.html",
+        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=85",
+        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+      },
+      {
+        "page": "learning/music/index.html",
+        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+      }
+    ]
+  },
+  {
+    "file": "Computer workstation while out of use.jpg",
+    "creator": "Fredericknoronha",
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_workstation_while_out_of_use.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/computer-workstation-while-out-of-use-7afb3f34.webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 165494,
+    "sha256": "d6385cdfd8efd7877a9ebbe9e1d241ce2920a51a645bed3046b90f1572f8b9a5",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "learning/computing-studies/index.html",
+        "original": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Computer workstation"
+      }
+    ]
+  },
+  {
+    "file": "Laptop Programmcode.jpg",
+    "creator": "Negative Space",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "local": "assets/images/licensed/laptop-programmcode-da47e65a.webp",
+    "width": 1280,
+    "height": 853,
+    "bytes": 68672,
+    "sha256": "3ba380b26f4f23010f92bf6bd5c820ccb0bb2caa0364b1600b05740b31a54938",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "learning/index.html",
+        "original": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Laptop displaying programming code"
+      }
+    ]
+  },
+  {
+    "file": "Macro circuit board.JPG",
+    "creator": "Ingo Dierking",
+    "source": "https://commons.wikimedia.org/wiki/File:Macro_circuit_board.JPG",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/macro-circuit-board-89c5f522.webp",
+    "width": 1280,
+    "height": 853,
+    "bytes": 102000,
+    "sha256": "0b55a5ee6e2470a73a48674bf072a28acee50ba4624fe4c91b4d7ea54ca06c39",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "learning/index.html",
+        "original": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+        "replacement_alt": "Close-up of a circuit board with electronic components"
       }
     ]
   }

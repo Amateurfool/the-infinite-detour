@@ -404,6 +404,26 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 9435bc5f95ffa2ba308a957757d89fa36df6044e15ec55b33c382a8fe1cd7abe
 - Used on: technology/hardware/computers/commodore/index.html
 
+### Computer workstation while out of use.jpg
+
+- Local: assets/images/licensed/computer-workstation-while-out-of-use-7afb3f34.webp (1280 × 720, 165494 bytes)
+- Creator: Fredericknoronha
+- Source: https://commons.wikimedia.org/wiki/File:Computer_workstation_while_out_of_use.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: d6385cdfd8efd7877a9ebbe9e1d241ce2920a51a645bed3046b90f1572f8b9a5
+- Used on: learning/computing-studies/index.html
+
+### Crazy Golf, sea front, Hastings - geograph.org.uk - 1051057.jpg
+
+- Local: assets/images/licensed/crazy-golf-sea-front-hastings-geograph-org-uk-1051057-26af2085.webp (640 × 430, 65324 bytes)
+- Creator: Nigel Chadwick
+- Source: https://commons.wikimedia.org/wiki/File:Crazy_Golf,_sea_front,_Hastings_-_geograph.org.uk_-_1051057.jpg
+- Licence: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 6627068e10ee85dee3d17e304fb4f8eb38c7e592d54db2e27cb12662a68b7f01
+- Used on: explore/articles/crazy-golf/index.html, explore/places/index.html
+
 ### Desk with notebook pens and glasses.jpg
 
 - Local: assets/images/licensed/desk-with-notebook-pens-and-glasses-b8292c86.webp (1280 × 853, 54030 bytes)
@@ -534,6 +554,26 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: f2236e31f61c245b38c82f7ae4c2eb0961bdf68b243d44786759529d5432f038
 - Used on: explore/articles/bass-tone/index.html
 
+### Laptop Programmcode.jpg
+
+- Local: assets/images/licensed/laptop-programmcode-da47e65a.webp (1280 × 853, 68672 bytes)
+- Creator: Negative Space
+- Source: https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg
+- Licence: [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 3ba380b26f4f23010f92bf6bd5c820ccb0bb2caa0364b1600b05740b31a54938
+- Used on: learning/index.html
+
+### Library books (3553821419).jpg
+
+- Local: assets/images/licensed/library-books-3553821419-d623198e.webp (1280 × 851, 70476 bytes)
+- Creator: CCAC North Library
+- Source: https://commons.wikimedia.org/wiki/File:Library_books_(3553821419).jpg
+- Licence: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 8ed13541bf5e2cc30e3cc7aa8b0d282a6141a2d758c96e08183469a2aa197042
+- Used on: explore/film-books/index.html, explore/index.html, learning/index.html, learning/reference/index.html
+
 ### MSX Turbo R (1990).jpg
 
 - Local: assets/images/licensed/msx-turbo-r-1990-b2b9f29b.webp (1200 × 720, 116008 bytes)
@@ -543,6 +583,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: 717cd58ec1b2363f72ea3417f5af9c78496f294a74dd967dff48b2641ceb87c2
 - Used on: technology/hardware/computers/msx/index.html
+
+### Macro circuit board.JPG
+
+- Local: assets/images/licensed/macro-circuit-board-89c5f522.webp (1280 × 853, 102000 bytes)
+- Creator: Ingo Dierking
+- Source: https://commons.wikimedia.org/wiki/File:Macro_circuit_board.JPG
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 0b55a5ee6e2470a73a48674bf072a28acee50ba4624fe4c91b4d7ea54ca06c39
+- Used on: learning/index.html
 
 ### ManicMinerLoadingScreen.gif
 
@@ -694,6 +744,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: af5ff4c29606dbe70db18ab6b587de03a0c6e93c6cfc740e38ce005c2d403fea
 - Used on: technology/hardware/computers/sinclair/index.html
 
+### Small Bedroom Studio (31906778417).jpg
+
+- Local: assets/images/licensed/small-bedroom-studio-31906778417-47bda6e4.webp (1280 × 1946, 301634 bytes)
+- Creator: Dejan Krsmanovic
+- Source: https://commons.wikimedia.org/wiki/File:Small_Bedroom_Studio_(31906778417).jpg
+- Licence: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: f0acdbc25d8b07abf86948fb5a55f137a270002435fa73421c2761830ddbbd62
+- Used on: explore/index.html, explore/music/index.html, learning/index.html, learning/music/index.html
+
 ### Smeaton's Tower Plymouth Hoe - geograph.org.uk - 2937004.jpg
 
 - Local: assets/images/licensed/smeaton-s-tower-plymouth-hoe-geograph-org-uk-2937004-0c6aab8b.webp (496 × 640, 22538 bytes)
@@ -730,8 +790,6 @@ Original references retained; no redistribution implied. Proprietary OS screensh
 
 - explore/articles/crazy-golf/index.html — https://static.where-e.com/United_Kingdom/Safari-Adventure-Golf_30ca2c6d6ea8138584cf7378433c3669.jpg — Rights or source-specific review pending
 - explore/articles/crazy-golf/index.html — https://storage.googleapis.com/mytownrocks.appspot.com/westonsupermarerocks.co.uk/listings/Gf2eJimPCoeGCDFJZNcY/1618406050871_Welcome-to-Pirate-Adventureland.jpg — Rights or source-specific review pending
-- explore/articles/crazy-golf/index.html — https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg — Rights or source-specific review pending
-- explore/articles/crazy-golf/index.html — https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg — Rights or source-specific review pending
 - explore/articles/faithful-adaptations/index.html — https://007magazine.co.uk/cr20/casino_royale_20-1.jpg — Rights or source-specific review pending
 - explore/articles/faithful-adaptations/index.html — https://d1nslcd7m2225b.cloudfront.net/Pictures/1024x536/4/4/6/1365446_dune_hires_rev1du10412rv4_high_res_jpeg_courtesyofwarnerbros.picturesandlegendarypicturescopy_441517.jpg — Rights or source-specific review pending
 - explore/articles/faithful-adaptations/index.html — https://imgix.bustle.com/uploads/image/2023/6/29/b91e142d-eaeb-4a23-ba95-77e9ee902303-027_blade_runner_theredlist0.jpg?crop=faces&fit=crop&fm=jpg&h=900&w=1200 — Rights or source-specific review pending
@@ -768,7 +826,6 @@ Original references retained; no redistribution implied. Proprietary OS screensh
 - explore/film-books/fantasy/index.html — https://www.wetafx.co.nz/assets/Uploads/images/page/desktop/lord-of-the-rings-rotk-s516-2-FILM-comp2k177-v06-touchup-v04-header-desktop2.jpg — Rights or source-specific review pending
 - explore/film-books/fantasy/index.html — https://www.wetafx.co.nz/assets/Uploads/images/page/desktop/lord-of-the-rings-rotk-s516-2-FILM-comp2k177-v06-touchup-v04-header-desktop2.jpg — Rights or source-specific review pending
 - explore/film-books/index.html — https://imagenes.hobbyconsolas.com/files/image_1920_1080/uploads/imagenes/2023/04/25/690140d2ab0d7.jpeg — Rights or source-specific review pending
-- explore/film-books/index.html — https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - explore/film-books/index.html — https://www.artofvfx.com/TheMartian/TheMartian_RichardStammers_VFX_03A.jpg — Rights or source-specific review pending
 - explore/film-books/science-fiction/index.html — https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - explore/film-books/science-fiction/index.html — https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80 — Rights or source-specific review pending
@@ -776,22 +833,11 @@ Original references retained; no redistribution implied. Proprietary OS screensh
 - explore/gaming/index.html — https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - explore/index.html — https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1500&q=85 — Rights or source-specific review pending
 - explore/index.html — https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85 — Rights or source-specific review pending
-- explore/index.html — https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85 — Rights or source-specific review pending
-- explore/index.html — https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1000&q=85 — Rights or source-specific review pending
 - explore/index.html — https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - explore/index.html — https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=85 — Rights or source-specific review pending
-- explore/music/index.html — https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - explore/places/index.html — https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
-- explore/places/index.html — https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg — Rights or source-specific review pending
-- learning/computing-studies/index.html — https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
-- learning/index.html — https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
-- learning/index.html — https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85 — Rights or source-specific review pending
-- learning/index.html — https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=85 — Rights or source-specific review pending
-- learning/index.html — https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85 — Rights or source-specific review pending
 - learning/index.html — https://images.unsplash.com/photo-1757808056177-c74b932db646?auto=format&fit=crop&w=1200&q=85 — Rights or source-specific review pending
-- learning/music/index.html — https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - learning/notebook/bass-guitar-sound/index.html — https://images.unsplash.com/photo-1757808056177-c74b932db646?auto=format&fit=crop&w=1600&q=85 — Rights or source-specific review pending
-- learning/reference/index.html — https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - technology/hardware/games-that-shaped-computing/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Adventure.PNG — Rights or source-specific review pending
 - technology/index.html — https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=85 — Rights or source-specific review pending
 - technology/index.html — https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
