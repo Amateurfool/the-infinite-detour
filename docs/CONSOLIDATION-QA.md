@@ -16,3 +16,6 @@ Run `python scripts/audit_site.py` for the local reference inventory. `scripts/b
 - Static: 249 HTML files (188 editorial, 42 redirects, 17 standalone games, 2 other); no reported issues; one empty asset-directory placeholder.
 - Browser: 934 checks, 124 screenshots; 60 overflow findings (30 pages at 320px in both themes), 8 false-positive active-link findings for the 404 page, 187 external-image load failures covering 44 distinct reported sources. No local image failures were reported.
 - Follow-up: narrow header sizing fixes, more detailed overflow diagnostics, explicit 404 navigation exception, and a non-destructive image failure notice for externally hosted figures. External source failures are separately reported; they are not assumed to be permanently broken or fixed by the notice. A second run is required to confirm the layout changes.
+
+## Functional smoke checks
+The workflow also exercises shared mobile-menu controls, theme persistence, legacy redirects, the Wildernet chapter selector, bookmarks and font-size controls, and launches all standalone browser games without playing them. Results are reported separately in interaction-audit.json. A launch check is not a full gameplay test. Third-party image failures require independent source review; no image licences or replacement artworks have been assumed.

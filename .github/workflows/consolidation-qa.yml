@@ -26,6 +26,7 @@ jobs:
           ln -s "$PWD" /tmp/tid-qa/the-infinite-detour
           python -m http.server 8000 --bind 127.0.0.1 --directory /tmp/tid-qa > /tmp/tid-qa-server.log 2>&1 &
           python scripts/browser_audit.py
+          python scripts/interaction_audit.py
       - name: Save reports and screenshots
         if: always()
         uses: actions/upload-artifact@v4
