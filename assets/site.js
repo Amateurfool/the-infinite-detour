@@ -59,6 +59,8 @@
         link.href = siteBase + '/' + (section ? section + '/' : '');
         link.textContent = names[index];
       }
+      const target = siteBase + '/' + (section ? section + '/' : '');
+      if (new URL(link.href, location.href).pathname.replace(/index\.html$/, '').replace(/\/$/, '') !== target.replace(/\/$/, '')) link.href = target;
       const active = current === section && sections.includes(current);
       link.classList.toggle('active', active);
       if (active) {
