@@ -58,6 +58,20 @@ def candidate(page,url):
         if "worldinprint.com/p/191/aerial-view-dramatic-ruins-tintagel-castle" in url:return "Tintagel in north Cornwall - aerial image (29868958812).jpg","Aerial view of Tintagel castle and monastery ruins on the Cornish coast"
         if name=="Aspendos.jpg":return name,None
     if page in ("learning/log/index.html","learning/notebook/index.html") and "images.unsplash.com/photo-1455390582262-044cdead" in url:return "Desk with notebook pens and glasses.jpg","Open notebook, pens and glasses on a desk"
+    # Only generic editorial images, never replace a specific musician or venue
+    # with an unrelated subject. The Hastings historical photograph is labelled.
+    if page in ("explore/articles/crazy-golf/index.html","explore/places/index.html") and "hastingsadventuregolf.com/images/images2021/crazygolf" in url:
+        return "Crazy Golf, sea front, Hastings - geograph.org.uk - 1051057.jpg","Archival photograph of crazy golf on Hastings seafront"
+    if page.startswith(("learning/","explore/")) and u.hostname=="images.unsplash.com":
+        stock={
+            "photo-1507842217343-583bb7270b66":("Library books (3553821419).jpg","Bookshelves in a library"),
+            "photo-1511379938547-c1f69419868d":("Small Bedroom Studio (31906778417).jpg","Music studio with keyboard, mixing console and computer"),
+            "photo-1498050108023-c5249f4df085":("Laptop Programmcode.jpg","Laptop displaying programming code"),
+            "photo-1518770660439-4636190af475":("Macro circuit board.JPG","Close-up of a circuit board with electronic components"),
+            "photo-1516321318423-f06f85e504b3":("Computer workstation while out of use.jpg","Computer workstation")
+        }
+        for photo,alternative in stock.items():
+            if photo in u.path:return alternative
     return None,None
 
 def metadata(names):
@@ -198,7 +212,10 @@ for page,mapping in by_page.items():
         def caption(c):
             body=c.group(2)
             if page.startswith("technology/hardware/computers/"):body=re.sub(r'Photograph by[\s\S]*$','',body,flags=re.I)
-            elif u["replacement_alt"]:body=re.sub(r'<span>\s*IMAGE:[\s\S]*?</span>','',body,flags=re.I)
+            elif u["replacement_alt"]:
+                body=re.sub(r'<span>\s*IMAGE:[\s\S]*?</span>','',body,flags=re.I)
+                if "Hastings seafront" in u["replacement_alt"]:
+                    body=re.sub(r'<span>[^<]*</span>', '<span>ARCHIVAL PHOTOGRAPH / HASTINGS SEAFRONT</span>',body,count=1)
             return c.group(1)+body+attribution(e)+c.group(3)
         figure=IMG.sub(change_img,figure)
         return CAP.sub(caption,figure,count=1)
