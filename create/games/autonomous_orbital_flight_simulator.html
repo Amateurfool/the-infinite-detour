@@ -51,6 +51,7 @@ button:hover{background:#1a3553}button.active{background:#155e75;border-color:#6
 <div class="small">Drag the slider to accelerate or slow simulation time. The visual display is not to scale; telemetry uses SI-based physics.</div>
 <h2>PHYSICS</h2>
 <div class="small">Earth-like body: μ = 3.986×10¹⁴ m³/s², radius = 6371 km. Spacecraft uses thrust-limited acceleration, inverse-square gravity, exponential atmosphere and a simple guidance/autopilot controller. Station follows a circular orbit.</div>
+<footer aria-label="Copyright" style="position:static;display:block;text-align:center;margin-top:8px;font:inherit;font-size:11px;color:inherit;pointer-events:auto">© <span data-tid-year>2026</span> The Infinite Detour. All rights reserved where applicable. · <a style="color:inherit;text-decoration:underline" href="../../copyright/" target="_blank" rel="noopener">Copyright &amp; Credits</a></footer>
 </aside>
 </div>
 <script>
@@ -219,5 +220,6 @@ function loop(now){
 }
 addEventListener('resize',draw);reset();requestAnimationFrame(loop);
 </script>
+<script src="../../assets/copyright-year.js" defer></script>
 </body>
 </html>
