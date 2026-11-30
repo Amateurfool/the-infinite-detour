@@ -52,15 +52,16 @@
       if (links.has(section)) { link.remove(); return; }
       links.set(section, link);
     });
+    const home = links.get('');
+    const authoredBase = home && new URL(home.href, location.href).pathname.startsWith(prefix + '/') ? prefix : siteBase;
     sections.forEach((section, index) => {
       let link = links.get(section);
       if (!link) {
         link = document.createElement('a');
-        link.href = siteBase + '/' + (section ? section + '/' : '');
+        link.href = authoredBase + '/' + (section ? section + '/' : '');
         link.textContent = names[index];
       }
-      const target = siteBase + '/' + (section ? section + '/' : '');
-      if (new URL(link.href, location.href).pathname.replace(/index\.html$/, '').replace(/\/$/, '') !== target.replace(/\/$/, '')) link.href = target;
+      // Preserve authored deployment paths: the root and prefixed routes may differ on Cloudflare.
       const active = current === section && sections.includes(current);
       link.classList.toggle('active', active);
       if (active) {

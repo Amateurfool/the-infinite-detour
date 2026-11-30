@@ -30,3 +30,12 @@ The workflow also exercises shared mobile-menu controls, theme persistence, lega
 A read-only browser probe tests the two existing public hosts separately from the branch preview. It reports response status, final URL, loaded shared stylesheet presence and background token, and samples declared and loaded font faces on the local preview. Shared foreground/background token contrast ratios are reported for dark and light themes. This is not exhaustive per-element WCAG compliance or human visual inspection. Dark faint metadata has been strengthened for readability. No production deployment is initiated by this workflow.
 
 Light-mode shared accent and secondary accent were also darkened to reach at least 4.5:1 on the three standard neutral surfaces; the warm/teal colour identities remain intact. All per-section accent and image-overlay combinations still require review.
+
+## Third completed QA result (run 46487778137)
+- 249 HTML files: zero static issues; 934 browser checks: zero local layout/navigation/asset issues; 124 screenshots.
+- 57/61 functional checks passed, including Wildernet chapter/bookmark/size controls. Four original standalone game errors remain out of maintenance scope.
+- All 30 sampled shared text/background token combinations meet 4.5:1; minimum measured light-mode combination 4.55:1. This is token contrast, not exhaustive per-element verification.
+- DM Sans and DM Mono loaded on all nine root sections in both themes; Playfair Display loaded on eight, not reported loaded on Journal. Body font was DM Sans throughout.
+- Published probes: 21/22 sampled routes returned 200, one Cloudflare root Faith route returned 404. GitHub Pages Faith worked. The repository contains all Faith pages and its stylesheet. The production Cloudflare deployment configuration is not available in this repository; do not assume cause.
+- 198 external-image failure observations across 49 distinct URLs. No local failures. Separate image reliability follow-up; original sources retained.
+- Preserve authored navigation paths pending Cloudflare diagnostics rather than force root-domain links. A separate read-only production route job checks both root and prefixed Faith routes and actual links on the home page. No production configuration changes or deployment.

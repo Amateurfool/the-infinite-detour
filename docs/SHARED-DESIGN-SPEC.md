@@ -24,8 +24,8 @@ Dark mode is the default; light mode is available and the visitor's choice persi
 | Soft background | #151F29 | #EBE8E0 |
 | Panel | #1A2732 | #FFFEFA |
 | Main text | #EDF0ED | #202A30 |
-| Warm accent | #D6A96D | #9B6834 |
-| Secondary accent | #8EB6B1 | #477C77 |
+| Warm accent | #D6A96D | #805426 |
+| Secondary accent | #8EB6B1 | #36645F |
 
 Sections may add their own accent colours while retaining the shared foundation.
 
