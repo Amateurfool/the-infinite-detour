@@ -16,7 +16,7 @@
 <body>
 <canvas id="c"></canvas>
 <div id="hud">
-  <div class="box"><b>ORBITAL DOCKING SIMULATION</b><br>SPACE SHUTTLE ORBITER → INTERNATIONAL SPACE STATION<br>WIRE-FRAME RENDEZVOUS / FINAL APPROACH</div>
+  <div class="box"><b>ORBITAL DOCKING SIMULATION</b><br>SPACE SHUTTLE ORBITER → INTERNATIONAL SPACE STATION<br>WIRE-FRAME RENDEZVOUS / FINAL APPROACH<footer aria-label="Copyright" style="position:static;display:block;text-align:center;margin-top:8px;font:inherit;font-size:11px;color:inherit;pointer-events:auto">© <span data-tid-year>2026</span> The Infinite Detour. All rights reserved where applicable. · <a style="color:inherit;text-decoration:underline" href="../../copyright/" target="_blank" rel="noopener">Copyright &amp; Credits</a></footer></div>
   <div class="box" id="telemetry">RANGE: --- m<br>REL. VEL.: --- m/s<br>MISSION: APPROACH</div>
 </div>
 <div id="status">Rendezvous initiated — closing on ISS</div>
@@ -128,5 +128,6 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 </script>
+<script src="../../assets/copyright-year.js" defer></script>
 </body>
 </html>
