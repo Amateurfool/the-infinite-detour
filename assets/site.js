@@ -72,6 +72,20 @@
     });
   });
 
+  // Shared copyright and attribution notice.
+  const footer = document.querySelector('.site-footer') || document.body.appendChild(Object.assign(document.createElement('footer'), { className: 'site-footer' }));
+  const notice = footer.querySelector('.footer-note') || (footer.querySelector('.footer-inner') || footer).appendChild(document.createElement('p'));
+  notice.classList.add('footer-note');
+  notice.style.textAlign = 'center';
+  notice.replaceChildren(document.createTextNode('© 2026' + (new Date().getFullYear() > 2026 ? '–' + new Date().getFullYear() : '') + ' The Infinite Detour. All rights reserved where applicable. '));
+  const credits = document.createElement('a');
+  credits.href = siteBase + '/copyright/';
+  credits.textContent = 'Copyright & Credits';
+  const about = document.createElement('a');
+  about.href = siteBase + '/about/';
+  about.textContent = 'About';
+  notice.append(credits, ' · ', about);
+
   // Retain the original image reference and caption if an external host fails.
   function noteImageFailure(img) {
     const original = img.getAttribute('src');

@@ -310,5 +310,8 @@ function newGame(){if(confirm("Start a new adventure?"))location.reload()}
 document.querySelectorAll(".tabBtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabBtn").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
 initChoices();
 </script>
+
+<footer aria-label="Copyright" style="position:static;display:block;text-align:center;padding:12px;font:inherit;font-size:12px;color:inherit;opacity:.85;flex-shrink:0">© <span data-tid-year>2026</span> The Infinite Detour. All rights reserved where applicable. · <a style="color:inherit;text-decoration:underline" href="../../copyright/">Copyright &amp; Credits</a></footer>
+<script src="../../assets/copyright-year.js" defer></script>
 </body>
 </html>

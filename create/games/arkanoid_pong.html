@@ -9,7 +9,8 @@
 </head>
 <body><main class="wrap"><header><div><div class="tag">ARCADE SYSTEMS // 198X</div><h1>NEON BREAKER</h1></div><div class="stats"><div class="stat"><span>SCORE</span><strong id="score">000000</strong></div><div class="stat"><span>LIVES</span><strong id="lives">3</strong></div><div class="stat"><span>LEVEL</span><strong id="level">1</strong></div></div></header>
 <div class="gamebox"><canvas id="game" width="840" height="600" aria-label="Arkanoid style brick breaker game"></canvas><div class="overlay" id="overlay"><div class="panel"><h2 id="title">READY PLAYER ONE</h2><p id="message">Break the neon wall. Keep the ball in play, collect power-ups, and clear every brick to advance.</p><button class="btn" id="start">START GAME</button><p style="font-size:.78rem">Move with ← → or A / D. Mouse and touch also work. Space pauses.</p></div></div></div>
-<div class="mobile"><button id="left">◀ MOVE LEFT</button><button id="right">MOVE RIGHT ▶</button></div><div class="help"><span><b>MOVE</b> ← → / A D / mouse</span><span><b>LAUNCH</b> Space or click</span><span><b>PAUSE</b> Space</span><span><b>POWER-UPS</b> catch the falling icons</span></div></main>
+<div class="mobile"><button id="left">◀ MOVE LEFT</button><button id="right">MOVE RIGHT ▶</button></div><div class="help"><span><b>MOVE</b> ← → / A D / mouse</span><span><b>LAUNCH</b> Space or click</span><span><b>PAUSE</b> Space</span><span><b>POWER-UPS</b> catch the falling icons</span></div><footer aria-label="Copyright" style="position:static;display:block;text-align:center;padding:12px;font:inherit;font-size:12px;color:inherit;opacity:.85;flex-shrink:0">© <span data-tid-year>2026</span> The Infinite Detour. All rights reserved where applicable. · <a style="color:inherit;text-decoration:underline" href="../../copyright/">Copyright &amp; Credits</a></footer>
+</main>
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');const W=840,H=600;
@@ -54,4 +55,7 @@ function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}function 
 // Decorative initial screen
 makeBricks();resetBall();draw();
 })();
-</script></body></html>
+</script>
+
+<script src="../../assets/copyright-year.js" defer></script>
+</body></html>

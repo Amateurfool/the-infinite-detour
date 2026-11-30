@@ -68,6 +68,7 @@ input{background:#000;border:1px solid #1b7338;color:var(--g);font:inherit;paddi
 <button onclick="buyUpgrade('cargo')">Cargo Bay +2 — 600₠</button>
 </div>
 <h2>JUMP</h2><div id="jump"></div>
+<footer aria-label="Copyright" style="position:static;display:block;text-align:center;margin-top:8px;font:inherit;font-size:11px;color:inherit;pointer-events:auto">© <span data-tid-year>2026</span> The Infinite Detour. All rights reserved where applicable. · <a style="color:inherit;text-decoration:underline" href="../../copyright/" target="_blank" rel="noopener">Copyright &amp; Credits</a></footer>
 </aside>
 <div id="controls">
 <div><span class="key">W/S</span> pitch &nbsp; <span class="key">A/D</span> yaw &nbsp; <span class="key">Q/E</span> roll</div>
@@ -247,5 +248,6 @@ function startGame(){
 function loop(t){let dt=Math.min(.05,(t-last)/1000||0);last=t;update(dt);draw();if(started)requestAnimationFrame(loop)}
 makeGalaxy();
 </script>
+<script src="../../assets/copyright-year.js" defer></script>
 </body>
 </html>
