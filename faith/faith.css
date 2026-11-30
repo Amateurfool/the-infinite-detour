@@ -3,7 +3,7 @@
 .faith-page{--faith-accent:#c5a16f;--faith-green:#8da99a;--faith-muted:var(--muted);color:var(--text)}
 :root[data-theme="light"] .faith-page{--faith-accent:#986d3e;--faith-green:#587f70}
 .faith-nav{position:relative;z-index:2;display:flex;justify-content:center;gap:clamp(12px,2.4vw,30px);padding:12px 22px;background:var(--bg-soft);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
-.faith-nav a{flex:0 0 auto;color:var(--muted);font:9px var(--font-meta);letter-spacing:.08em;text-decoration:none;padding:5px 0;border-bottom:1px solid transparent;transition:color var(--motion-fast),border-color var(--motion-fast)}
+.faith-nav a{flex:0 0 auto;color:var(--muted);font:11px var(--font-meta);letter-spacing:.08em;text-decoration:none;padding:5px 0;border-bottom:1px solid transparent;transition:color var(--motion-fast),border-color var(--motion-fast)}
 .faith-nav a:hover,.faith-nav a[aria-current="page"]{color:var(--faith-accent);border-color:var(--faith-accent)}
 .faith-landing-hero{position:relative;min-height:650px;display:flex;align-items:center;overflow:hidden;background:#17251f;color:#fff}
 .faith-hero-image,.faith-welcome>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -16,7 +16,7 @@
 .faith-hero-copy>p:not(.eyebrow){max-width:590px;margin:24px 0 28px;color:rgba(255,255,255,.84);font-size:16px;line-height:1.85}
 .faith-hero-link{display:inline-flex;gap:22px;align-items:center;padding:12px 0;border-bottom:1px solid #e1c08f;color:#fff;font:10px var(--font-meta);letter-spacing:.1em;text-transform:uppercase}
 .faith-hero-link span{color:#e1c08f;font-size:17px}
-.faith-image-caption{position:absolute;right:30px;bottom:22px;color:rgba(255,255,255,.7);font:9px var(--font-meta);letter-spacing:.15em}
+.faith-image-caption{position:absolute;right:30px;bottom:22px;color:rgba(255,255,255,.7);font:11px var(--font-meta);letter-spacing:.15em}
 .section-shell{max-width:1180px;margin:auto;padding:clamp(65px,8vw,100px) 30px}
 .faith-intro{display:grid;grid-template-columns:80px minmax(0,1fr);gap:35px;align-items:start}
 .faith-intro-mark{display:grid;place-items:center;width:62px;height:62px;border:1px solid var(--faith-accent);border-radius:50%;color:var(--faith-accent);font-size:30px}
@@ -33,7 +33,7 @@
 .faith-path-card:hover{transform:translateY(-4px);border-color:var(--path-accent);background:var(--panel-hover)}
 .faith-path-card:hover:after{transform:scale(1.25)}
 .path-journey{--path-accent:#c5a16f}.path-foundations{--path-accent:#91ad99}.path-tradition{--path-accent:#a6a0c4}.path-questions{--path-accent:#8faeb7}.path-living{--path-accent:#c59a86}
-.path-number,.path-link{position:relative;z-index:1;color:var(--path-accent);font:9px var(--font-meta);letter-spacing:.13em}
+.path-number,.path-link{position:relative;z-index:1;color:var(--path-accent);font:11px var(--font-meta);letter-spacing:.13em}
 .path-icon{position:absolute;right:24px;top:18px;color:var(--path-accent);font-size:25px}
 .faith-path-card h3{position:relative;z-index:1;margin:auto 0 8px;font-size:24px;letter-spacing:-.04em}
 .faith-path-card p{position:relative;z-index:1;max-width:390px;margin:0 0 24px;color:var(--muted);font-size:13px;line-height:1.75}
@@ -51,7 +51,7 @@
 .faith-page-hero h1{margin:0;color:var(--text);font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-.07em;font-weight:600}
 .faith-page-hero h1 em{font-family:var(--font-editorial);font-weight:500;color:var(--faith-accent)}
 .faith-lede{max-width:560px;margin:22px 0;color:var(--muted);font-size:16px;line-height:1.85}
-.faith-meta{display:inline-block;margin-top:8px;color:var(--faith-green);font:9px var(--font-meta);letter-spacing:.13em}
+.faith-meta{display:inline-block;margin-top:8px;color:var(--faith-green);font:11px var(--font-meta);letter-spacing:.13em}
 .faith-page-image{position:relative;min-height:330px;overflow:hidden;background:var(--panel)}
 .faith-page-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78)}
 .faith-page-image span{position:absolute;left:17px;bottom:15px;color:#fff;font:9px var(--font-meta);letter-spacing:.13em;text-shadow:0 1px 8px #000}
@@ -92,7 +92,7 @@
 .faith-next-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1180px;margin:0 auto;padding:0 30px 75px}
 .faith-next-links a{display:grid;grid-template-columns:1fr auto;gap:7px;padding:19px 20px;border:1px solid var(--line);text-decoration:none;color:var(--text);transition:border-color var(--motion-fast),background var(--motion-fast)}
 .faith-next-links a:hover{border-color:var(--faith-accent);background:var(--panel)}
-.faith-next-links span{grid-column:1/-1;color:var(--faith-accent);font:9px var(--font-meta);letter-spacing:.13em}
+.faith-next-links span{grid-column:1/-1;color:var(--faith-accent);font:11px var(--font-meta);letter-spacing:.13em}
 .faith-next-links strong{font-size:15px}.faith-next-links b{color:var(--faith-accent);font-size:17px;font-weight:400}
 .faith-welcome-compact{min-height:390px}
 @media(max-width:760px){
@@ -110,7 +110,7 @@
  .faith-welcome-copy{padding:65px 24px}
 }
 @media(max-width:520px){
- .faith-hero-copy{padding-inline:21px}.faith-image-caption{right:20px;font-size:8px}
+ .faith-hero-copy{padding-inline:21px}.faith-image-caption{right:20px;font-size:11px}
  .faith-path-grid,.faith-next-links{grid-template-columns:1fr}
  .faith-path-card{min-height:220px}
  .faith-values-grid,.faith-practice-grid{grid-template-columns:1fr}
@@ -119,3 +119,10 @@
  .faith-soft-note{padding:42px 20px;margin-bottom:55px}
 }
 @media(prefers-reduced-motion:reduce){.faith-path-card,.faith-next-links a,.faith-nav a{transition:none}}
+
+/* v1.1 readability and light-mode refinements. */
+:root[data-theme="light"] .path-journey{--path-accent:#865b27}
+:root[data-theme="light"] .path-foundations{--path-accent:#346e60}
+:root[data-theme="light"] .path-tradition{--path-accent:#68528e}
+:root[data-theme="light"] .path-questions{--path-accent:#35667e}
+:root[data-theme="light"] .path-living{--path-accent:#98495f}

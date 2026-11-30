@@ -2,7 +2,7 @@
 .wildernet-page { --wild-accent:#d6a96d; --wild-teal:#8eb6b1; overflow:hidden; }
 .wildernet-page .wildernet-hero { min-height:610px; display:grid; grid-template-columns:.92fr 1.08fr; align-items:center; max-width:1320px; margin:auto; padding:70px 30px 75px; gap:35px; }
 .wildernet-page .wildernet-hero-copy { position:relative; z-index:2; padding:20px 0; }
-.wildernet-page .wildernet-back { display:inline-block; margin-bottom:48px; color:var(--muted); font:10px var(--font-meta); letter-spacing:.13em; }
+.wildernet-page .wildernet-back { display:inline-block; margin-bottom:48px; color:var(--muted); font:11px var(--font-meta); letter-spacing:.13em; }
 .wildernet-page .wildernet-back:hover { color:var(--wild-accent); }
 .wildernet-page .wildernet-hero h1 { margin:0; font-size:clamp(62px,8.7vw,112px); line-height:.83; letter-spacing:-.075em; }
 .wildernet-page .wildernet-hero h1 em { display:inline-block; color:var(--wild-accent); font-family:var(--font-editorial); font-weight:500; letter-spacing:-.065em; }
@@ -14,7 +14,7 @@
 .wildernet-page .wildernet-hero-image { min-height:490px; position:relative; overflow:hidden; background:#0b121a; }
 .wildernet-page .wildernet-hero-image img { width:100%; height:100%; min-height:490px; object-fit:cover; display:block; opacity:.78; }
 .wildernet-page .wildernet-hero-image:after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,var(--bg) 0%,transparent 35%),linear-gradient(0deg,rgba(8,14,21,.5),transparent 45%); }
-.wildernet-page .wildernet-image-caption { position:absolute; z-index:2; right:22px; bottom:20px; color:#e5d3b8; font:9px var(--font-meta); letter-spacing:.17em; }
+.wildernet-page .wildernet-image-caption { position:absolute; z-index:2; right:22px; bottom:20px; color:#e5d3b8; font:11px var(--font-meta); letter-spacing:.17em; }
 .wildernet-page .wildernet-orbit { position:absolute; z-index:1; width:250px; height:110px; border:1px solid rgba(214,169,109,.45); border-radius:50%; transform:rotate(-24deg); }
 .wildernet-page .orbit-a { right:12%; top:24%; }.wildernet-page .orbit-b { right:3%; top:36%; width:310px; height:145px; border-color:rgba(142,182,177,.35); transform:rotate(28deg); }
 .wildernet-page .wildernet-signal { display:flex; justify-content:space-between; gap:20px; padding:15px max(30px,calc((100% - 1180px)/2)); background:#111c27; border-block:1px solid rgba(142,182,177,.2); color:#a9b8bf; font:9px var(--font-meta); letter-spacing:.14em; }
@@ -93,7 +93,7 @@
 
 /* Stage 3 — connected crew, ship and location directory */
 .wildernet-page .wildernet-explore-nav{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin:0 auto;padding:0 24px;background:#111c27;border-block:1px solid rgba(142,182,177,.2)}
-.wildernet-page .wildernet-explore-nav a{display:flex;gap:30px;align-items:center;padding:21px 32px;color:#dce5e5;font:10px var(--font-meta);letter-spacing:.13em;border-inline-end:1px solid rgba(142,182,177,.18)}
+.wildernet-page .wildernet-explore-nav a{display:flex;gap:30px;align-items:center;padding:21px 32px;color:#dce5e5;font:11px var(--font-meta);letter-spacing:.13em;border-inline-end:1px solid rgba(142,182,177,.18)}
 .wildernet-page .wildernet-explore-nav a:first-child{border-inline-start:1px solid rgba(142,182,177,.18)}
 .wildernet-page .wildernet-explore-nav a span{color:var(--wild-accent)}
 .wildernet-page .wildernet-explore-nav a:hover{color:var(--wild-accent);background:rgba(214,169,109,.06)}
@@ -109,16 +109,16 @@
 .wildernet-page .wildernet-detail-copy>p{color:var(--muted);font-size:14px;line-height:1.9}
 .wildernet-page .wildernet-detail-facts{margin:30px 0;border-top:1px solid var(--line)}
 .wildernet-page .wildernet-detail-facts>div{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:17px 0;border-bottom:1px solid var(--line)}
-.wildernet-page .wildernet-detail-facts dt{color:var(--wild-teal);font:10px var(--font-meta);letter-spacing:.1em;text-transform:uppercase}
+.wildernet-page .wildernet-detail-facts dt{color:var(--wild-teal);font:11px var(--font-meta);letter-spacing:.1em;text-transform:uppercase}
 .wildernet-page .wildernet-detail-facts dd{margin:0;color:var(--text);font-size:13px;line-height:1.7}
 .wildernet-page .wildernet-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:35px}
 .wildernet-page .wildernet-directory-card{display:block;min-height:190px;padding:25px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s,transform .2s}
 .wildernet-page .wildernet-directory-card:hover{border-color:var(--wild-accent);transform:translateY(-2px)}
-.wildernet-page .wildernet-directory-card>span{color:var(--wild-teal);font:9px var(--font-meta);letter-spacing:.13em}
+.wildernet-page .wildernet-directory-card>span{color:var(--wild-teal);font:11px var(--font-meta);letter-spacing:.13em}
 .wildernet-page .wildernet-directory-card h3{margin:28px 0 8px;color:var(--text);font-size:25px}
 .wildernet-page .wildernet-directory-card p{min-height:42px;color:var(--muted);font-size:12px;line-height:1.7}
-.wildernet-page .wildernet-directory-card b{display:inline-block;margin-top:12px;color:var(--wild-accent);font:9px var(--font-meta);letter-spacing:.12em}
-@media(max-width:760px){.wildernet-page .wildernet-detail-hero{grid-template-columns:1fr;gap:28px;padding:50px 22px 35px}.wildernet-page .wildernet-detail-art,.wildernet-page .wildernet-detail-art img{min-height:260px}.wildernet-page .wildernet-detail-content{padding:25px 22px 70px}.wildernet-page .wildernet-explore-nav a{padding:17px 14px;gap:10px;font-size:8px}}
+.wildernet-page .wildernet-directory-card b{display:inline-block;margin-top:12px;color:var(--wild-accent);font:11px var(--font-meta);letter-spacing:.12em}
+@media(max-width:760px){.wildernet-page .wildernet-detail-hero{grid-template-columns:1fr;gap:28px;padding:50px 22px 35px}.wildernet-page .wildernet-detail-art,.wildernet-page .wildernet-detail-art img{min-height:260px}.wildernet-page .wildernet-detail-content{padding:25px 22px 70px}.wildernet-page .wildernet-explore-nav a{padding:17px 14px;gap:10px;font-size:11px}}
 @media(max-width:540px){.wildernet-page .wildernet-directory-grid{grid-template-columns:1fr}.wildernet-page .wildernet-detail-facts>div{grid-template-columns:1fr;gap:7px}}
 
 
@@ -145,7 +145,7 @@
 .wildernet-page .connection-core strong{font-size:23px;letter-spacing:.04em;color:var(--wild-accent)}
 .wildernet-page .connection-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative;padding-top:22px}
 .wildernet-page .connection-branches:before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:1px solid rgba(142,182,177,.5)}
-.wildernet-page .connection-caption{margin:20px 0 0;text-align:center;color:#aebbc1;font-size:10px;line-height:1.6}
+.wildernet-page .connection-caption{margin:20px 0 0;text-align:center;color:#aebbc1;font-size:11px;line-height:1.6}
 .wildernet-page .wildernet-universe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:32px 0}
 .wildernet-page .wildernet-universe-grid article{padding:23px;border:1px solid var(--line);background:var(--panel)}
 .wildernet-page .wildernet-universe-grid article span{font:9px var(--font-meta);letter-spacing:.13em;color:var(--wild-teal)}
@@ -154,7 +154,7 @@
 .wildernet-page .wildernet-universe-links{display:flex;flex-wrap:wrap;gap:10px 24px;padding:22px 0;border-block:1px solid var(--line)}
 .wildernet-page .wildernet-universe-links a{color:var(--wild-accent);font:10px var(--font-meta);letter-spacing:.08em}
 .wildernet-page .wildernet-universe-links a:hover{color:var(--wild-teal)}
-@media(max-width:600px){.wildernet-page .wildernet-explore-nav a{padding:13px 9px;font-size:7px;letter-spacing:.08em}.wildernet-page .wildernet-faction-art{height:165px}.wildernet-page .wildernet-universe-grid,.wildernet-page .connection-branches{grid-template-columns:1fr}.wildernet-page .connection-branches:before{display:none}}
+@media(max-width:600px){.wildernet-page .wildernet-explore-nav a{padding:13px 9px;font-size:11px;letter-spacing:.08em}.wildernet-page .wildernet-faction-art{height:165px}.wildernet-page .wildernet-universe-grid,.wildernet-page .connection-branches{grid-template-columns:1fr}.wildernet-page .connection-branches:before{display:none}}
 
 
 /* Stage 4 — faction profiles and connected universe overview */
@@ -165,10 +165,10 @@
 .wildernet-page .connection-node{padding:18px;border:1px solid rgba(142,182,177,.3);background:rgba(16,24,32,.72);display:flex;flex-direction:column;gap:7px;min-width:0}
 .wildernet-page .connection-node span{font:9px var(--font-meta);letter-spacing:.13em;color:var(--wild-teal)}.wildernet-page .connection-node strong{font-size:17px;color:#edf0ed}.wildernet-page .connection-node small{font-size:10px;line-height:1.6;color:#b8c4c9}
 .wildernet-page .connection-core{max-width:420px;margin:0 auto 28px;text-align:center;border-color:rgba(214,169,109,.55);padding:24px}.wildernet-page .connection-core strong{font-size:23px;letter-spacing:.04em;color:var(--wild-accent)}
-.wildernet-page .connection-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative;padding-top:22px}.wildernet-page .connection-branches:before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:1px solid rgba(142,182,177,.5)}.wildernet-page .connection-caption{margin:20px 0 0;text-align:center;color:#aebbc1;font-size:10px;line-height:1.6}
+.wildernet-page .connection-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative;padding-top:22px}.wildernet-page .connection-branches:before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:1px solid rgba(142,182,177,.5)}.wildernet-page .connection-caption{margin:20px 0 0;text-align:center;color:#aebbc1;font-size:11px;line-height:1.6}
 .wildernet-page .wildernet-universe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:32px 0}.wildernet-page .wildernet-universe-grid article{padding:23px;border:1px solid var(--line);background:var(--panel)}.wildernet-page .wildernet-universe-grid article span{font:9px var(--font-meta);letter-spacing:.13em;color:var(--wild-teal)}.wildernet-page .wildernet-universe-grid h3{margin:17px 0 8px;font-size:20px}.wildernet-page .wildernet-universe-grid p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
 .wildernet-page .wildernet-universe-links{display:flex;flex-wrap:wrap;gap:10px 24px;padding:22px 0;border-block:1px solid var(--line)}.wildernet-page .wildernet-universe-links a{color:var(--wild-accent);font:10px var(--font-meta);letter-spacing:.08em}.wildernet-page .wildernet-universe-links a:hover{color:var(--wild-teal)}
-@media(max-width:600px){.wildernet-page .wildernet-explore-nav a{padding:13px 9px;font-size:7px;letter-spacing:.08em}.wildernet-page .wildernet-faction-art{height:165px}.wildernet-page .wildernet-universe-grid,.wildernet-page .connection-branches{grid-template-columns:1fr}.wildernet-page .connection-branches:before{display:none}}
+@media(max-width:600px){.wildernet-page .wildernet-explore-nav a{padding:13px 9px;font-size:11px;letter-spacing:.08em}.wildernet-page .wildernet-faction-art{height:165px}.wildernet-page .wildernet-universe-grid,.wildernet-page .connection-branches{grid-template-columns:1fr}.wildernet-page .connection-branches:before{display:none}}
 
 
 /* Stage 5 — technology, player life and gameplay field guide */
@@ -214,3 +214,6 @@
 .wildernet-page .wildernet-stage5-cards b{margin-top:auto;color:var(--wild-accent);font:9px var(--font-meta);letter-spacing:.1em}
 @media(max-width:850px){.wildernet-stage5 .wildernet-tech-panels,.wildernet-page .wildernet-stage5-cards{grid-template-columns:1fr}.wildernet-stage5 .wildernet-tech-band{grid-template-columns:1fr}.wildernet-stage5 .field-entry{grid-template-columns:38px minmax(0,1fr)}.wildernet-stage5 .field-entry aside{grid-column:2}}
 @media(max-width:600px){.wildernet-stage5 .wildernet-life-grid{grid-template-columns:1fr}.wildernet-stage5 .wildernet-tech-band{margin:42px -20px;padding:40px 20px}.wildernet-stage5 .wildernet-stage5-next{padding:0 20px 65px}.wildernet-page .wildernet-stage5-feature{padding:55px 20px 65px}.wildernet-stage5 .field-entry{gap:12px}.wildernet-stage5 .field-entry h3{font-size:20px}}
+
+/* v1.1 readability and light-mode refinements. */
+:root[data-theme="light"] .wildernet-page{--wild-accent:#865b27;--wild-teal:#346e60}

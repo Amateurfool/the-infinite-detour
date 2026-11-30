@@ -1,0 +1,9 @@
+/* Shared album embeds and listening notes. */
+.music-listening-album{margin:1.8rem 0 2.2rem;padding:1rem 0 0;border-top:1px solid var(--line);max-width:100%;min-width:0}
+.music-listening-album figcaption{display:flex;flex-direction:column;gap:.35rem;margin:0 0 .7rem;padding:0;text-align:left;color:var(--text);font:inherit;letter-spacing:normal}
+.music-listening-album figcaption strong{font-size:1rem;line-height:1.45;font-weight:600}
+.music-listening-kicker{font:11px var(--font-meta,monospace);letter-spacing:.12em;color:var(--destination-accent)}
+.music-listening-edition,.music-listening-link{font-size:.8rem;color:var(--muted)}
+.music-listening-album iframe{display:block;max-width:100%;border:0;background:var(--panel);border-radius:12px}
+.music-listening-link{display:inline-block;margin:.55rem 0 0;text-decoration:underline;text-underline-offset:.2em}
+.article-body .music-listening-note{font-size:.88rem;line-height:1.65;color:var(--muted);padding:1rem;border-left:2px solid var(--destination-accent);background:var(--bg-soft);margin-bottom:2rem}

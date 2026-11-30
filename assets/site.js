@@ -34,24 +34,65 @@
     applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
   });
 
-  // Keep the shared site navigation in sync as new top-level sections are added.
-  const faithPath = '/the-infinite-detour/faith/';
-  const isFaithPage = window.location.pathname.startsWith(faithPath);
+  // Resolve relative and absolute links to the same section before ordering.
+  const sections = ['', 'create', 'explore', 'technology', 'learning', 'adhd', 'faith', 'journal', 'about'];
+  const names = ['Home', 'Create', 'Explore', 'Technology', 'Learning', 'ADHD & Me', 'Faith', 'Journal', 'About'];
+  const prefix = '/the-infinite-detour';
+  const sectionOf = pathname => pathname.replace(/^\/the-infinite-detour(?=\/|$)/, '').replace(/^\/+/, '').split('/')[0].replace(/^index\.html$/, '');
+  const current = sectionOf(location.pathname);
+  const siteBase = location.pathname === prefix || location.pathname.startsWith(prefix + '/') ? prefix : '';
   [document.querySelector('.desktop-nav'), document.querySelector('#mobile-nav')].forEach(nav => {
-    if (!nav || nav.querySelector('a[href="' + faithPath + '"]')) return;
-    const link = document.createElement('a');
-    link.href = faithPath;
-    link.textContent = 'Faith';
-    if (isFaithPage) link.classList.add('active');
-    if (nav.id === 'mobile-nav') link.addEventListener('click', () => {
-      const button = document.querySelector('.menu-toggle');
-      if (button) {
-        button.setAttribute('aria-expanded', 'false');
-        button.setAttribute('aria-label', 'Open navigation');
-      }
-      nav.hidden = true;
+    if (!nav) return;
+    const links = new Map();
+    nav.querySelectorAll('a[href]').forEach(link => {
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin) return;
+      const section = sectionOf(url.pathname);
+      if (!sections.includes(section)) return;
+      if (links.has(section)) { link.remove(); return; }
+      links.set(section, link);
     });
-    nav.appendChild(link);
+    const home = links.get('');
+    const authoredBase = home && new URL(home.href, location.href).pathname.startsWith(prefix + '/') ? prefix : siteBase;
+    sections.forEach((section, index) => {
+      let link = links.get(section);
+      if (!link) {
+        link = document.createElement('a');
+        link.href = authoredBase + '/' + (section ? section + '/' : '');
+        link.textContent = names[index];
+      }
+      // Preserve authored deployment paths: the root and prefixed routes may differ on Cloudflare.
+      const active = current === section && sections.includes(current);
+      link.classList.toggle('active', active);
+      if (active) {
+        const exact = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') === new URL(link.href, location.href).pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+        link.setAttribute('aria-current', exact ? 'page' : 'location');
+      } else link.removeAttribute('aria-current');
+      nav.appendChild(link);
+    });
+  });
+
+  // Retain the original image reference and caption if an external host fails.
+  function noteImageFailure(img) {
+    const original = img.getAttribute('src');
+    if (!original || img.hasAttribute('data-load-failed')) return;
+    const url = new URL(original, location.href);
+    if (!/^https?:$/.test(url.protocol) || url.origin === location.origin) return;
+    img.setAttribute('data-load-failed', 'true');
+    const figure = img.closest('figure');
+    if (!figure || img.closest('a')) return;
+    const note = document.createElement('p');
+    note.className = 'image-load-note';
+    note.append('Image temporarily unavailable. ');
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.textContent = 'Open original image';
+    note.append(link);
+    figure.appendChild(note);
+  }
+  document.querySelectorAll('main img[src]').forEach(img => {
+    img.addEventListener('error', () => noteImageFailure(img));
+    if (img.complete && img.naturalWidth === 0) noteImageFailure(img);
   });
 
   const menuButton = document.querySelector('.menu-toggle');
@@ -73,6 +114,6 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeMenu();
   });
-  const desktopQuery = window.matchMedia('(min-width: 821px)');
+  const desktopQuery = window.matchMedia('(min-width: 1101px)');
   desktopQuery.addEventListener?.('change', event => { if (event.matches) closeMenu(); });
 })();
