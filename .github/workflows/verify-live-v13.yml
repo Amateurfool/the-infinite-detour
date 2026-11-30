@@ -1,0 +1,38 @@
+name: v1.3 production gameplay verification
+on:
+  push:
+    branches: [verification/v1-3-production]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: github
+            base: https://amateurfool.github.io/the-infinite-detour/
+          - host: cloudflare
+            base: https://the-infinite-detour.pages.dev/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify live files and representative desktop and mobile gameplay
+        env:
+          TID_GAME_BASE: ${{ matrix.base }}
+          TID_HOST: ${{ matrix.host }}
+        run: python scripts/verify_live_v13.py
+      - name: Save verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v1-3-live-${{ matrix.host }}
+          path: qa-output/
