@@ -116,4 +116,6 @@ function save(){localStorage.setItem("cartographers_ship",JSON.stringify(G));log
 function load(){let x=localStorage.getItem("cartographers_ship");if(x){G=JSON.parse(x);log("Game loaded.");view("bridge")}else alert("No save found.")}
 function newGame(){if(confirm("Start a new expedition?")){localStorage.removeItem("cartographers_ship");location.reload()}}
 view("bridge");
-</script></body></html>
+</script>
+<footer aria-label="Copyright" style="position:static;display:block;text-align:center;padding:12px;font:inherit;font-size:12px;color:inherit;opacity:.85">© 2026 The Infinite Detour. All rights reserved where applicable. · <a style="color:inherit;text-decoration:underline" href="../../copyright/">Copyright &amp; Credits</a></footer>
+</body></html>
