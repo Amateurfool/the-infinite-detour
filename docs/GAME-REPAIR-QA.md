@@ -1,0 +1,3 @@
+# Browser game repair maintenance
+
+Four pre-existing errors prevented startup: extraneous closing parenthesis in procedural planet inspection; unescaped quotes in ship cargo button; unterminated fallback string/template expression in RPG equipment chooser; redundant join on Orbital navigation string. Orbital also lacked the airlock locker search action, which is necessary to acquire the screwdriver and fuse. The existing keypad now opens the crew locker rather than calling the airlock search handler. All initial HTML, styles, existing numerical game rules and narratives remain unchanged. Tests exercise actual controls and existing saves in isolated browser contexts, at desktop and mobile viewport sizes. No production deployment before explicit approval.

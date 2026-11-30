@@ -1,0 +1,36 @@
+name: Standalone game repair QA
+on:
+  push:
+    branches: [maintenance/browser-game-repairs]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source
+        run: python scripts/audit_site.py --strict
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Test games and wider site interactions
+        run: |
+          mkdir -p /tmp/tid-games-preview
+          ln -s "$PWD" /tmp/tid-games-preview/the-infinite-detour
+          python -m http.server 8000 --bind 127.0.0.1 --directory /tmp/tid-games-preview >/tmp/tid-games.log 2>&1 &
+          sleep 2
+          python scripts/game_repair_audit.py
+          python scripts/interaction_audit.py
+          python -c "import json; assert json.load(open('qa-output/interaction-audit.json'))['failed']==0"
+      - name: Save reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-game-repair-qa
+          path: qa-output/
