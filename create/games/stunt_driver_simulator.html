@@ -54,7 +54,7 @@
   <div class="bottom">
     <div class="panel controls">
       <b>DRIVE</b> <kbd>W</kbd>/<kbd>↑</kbd> accelerate · <kbd>S</kbd>/<kbd>↓</kbd> brake · <kbd>A</kbd>/<kbd>D</kbd> steer<br>
-      <b>STUNTS</b> <kbd>Space</kbd> handbrake/drift · <kbd>Shift</kbd> nitro · <kbd>←</kbd>/<kbd>→</kbd> mid-air roll · <kbd>R</kbd> reset car
+      <b>STUNTS</b> <kbd>Space</kbd> handbrake/drift · <kbd>Shift</kbd> nitro · <kbd>←</kbd>/<kbd>→</kbd> mid-air roll · <kbd>R</kbd> reset car<footer aria-label="Copyright" style="position:static;display:block;text-align:center;margin-top:8px;font:inherit;font-size:11px;color:inherit;pointer-events:auto">© <span data-tid-year>2026</span> The Infinite Detour. All rights reserved where applicable. · <a style="color:inherit;text-decoration:underline" href="../../copyright/" target="_blank" rel="noopener">Copyright &amp; Credits</a></footer>
     </div>
     <div class="btns"><button id="soundBtn">Sound: On</button><button id="pauseBtn">Pause</button></div>
   </div>
@@ -174,5 +174,6 @@ function frame(now){let dt=Math.min(.04,(now-last)/1000||0);last=now;update(dt);
 requestAnimationFrame(frame);
 })();
 </script>
+<script src="../../assets/copyright-year.js" defer></script>
 </body>
 </html>
