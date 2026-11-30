@@ -104,7 +104,7 @@ function heal(i){if(G.cargo[1].qty>0){G.cargo[1].qty--;G.crew[i].hp=clamp(G.crew
 function boost(i){G.crew[i].morale=clamp(G.crew[i].morale+12);G.morale=clamp(G.morale+5);log(G.crew[i].name+" received a briefing.");crew();common()}
 function galaxy(){document.getElementById("main").innerHTML="<h2>Galaxy Navigation</h2><div class=grid>"+destinations.map((d,i)=>`<div class="node ${i===G.location?"visited":""}" onclick="jump(${i})"><b>${i+1}. ${d[0]}</b><br><small>${d[1]}<br>${d[2]}</small></div>`).join("")+"</div>"}
 function jump(i){G.location=i;G.fuel=Math.max(0,G.fuel-10);G.lastEvent="Jumped to "+destinations[i][0];log(G.lastEvent);view("bridge")}
-function cargo(){document.getElementById("main").innerHTML="<h2>Cargo Bay</h2><table><tr><th>Item</th><th>Quantity</th></tr>"+G.cargo.map(x=>`<tr><td>${x.name}</td><td>${x.qty}</td></tr>`).join("")+"</table><p>Capacity: "+G.cargo.reduce((a,x)=>a+x.qty,0)+"/24</p><button onclick="buyFuel()">Buy 20 fuel — 40 credits</button>"}
+function cargo(){document.getElementById("main").innerHTML="<h2>Cargo Bay</h2><table><tr><th>Item</th><th>Quantity</th></tr>"+G.cargo.map(x=>`<tr><td>${x.name}</td><td>${x.qty}</td></tr>`).join("")+"</table><p>Capacity: "+G.cargo.reduce((a,x)=>a+x.qty,0)+"/24</p><button onclick=\"buyFuel()\">Buy 20 fuel — 40 credits</button>"}
 function buyFuel(){if(G.credits>=40){G.credits-=40;G.fuel=clamp(G.fuel+20);log("Purchased fuel.");cargo();common()}}
 function logView(){document.getElementById("main").innerHTML="<h2>Captain's Log</h2>"+G.log.map(x=>"<p>"+x+"</p>").join("")}
 function common(){

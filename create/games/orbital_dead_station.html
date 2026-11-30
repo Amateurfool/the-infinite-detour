@@ -64,7 +64,7 @@ function label(x){return labels[x]||x.replaceAll("_"," ")}
 function log(t){let el=document.getElementById("log");el.innerHTML+="<div class='logline'>"+t+"</div>";el.scrollTop=el.scrollHeight}
 function go(r){S.room=r;S.moves++;log("Moved to <b>"+rooms[r].name+"</b>.");render()}
 function render(){
-let r=rooms[S.room];document.getElementById("scene").innerHTML=`<div class="scene-art"><span>${r.art}</span></div><h2>${r.name}</h2><p id="description">${r.desc}</p><div class="objects">${r.objects.map(o=>obj(o)).join("")}</div><div class="actions">${nav().join("")}</div>`;
+let r=rooms[S.room];document.getElementById("scene").innerHTML=`<div class="scene-art"><span>${r.art}</span></div><h2>${r.name}</h2><p id="description">${r.desc}</p><div class="objects">${r.objects.map(o=>obj(o)).join("")}</div><div class="actions">${nav()}</div>`;
 document.getElementById("inventory").innerHTML=S.inv.length?S.inv.map(i=>`<div class="item"><span>${label(i)}</span></div>`).join(""):"<i>Empty</i>";
 document.getElementById("objective").textContent=flag("reactor_on")?"Get to the bridge and send the distress signal.":"Restore station power and discover what happened to the crew.";
 if(!document.getElementById("log").innerHTML)log("SYSTEM: Welcome aboard ARGUS-7. Emergency protocols active.");
@@ -73,7 +73,7 @@ function btn(text,fn,primary=false){return `<button class="${primary?"primary":"
 function obj(o){
 let t="",a="";
 if(S.room==="airlock") {
-if(o==="locker") t=flag("locker")?"The locker is empty.":"A battered maintenance locker. It has a mechanical latch.";
+if(o==="locker") {t=flag("locker")?"The locker is empty.":"A battered maintenance locker. It has a mechanical latch.";a=flag("locker")?"":btn("Search locker","searchLocker()")}
 if(o==="console") t=flag("console")?"The console is dark.":"The emergency console has a fuse socket and a small maintenance port.";
 if(o==="hatch") {t="The inner hatch is locked. The access card should open it.";a=has("access_card")?btn("Use access card","go('corridor')",true):""}
 }
@@ -83,7 +83,7 @@ if(o==="quarters")a=btn("Enter quarters","go('quarters')",true);
 if(o==="engineering")a=btn("Enter engineering","go('engineering')",true);
 }
 if(S.room==="quarters"){
-if(o==="locker2"){t=flag("locker2")?"The locker is empty.":"A sealed personal locker.";a=btn("Search locker","searchLocker()")}
+if(o==="locker2"){t=flag("locker2")?"The locker is empty.":"A sealed personal locker.";a=flag("locker2")?"":btn("Open locker","keypad()")}
 if(o==="keypad"){t="Four-symbol keypad. The scratched numbers suggest a sequence.";a=btn("Enter 4172","keypad()")}
 if(o==="terminal"){t="A crew terminal. It contains one readable file: 'The reactor can be restarted only with a coolant bypass.'";}
 }
