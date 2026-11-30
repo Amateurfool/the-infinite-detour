@@ -1,7 +1,7 @@
-/* Learning — Personal Knowledge Journal. Shared foundations stay in assets/site.css. */
+/* Technology — Digital Observatory. Shared foundations stay in assets/site.css. */
 .technology-page{--learning-accent:#37c9d5;--learning-ink:#101820;overflow:clip}
 .technology-page .eyebrow,.technology-page .note-category,.technology-page .interest-kicker,.technology-page .interest-image-index,.technology-page .hero-image-label,.technology-page .hero-image-caption,.technology-page .journal-hero-meta,.technology-page .note-status,.technology-page .rabbit-index,.technology-page .resource-types,.technology-page .log-stamp,.technology-page .crossroads-links>a>span{font-family:var(--font-meta)}
-.technology-page .eyebrow{color:var(--learning-accent);font-size:10px;letter-spacing:.17em;line-height:1.6;margin:0 0 17px}
+.technology-page .eyebrow{color:var(--learning-accent);font-size:11px;letter-spacing:.17em;line-height:1.6;margin:0 0 17px}
 .journal-hero{max-width:1320px;min-height:650px;margin:auto;padding:clamp(72px,8vw,112px) 40px 48px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(38px,6vw,88px)}
 .journal-hero-copy{position:relative;z-index:1;padding:8px 0 25px}
 .learning-eyebrow-mark{display:inline-block;width:26px;height:1px;margin:0 9px 3px 0;background:var(--learning-accent)}
@@ -11,7 +11,7 @@
 .journal-hero-link{display:inline-flex;align-items:center;gap:24px;padding:13px 17px;color:var(--learning-ink);background:var(--learning-accent);font:10px var(--font-meta);letter-spacing:.07em;transition:transform var(--motion-standard) ease,background var(--motion-standard) ease}
 .journal-hero-link:hover{transform:translateY(-3px);background:#c0b2df}
 .journal-hero-link span{font-size:16px}
-.journal-hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:48px;color:var(--faint);font-size:8px;letter-spacing:.13em}
+.journal-hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:48px;color:var(--faint);font-size:11px;letter-spacing:.13em}
 .journal-hero-visual{min-width:0}
 .hero-image-frame{position:relative;min-height:430px;overflow:hidden;background:var(--panel)}
 .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78);transition:transform 700ms cubic-bezier(.2,.7,.2,1)}
@@ -19,7 +19,7 @@
 .hero-image-wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,22,.05) 35%,rgba(10,16,22,.66) 100%)}
 .hero-image-label{position:absolute;top:20px;left:20px;padding:9px 11px;color:#f5f2ec;border:1px solid rgba(255,255,255,.55);font-size:9px;letter-spacing:.14em}
 .hero-image-label b{color:#d5c7ed;font-weight:400}
-.hero-image-caption{position:absolute;bottom:20px;left:22px;color:rgba(255,255,255,.83);font-size:8px;letter-spacing:.16em}
+.hero-image-caption{position:absolute;bottom:20px;left:22px;color:rgba(255,255,255,.83);font-size:11px;letter-spacing:.16em}
 .hero-side-note{display:flex;align-items:center;gap:12px;margin-top:15px;color:var(--faint);font:8px var(--font-meta);letter-spacing:.16em}
 .side-note-rule{width:34px;height:1px;background:var(--learning-accent)}
 .journal-intro{display:flex;align-items:center;gap:22px;padding:24px max(30px,calc((100% - 1180px)/2));background:var(--bg-soft);border-block:1px solid var(--line)}
@@ -39,10 +39,10 @@
 .interest-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,16,22,.55))}
 .interest-image-index{position:absolute;z-index:1;bottom:15px;left:18px;color:rgba(255,255,255,.88);font-size:8px;letter-spacing:.15em}
 .interest-copy{position:relative;z-index:1;padding:25px 25px 28px}
-.interest-kicker{margin:0 0 11px;color:var(--learning-accent);font-size:8px;letter-spacing:.13em}
+.interest-kicker{margin:0 0 11px;color:var(--learning-accent);font-size:11px;letter-spacing:.13em}
 .interest-copy h3{margin:0 0 11px;color:var(--text);font-size:clamp(23px,2.5vw,30px);letter-spacing:-.045em}
 .interest-copy>p:not(.interest-kicker){max-width:480px;margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.8}
-.interest-link{display:inline-flex;align-items:center;gap:13px;padding-bottom:5px;color:var(--text);border-bottom:1px solid var(--learning-accent);font-size:10px;transition:gap var(--motion-fast) ease,color var(--motion-fast) ease}
+.interest-link{display:inline-flex;align-items:center;gap:13px;padding-bottom:5px;color:var(--text);border-bottom:1px solid var(--learning-accent);font-size:11px;transition:gap var(--motion-fast) ease,color var(--motion-fast) ease}
 .interest-link:hover{gap:19px;color:var(--learning-accent)}
 .interest-link span{color:var(--learning-accent)}
 .interest-decoration{position:absolute;right:20px;bottom:14px;color:var(--learning-accent);opacity:.12;font-size:66px;line-height:1;pointer-events:none}
@@ -54,10 +54,10 @@
 .notebook-feature:hover .notebook-feature-art img{transform:scale(1.035)}
 .feature-art-label{position:absolute;bottom:15px;left:17px;color:#fff;font:8px var(--font-meta);letter-spacing:.15em;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .notebook-feature-copy{padding:23px 24px 25px}
-.note-category{margin:0 0 10px;color:var(--learning-accent);font-size:8px;letter-spacing:.13em;line-height:1.6}
+.note-category{margin:0 0 10px;color:var(--learning-accent);font-size:11px;letter-spacing:.13em;line-height:1.6}
 .notebook-feature-copy h3{margin:0 0 12px;color:var(--text);font-size:clamp(21px,2.5vw,28px);line-height:1.15;letter-spacing:-.04em}
 .notebook-feature-copy>p:not(.note-category){margin:0 0 19px;color:var(--muted);font-size:12px;line-height:1.8}
-.note-status{display:inline-block;padding:7px 9px;border:1px solid var(--line);color:var(--faint);font-size:7px;letter-spacing:.13em}
+.note-status{display:inline-block;padding:7px 9px;border:1px solid var(--line);color:var(--faint);font-size:11px;letter-spacing:.13em}
 .notebook-list{border-top:1px solid var(--line)}
 .notebook-entry{display:grid;grid-template-columns:28px minmax(0,1fr) 18px;align-items:start;gap:14px;padding:22px 3px;border-bottom:1px solid var(--line);transition:padding var(--motion-standard) ease,border-color var(--motion-standard) ease}
 .notebook-entry:hover{padding-left:8px;border-color:var(--learning-accent)}
@@ -113,8 +113,8 @@
 .technology-page:not(.learning-subpage) .reference-copy .sub-link{margin-top:18px}
 .technology-page:not(.learning-subpage) .log-copy .sub-link{margin-top:18px}
 
-.technology-page{--tech-cyan:#37c9d5;--tech-amber:#d3a36b;overflow:clip}.technology-page .eyebrow{color:var(--tech-cyan);font:9px var(--font-meta);letter-spacing:.17em;margin:0 0 16px}
-.tech-hero{max-width:1320px;min-height:640px;margin:auto;padding:75px 40px 45px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:6vw}.tech-hero h1{font-size:clamp(65px,8vw,108px);line-height:.92;letter-spacing:-.08em;margin:0;color:var(--text)}.tech-dot{color:var(--tech-cyan)}.tech-rule{display:inline-block;width:26px;height:1px;background:var(--tech-cyan);margin:0 9px 3px 0}.tech-hero-lede{font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:var(--text);max-width:500px;margin:26px 0 12px}.tech-hero-support{max-width:480px;color:var(--muted);font-size:13px;line-height:1.85}.tech-primary-link{display:inline-flex;gap:24px;padding:13px 17px;background:var(--tech-cyan);color:#10212a;font:10px var(--font-meta);letter-spacing:.08em;margin-top:12px}.tech-hero-meta,.tech-side-note{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;color:var(--faint);font:8px var(--font-meta);letter-spacing:.12em}.tech-hero-visual{min-width:0}.tech-image-frame{position:relative;min-height:420px;overflow:hidden;background:var(--panel)}.tech-image-frame img{position:absolute;width:100%;height:100%;object-fit:cover;filter:saturate(.72)}.tech-image-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(7,18,25,.72))}.tech-image-tag,.tech-image-caption{position:absolute;left:20px;color:white;font:8px var(--font-meta);letter-spacing:.14em}.tech-image-tag{top:20px;border:1px solid #ffffff80;padding:8px 10px}.tech-image-tag b{color:var(--tech-cyan);font-weight:400}.tech-image-caption{bottom:18px}
+.technology-page{--tech-cyan:#37c9d5;--tech-amber:#d3a36b;overflow:clip}.technology-page .eyebrow{color:var(--tech-cyan);font:11px var(--font-meta);letter-spacing:.17em;margin:0 0 16px}
+.tech-hero{max-width:1320px;min-height:640px;margin:auto;padding:75px 40px 45px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:6vw}.tech-hero h1{font-size:clamp(65px,8vw,108px);line-height:.92;letter-spacing:-.08em;margin:0;color:var(--text)}.tech-dot{color:var(--tech-cyan)}.tech-rule{display:inline-block;width:26px;height:1px;background:var(--tech-cyan);margin:0 9px 3px 0}.tech-hero-lede{font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:var(--text);max-width:500px;margin:26px 0 12px}.tech-hero-support{max-width:480px;color:var(--muted);font-size:13px;line-height:1.85}.tech-primary-link{display:inline-flex;gap:24px;padding:13px 17px;background:var(--tech-cyan);color:#10212a;font:10px var(--font-meta);letter-spacing:.08em;margin-top:12px}.tech-hero-meta,.tech-side-note{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;color:var(--faint);font:11px var(--font-meta);letter-spacing:.12em}.tech-hero-visual{min-width:0}.tech-image-frame{position:relative;min-height:420px;overflow:hidden;background:var(--panel)}.tech-image-frame img{position:absolute;width:100%;height:100%;object-fit:cover;filter:saturate(.72)}.tech-image-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(7,18,25,.72))}.tech-image-tag,.tech-image-caption{position:absolute;left:20px;color:white;font:11px var(--font-meta);letter-spacing:.14em}.tech-image-tag{top:20px;border:1px solid #ffffff80;padding:8px 10px}.tech-image-tag b{color:var(--tech-cyan);font-weight:400}.tech-image-caption{bottom:18px}
 .tech-intro{display:flex;gap:20px;align-items:center;padding:23px max(30px,calc((100% - 1180px)/2));background:var(--bg-soft);border-block:1px solid var(--line)}.tech-intro>span{color:var(--tech-cyan);font-size:26px}.tech-intro p{max-width:950px;margin:0;color:var(--muted);font-size:13px;line-height:1.85}.tech-intro strong{color:var(--text)}.tech-section,.tech-archive,.tech-focus{max-width:1240px;margin:auto;padding:85px 30px}.tech-section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.tech-section-heading h2,.tech-feature-copy h2,.tech-connections h2{font-size:clamp(35px,4.5vw,55px);line-height:1.04;letter-spacing:-.055em;margin:0;color:var(--text)}.tech-section-heading h2 em,.tech-feature-copy h2 em,.tech-connections h2 em{color:var(--tech-cyan);font-family:var(--font-editorial);font-weight:500}.tech-section-heading>p{color:var(--muted);font-size:11px;text-align:right}
 .tech-topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tech-topic{min-height:250px;display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);background:var(--panel);transition:transform .25s,border-color .25s}.tech-topic:hover{transform:translateY(-4px);border-color:var(--topic-accent)}.topic-index{font:8px var(--font-meta);color:var(--topic-accent);letter-spacing:.12em}.topic-symbol{font-size:24px;color:var(--topic-accent);margin:18px 0 8px}.tech-topic h3{font-size:22px;margin:0 0 8px}.tech-topic p{font-size:11px;color:var(--muted);line-height:1.75;margin:0 0 18px}.tech-topic b{margin-top:auto;color:var(--topic-accent);font:9px var(--font-meta);font-weight:400}.tech-hardware{--topic-accent:#37c9d5}.tech-software{--topic-accent:#80b8a8}.tech-networks{--topic-accent:#85a9d6}.tech-history{--topic-accent:#d3a36b}.tech-emerging{--topic-accent:#a995d0}.tech-interactive{--topic-accent:#d18a9d}
 .tech-feature-band{display:grid;grid-template-columns:1fr 1fr;background:var(--bg-soft);border-block:1px solid var(--line)}.tech-feature-art{position:relative;min-height:330px;display:grid;place-items:center;background:radial-gradient(circle,rgba(55,201,213,.15),transparent 60%),linear-gradient(135deg,#111e29,#1d3040)}.chip-illustration{width:230px;aspect-ratio:1.1;display:grid;place-items:center;position:relative;border:1px solid #37c9d5a0;background:#142632;color:#e8f8f7;font:17px var(--font-meta);letter-spacing:.14em;box-shadow:0 0 65px #37c9d525}.chip-illustration:before,.chip-illustration:after{content:"";position:absolute;inset:-18px;border:1px solid #37c9d555;transform:rotate(8deg)}.chip-illustration:after{inset:-34px;transform:rotate(-8deg)}.chip-illustration b{position:absolute;bottom:16px;font:7px var(--font-meta);color:#a9c4c6}.feature-art-caption{position:absolute;bottom:17px;left:20px;color:#ffffffa8;font:8px var(--font-meta)}.tech-feature-copy{align-self:center;padding:45px clamp(25px,5vw,70px)}.tech-feature-copy>p:not(.eyebrow){color:var(--muted);font-size:13px;line-height:1.85;max-width:480px}.tech-text-link{display:inline-flex;gap:16px;color:var(--tech-cyan);font:9px var(--font-meta);letter-spacing:.08em}
@@ -153,3 +153,13 @@
 @media(max-width:760px){.technology-page .tech-topic-grid,.technology-page .component-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.technology-page .tech-topic{min-height:220px}}
 @media(max-width:520px){.technology-page .tech-topic-grid,.technology-page .component-grid,.technology-page .profile-collection{grid-template-columns:1fr}.technology-page .sub-section{padding:38px 20px}}
 @media(prefers-reduced-motion:reduce){.technology-page .tech-topic,.technology-page .profile-card{transition:none}.technology-page .tech-topic:hover,.technology-page .profile-card:hover{transform:none}}
+
+/* v1.1 readability and light-mode refinements. */
+:root[data-theme="light"] .technology-page{--learning-accent:#176c75}
+:root[data-theme="light"] .technology-page .eyebrow,:root[data-theme="light"] .tech-hero h1 .tech-dot{color:#176c75}
+:root[data-theme="light"] .tech-hardware{--topic-accent:#176c75}
+:root[data-theme="light"] .tech-software{--topic-accent:#346e60}
+:root[data-theme="light"] .tech-networks{--topic-accent:#365f91}
+:root[data-theme="light"] .tech-history{--topic-accent:#865b27}
+:root[data-theme="light"] .tech-emerging{--topic-accent:#68528e}
+:root[data-theme="light"] .tech-interactive{--topic-accent:#98495f}

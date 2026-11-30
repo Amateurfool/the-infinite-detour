@@ -1,7 +1,7 @@
 /* Learning — Personal Knowledge Journal. Shared foundations stay in assets/site.css. */
 .learning-page{--learning-accent:#a995d0;--learning-ink:#101820;overflow:clip}
 .learning-page .eyebrow,.learning-page .note-category,.learning-page .interest-kicker,.learning-page .interest-image-index,.learning-page .hero-image-label,.learning-page .hero-image-caption,.learning-page .journal-hero-meta,.learning-page .note-status,.learning-page .rabbit-index,.learning-page .resource-types,.learning-page .log-stamp,.learning-page .crossroads-links>a>span{font-family:var(--font-meta)}
-.learning-page .eyebrow{color:var(--learning-accent);font-size:10px;letter-spacing:.17em;line-height:1.6;margin:0 0 17px}
+.learning-page .eyebrow{color:var(--learning-accent);font-size:11px;letter-spacing:.17em;line-height:1.6;margin:0 0 17px}
 .journal-hero{max-width:1320px;min-height:650px;margin:auto;padding:clamp(72px,8vw,112px) 40px 48px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(38px,6vw,88px)}
 .journal-hero-copy{position:relative;z-index:1;padding:8px 0 25px}
 .learning-eyebrow-mark{display:inline-block;width:26px;height:1px;margin:0 9px 3px 0;background:var(--learning-accent)}
@@ -11,7 +11,7 @@
 .journal-hero-link{display:inline-flex;align-items:center;gap:24px;padding:13px 17px;color:var(--learning-ink);background:var(--learning-accent);font:10px var(--font-meta);letter-spacing:.07em;transition:transform var(--motion-standard) ease,background var(--motion-standard) ease}
 .journal-hero-link:hover{transform:translateY(-3px);background:#c0b2df}
 .journal-hero-link span{font-size:16px}
-.journal-hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:48px;color:var(--faint);font-size:8px;letter-spacing:.13em}
+.journal-hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:48px;color:var(--faint);font-size:11px;letter-spacing:.13em}
 .journal-hero-visual{min-width:0}
 .hero-image-frame{position:relative;min-height:430px;overflow:hidden;background:var(--panel)}
 .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78);transition:transform 700ms cubic-bezier(.2,.7,.2,1)}
@@ -19,7 +19,7 @@
 .hero-image-wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,22,.05) 35%,rgba(10,16,22,.66) 100%)}
 .hero-image-label{position:absolute;top:20px;left:20px;padding:9px 11px;color:#f5f2ec;border:1px solid rgba(255,255,255,.55);font-size:9px;letter-spacing:.14em}
 .hero-image-label b{color:#d5c7ed;font-weight:400}
-.hero-image-caption{position:absolute;bottom:20px;left:22px;color:rgba(255,255,255,.83);font-size:8px;letter-spacing:.16em}
+.hero-image-caption{position:absolute;bottom:20px;left:22px;color:rgba(255,255,255,.83);font-size:11px;letter-spacing:.16em}
 .hero-side-note{display:flex;align-items:center;gap:12px;margin-top:15px;color:var(--faint);font:8px var(--font-meta);letter-spacing:.16em}
 .side-note-rule{width:34px;height:1px;background:var(--learning-accent)}
 .journal-intro{display:flex;align-items:center;gap:22px;padding:24px max(30px,calc((100% - 1180px)/2));background:var(--bg-soft);border-block:1px solid var(--line)}
@@ -39,10 +39,10 @@
 .interest-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,16,22,.55))}
 .interest-image-index{position:absolute;z-index:1;bottom:15px;left:18px;color:rgba(255,255,255,.88);font-size:8px;letter-spacing:.15em}
 .interest-copy{position:relative;z-index:1;padding:25px 25px 28px}
-.interest-kicker{margin:0 0 11px;color:var(--learning-accent);font-size:8px;letter-spacing:.13em}
+.interest-kicker{margin:0 0 11px;color:var(--learning-accent);font-size:11px;letter-spacing:.13em}
 .interest-copy h3{margin:0 0 11px;color:var(--text);font-size:clamp(23px,2.5vw,30px);letter-spacing:-.045em}
 .interest-copy>p:not(.interest-kicker){max-width:480px;margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.8}
-.interest-link{display:inline-flex;align-items:center;gap:13px;padding-bottom:5px;color:var(--text);border-bottom:1px solid var(--learning-accent);font-size:10px;transition:gap var(--motion-fast) ease,color var(--motion-fast) ease}
+.interest-link{display:inline-flex;align-items:center;gap:13px;padding-bottom:5px;color:var(--text);border-bottom:1px solid var(--learning-accent);font-size:11px;transition:gap var(--motion-fast) ease,color var(--motion-fast) ease}
 .interest-link:hover{gap:19px;color:var(--learning-accent)}
 .interest-link span{color:var(--learning-accent)}
 .interest-decoration{position:absolute;right:20px;bottom:14px;color:var(--learning-accent);opacity:.12;font-size:66px;line-height:1;pointer-events:none}
@@ -54,10 +54,10 @@
 .notebook-feature:hover .notebook-feature-art img{transform:scale(1.035)}
 .feature-art-label{position:absolute;bottom:15px;left:17px;color:#fff;font:8px var(--font-meta);letter-spacing:.15em;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .notebook-feature-copy{padding:23px 24px 25px}
-.note-category{margin:0 0 10px;color:var(--learning-accent);font-size:8px;letter-spacing:.13em;line-height:1.6}
+.note-category{margin:0 0 10px;color:var(--learning-accent);font-size:11px;letter-spacing:.13em;line-height:1.6}
 .notebook-feature-copy h3{margin:0 0 12px;color:var(--text);font-size:clamp(21px,2.5vw,28px);line-height:1.15;letter-spacing:-.04em}
 .notebook-feature-copy>p:not(.note-category){margin:0 0 19px;color:var(--muted);font-size:12px;line-height:1.8}
-.note-status{display:inline-block;padding:7px 9px;border:1px solid var(--line);color:var(--faint);font-size:7px;letter-spacing:.13em}
+.note-status{display:inline-block;padding:7px 9px;border:1px solid var(--line);color:var(--faint);font-size:11px;letter-spacing:.13em}
 .notebook-list{border-top:1px solid var(--line)}
 .notebook-entry{display:grid;grid-template-columns:28px minmax(0,1fr) 18px;align-items:start;gap:14px;padding:22px 3px;border-bottom:1px solid var(--line);transition:padding var(--motion-standard) ease,border-color var(--motion-standard) ease}
 .notebook-entry:hover{padding-left:8px;border-color:var(--learning-accent)}
@@ -112,3 +112,6 @@
 .learning-page:not(.learning-subpage) .sub-link:hover{text-decoration:underline}
 .learning-page:not(.learning-subpage) .reference-copy .sub-link{margin-top:18px}
 .learning-page:not(.learning-subpage) .log-copy .sub-link{margin-top:18px}
+
+/* v1.1 readability and light-mode refinements. */
+:root[data-theme="light"] .learning-page{--learning-accent:#68528e}
