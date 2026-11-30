@@ -1,0 +1,34 @@
+name: Consolidation quality checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [maintenance/consolidation-v1-1]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static source audit
+        run: python scripts/audit_site.py
+      - name: Install browser test tools
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Serve local website and test representative layouts
+        run: |
+          mkdir -p /tmp/tid-qa
+          ln -s "$PWD" /tmp/tid-qa/the-infinite-detour
+          python -m http.server 8000 --bind 127.0.0.1 --directory /tmp/tid-qa > /tmp/tid-qa-server.log 2>&1 &
+          python scripts/browser_audit.py
+      - name: Save reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: consolidation-qa
+          path: qa-output/

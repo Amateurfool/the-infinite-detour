@@ -254,3 +254,6 @@ main { min-height: 55vh; }
 
 /* v1.1 readability and light-mode refinements. */
 .card-content p,.project-card p,.topic-list p,.placeholder-grid p{font-size:14px;line-height:1.65}.footer-inner p,.footer-note{font-size:12px}.button{font-size:12px}.text-link{font-size:13px}.brand-words{font-size:11px}
+
+/* Compatibility aliases for shared technical profile components. */
+:root { --surface: var(--panel); --border: var(--line); }
