@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Computing content has moved — The Infinite Detour</title><script>
 (function(){
- const root='/the-infinite-detour';
+ const prefix='/the-infinite-detour';
+ const root=location.pathname===prefix||location.pathname.startsWith(prefix+'/')?prefix:'';
  let p=location.pathname;
  if(p.endsWith('index.html'))p=p.slice(0,-10);
  while(p.endsWith('//'))p=p.slice(0,-1);
@@ -25,7 +26,7 @@
  '/the-infinite-detour/learning/computing/software/':'/technology/software-applications/'
  };
  const parts=p.split('/').filter(Boolean);
- let target=routes[p];
+ let target=routes[root ? p : prefix+p];
  const ci=parts.indexOf('computing');
  if(!target&&ci>=0&&parts[ci+1]==='computers'&&parts[ci+2])target='/technology/hardware/computers/'+parts[ci+2]+'/';
  if(target)location.replace(root+target);
