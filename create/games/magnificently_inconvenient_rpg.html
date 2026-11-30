@@ -292,7 +292,7 @@ function upgradeCost(slot){let id=game.equipment[slot];return 35+(game.upgrades[
 function upgrade(slot){let id=game.equipment[slot],cost=upgradeCost(slot);if(game.gold<cost)return;game.gold-=cost;game.upgrades[id]=(game.upgrades[id]||0)+1;itemTemplates[id][slot==="weapon"?"power":"def"]+=2;addLog(`Upgraded ${itemTemplates[id].name}. The blacksmith has stopped pretending this is a normal business.`);render()}
 function equipMenu(slot){
  let items=Object.keys(game.inventory).filter(k=>game.inventory[k]>0&&itemTemplates[k].type===slot);
- openModal(`<h2>Choose ${slot}</h2>${items.map(k=>`<div class="card between"><span>${itemTemplates[k].name}</span><button onclick="equip('${slot}','${k}')">Equip</button></div>`).join("")||"<p>No suitable equipment.</p>`);
+ openModal(`<h2>Choose ${slot}</h2>${items.map(k=>`<div class="card between"><span>${itemTemplates[k].name}</span><button onclick="equip('${slot}','${k}')">Equip</button></div>`).join("")||"<p>No suitable equipment.</p>"}`);
 }
 function equip(slot,id){game.equipment[slot]=id;addLog(`Equipped ${itemTemplates[id].name}.`);closeModal();render()}
 function renderQuests(){
