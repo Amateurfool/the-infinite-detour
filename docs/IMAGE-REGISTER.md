@@ -24,6 +24,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: a7e39909f89b812ed9a06ff5b8b15b0ca1679c480428ba51e36d3dec869f0512
 - Used on: technology/hardware/computers/acorn/index.html
 
+### Acorn Archimedes A3000 Computer Main Unit.jpg
+
+- Local: assets/images/licensed/acorn-archimedes-a3000-computer-main-unit-da6e2940.webp (1200 × 625, 100322 bytes)
+- Creator: Binarysequence
+- Source: https://commons.wikimedia.org/wiki/File:Acorn_Archimedes_A3000_Computer_Main_Unit.jpg
+- Licence: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: d6f928450029253362eb7e92c23a31b92cbc9370746a58b2c847b5daf534a1ef
+- Used on: technology/hardware/index.html
+
 ### Acorn Atom 1981.jpg
 
 - Local: assets/images/licensed/acorn-atom-1981-6ea672e7.webp (1200 × 800, 83380 bytes)
@@ -42,7 +52,7 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Licence: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: 8bc54d2cace8013846b44949339f662fb936837431e1bd5ac4d5bb1af548fdd7
-- Used on: technology/hardware/computers/acorn/index.html
+- Used on: technology/hardware/computers/acorn/index.html, technology/hardware/index.html
 
 ### Acorn Electron (1).jpg
 
@@ -202,7 +212,7 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: 878e6ca44f6cbb2cadb2acd3ed01ca8bc9d0ac4d8def21c04432aac14991f170
-- Used on: explore/articles/why-history/index.html
+- Used on: explore/articles/why-history/index.html, explore/places/index.html
 
 ### Atari 1040 STE.jpg
 
@@ -222,6 +232,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: 19963a5987f934f5aa59c56aa59869a59e95a77f6a3954a2d0bdb94d30d56d8d
+- Used on: technology/hardware/computers/atari-st/index.html
+
+### Atari 520 ST (54863064505).jpg
+
+- Local: assets/images/licensed/atari-520-st-54863064505-5b675c00.webp (1200 × 904, 162312 bytes)
+- Creator: Thomas Vogt from Paderborn, Deutschland
+- Source: https://commons.wikimedia.org/wiki/File:Atari_520_ST_(54863064505).jpg
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 3411c758e0e0cd937da21c40c3084748f1bd6b08a855d10a7bd318d1716ae4c8
 - Used on: technology/hardware/computers/atari-st/index.html
 
 ### Atari Falcon030 LHmod.jpg
@@ -254,6 +274,26 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 51f3209347a00c0384a72fa3ecdd0b5fe2f63830d61c4ee485094b092eddef28
 - Used on: technology/hardware/computers/other-8-bit/index.html
 
+### Bass guitar player on stage.jpg
+
+- Local: assets/images/licensed/bass-guitar-player-on-stage-46502786.webp (1280 × 853, 92248 bytes)
+- Creator: PiRGoif
+- Source: https://commons.wikimedia.org/wiki/File:Bass_guitar_player_on_stage.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 7ed92b83404f3504348b5d34d5d659f72ed6f7af669e88795aaca652bbb452d4
+- Used on: explore/articles/bass-line/index.html, explore/music/index.html
+
+### Bass rig with Behringer amp and three Boss pedals.jpg
+
+- Local: assets/images/licensed/bass-rig-with-behringer-amp-and-three-boss-pedals-216634fd.webp (1200 × 1600, 251172 bytes)
+- Creator: Alex Harden from Harrisburg, PA, USA
+- Source: https://commons.wikimedia.org/wiki/File:Bass_rig_with_Behringer_amp_and_three_Boss_pedals.jpg
+- Licence: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: cc4dc20515130cd12d5eb2bb2d868c4e91a046873e6ee32ab8794cb88d916f76
+- Used on: explore/articles/bass-tone/index.html
+
 ### Beeb@30 BBC Micro and BBC Master Compact.jpg
 
 - Local: assets/images/licensed/beeb-30-bbc-micro-and-bbc-master-compact-4a4dc2d7.webp (1200 × 900, 112794 bytes)
@@ -274,6 +314,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 49d2cba2f80ecfa1cd9dddc926f478dc2e30d1475251ab1c4d3796d5cdb5c81c
 - Used on: technology/hardware/computers/acorn/index.html
 
+### Classic desktop computer.jpg
+
+- Local: assets/images/licensed/classic-desktop-computer-bb035e72.webp (1200 × 900, 100272 bytes)
+- Creator: Microrao
+- Source: https://commons.wikimedia.org/wiki/File:Classic_desktop_computer.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 0ec3acb2713b8cde0cd1dad1f2886554c213b85550eb60901019de8f16bcd515
+- Used on: technology/hardware/index.html
+
 ### Commodore 128D computer.jpg
 
 - Local: assets/images/licensed/commodore-128d-computer-359a390f.webp (1200 × 798, 77064 bytes)
@@ -282,6 +332,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: 88733e2e5bb44b5ccff53e42ce333743e1afc0a88d0913a6941e8af44df5a323
+- Used on: technology/hardware/computers/commodore/index.html
+
+### Commodore 2001 Series-IMG 0448b.jpg
+
+- Local: assets/images/licensed/commodore-2001-series-img-0448b-3a70a1cd.webp (1200 × 1200, 53958 bytes)
+- Creator: Photograph by Rama , Wikimedia Commons, Cc-by-sa-2.0-fr
+- Source: https://commons.wikimedia.org/wiki/File:Commodore_2001_Series-IMG_0448b.jpg
+- Licence: [CC BY-SA 2.0 fr](https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 3756135e0774bdef0dca86114f05000e8f7e182c3efa311c155e1f7f52d09203
 - Used on: technology/hardware/computers/commodore/index.html
 
 ### Commodore 64C.jpg
@@ -294,6 +354,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 2efe7f007b80c6cce703fa52e0f1a43f746ce3f208f02f1206ffd4f729893920
 - Used on: technology/hardware/computers/commodore/index.html
 
+### Commodore AMIGA A-500.jpg
+
+- Local: assets/images/licensed/commodore-amiga-a-500-e61fb5a9.webp (1200 × 804, 84428 bytes)
+- Creator: Sintegrity
+- Source: https://commons.wikimedia.org/wiki/File:Commodore_AMIGA_A-500.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: dc5cd9626973e9484584c2f5cfbf873e5571286b3ee154ff60d807e81198ed84
+- Used on: technology/hardware/index.html
+
 ### Commodore-128.jpg
 
 - Local: assets/images/licensed/commodore-128-39a65094.webp (1200 × 638, 49280 bytes)
@@ -303,6 +373,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: 65e8b0ca0cca39374f4a12057d67d3a5161eef9feead875341957e0e2904a42a
 - Used on: technology/hardware/computers/commodore/index.html
+
+### Commodore-64-Computer-BL.jpg
+
+- Local: assets/images/licensed/commodore-64-computer-bl-c639dd3c.webp (1200 × 678, 54640 bytes)
+- Creator: Evan-Amos
+- Source: https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-BL.jpg
+- Licence: [Public domain](https://creativecommons.org/publicdomain/mark/1.0/)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 347bc174e814eb3d261bc2218e789edfa876375b3c90adff7c5353bf2fcc853b
+- Used on: technology/hardware/index.html
 
 ### Commodore-VIC-20-FL.jpg
 
@@ -364,6 +444,56 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 724ae045bafab097f9aabdba6635bb4efe78dec6958b99860679700f7e108a42
 - Used on: technology/hardware/computers/other-8-bit/index.html
 
+### Early 90s Hard Disk Drive.jpg
+
+- Local: assets/images/licensed/early-90s-hard-disk-drive-2fdb718b.webp (1200 × 2134, 548006 bytes)
+- Creator: CodeMaximus XT
+- Source: https://commons.wikimedia.org/wiki/File:Early_90s_Hard_Disk_Drive.jpg
+- Licence: [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: f25eef0886718a034a2b76e0fe5aafea1c789a39dee79295b8aa4532df715f90
+- Used on: technology/hardware/index.html
+
+### Eastgate clock, Chester, Cheshire, England.jpg
+
+- Local: assets/images/licensed/eastgate-clock-chester-cheshire-england-f70777cc.webp (1280 × 974, 285622 bytes)
+- Creator: Rosser1954
+- Source: https://commons.wikimedia.org/wiki/File:Eastgate_clock,_Chester,_Cheshire,_England.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: c68c8ad3e0211cc676c5030235a969aa5e8476a9a6e367b5f861694569d8dd83
+- Used on: explore/articles/random-places/index.html
+
+### Forty years of Removable Storage.jpg
+
+- Local: assets/images/licensed/forty-years-of-removable-storage-46da330f.webp (1200 × 800, 136668 bytes)
+- Creator: avaragado from Cambridge
+- Source: https://commons.wikimedia.org/wiki/File:Forty_years_of_Removable_Storage.jpg
+- Licence: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 360bc6a997cd159b715fc540a289831c9250a17542df9169e187a60723a64a66
+- Used on: technology/hardware/index.html
+
+### George Gabriel.jpeg
+
+- Local: assets/images/licensed/george-gabriel-81d6f17d.webp (1280 × 853, 95446 bytes)
+- Creator: F.J. Jasinski from Rocklin, Calif, United States
+- Source: https://commons.wikimedia.org/wiki/File:George_Gabriel.jpeg
+- Licence: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: a9a5f41364fd3afc83bb702071ce8a613c798d8125001990b94d69adafa54171
+- Used on: explore/articles/bass-line/index.html
+
+### IBM PC 5150 (1).jpg
+
+- Local: assets/images/licensed/ibm-pc-5150-1-f7e56626.webp (1200 × 861, 105708 bytes)
+- Creator: edwardhblake
+- Source: https://commons.wikimedia.org/wiki/File:IBM_PC_5150_(1).jpg
+- Licence: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: d99364d2a948aaabf8b88721f2d850bcb0313c23d2a371ee687d49d6c321c982
+- Used on: technology/hardware/computers/ibm-pc/index.html
+
 ### IBM PC-5150.JPG
 
 - Local: assets/images/licensed/ibm-pc-5150-263e4faf.webp (1200 × 900, 100686 bytes)
@@ -394,6 +524,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 1a738db13605d3c68b66263d1c50c044dcb74ce310f93aac849f146bff2824d4
 - Used on: technology/hardware/games-that-shaped-computing/index.html
 
+### Kay Electric Bass Guitar.jpg
+
+- Local: assets/images/licensed/kay-electric-bass-guitar-d780a742.webp (1280 × 1920, 278022 bytes)
+- Creator: Melissa Ursula Dawn Goldsmith
+- Source: https://commons.wikimedia.org/wiki/File:Kay_Electric_Bass_Guitar.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: f2236e31f61c245b38c82f7ae4c2eb0961bdf68b243d44786759529d5432f038
+- Used on: explore/articles/bass-tone/index.html
+
 ### MSX Turbo R (1990).jpg
 
 - Local: assets/images/licensed/msx-turbo-r-1990-b2b9f29b.webp (1200 × 720, 116008 bytes)
@@ -413,6 +553,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Modifications: Original animated GIF preserved
 - SHA-256: 9e7d20d6b9c6d1623e73fa78f63f42fe0913c785858c85f196911fa62ee2d471
 - Used on: technology/hardware/games-that-shaped-computing/index.html
+
+### Oric Atmos (CNAM-IMG 0579).jpg
+
+- Local: assets/images/licensed/oric-atmos-cnam-img-0579-fb6ad3a7.webp (1200 × 751, 105720 bytes)
+- Creator: Rama
+- Source: https://commons.wikimedia.org/wiki/File:Oric_Atmos_(CNAM-IMG_0579).jpg
+- Licence: [CC BY-SA 3.0 fr](https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: e0bee3b408b9ddbe228a7d244ef6c01f110d8bc69a4d0b93cfce209c371195bb
+- Used on: technology/hardware/computers/other-8-bit/index.html
 
 ### Oric1 01.jpg
 
@@ -454,6 +604,26 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: e63d376b635f8f5c66273637d4c126a88b8593f59c353c45837ba2e98326094a
 - Used on: technology/hardware/computers/msx/index.html
 
+### Portmeirion central piazza.jpg
+
+- Local: assets/images/licensed/portmeirion-central-piazza-1c3259cd.webp (1280 × 720, 319226 bytes)
+- Creator: Tanith17
+- Source: https://commons.wikimedia.org/wiki/File:Portmeirion_central_piazza.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 6710120c202ab4fccb76bde9f2ff4a1410a3b3f8c404de6b08ca21075353377e
+- Used on: explore/articles/random-places/index.html, explore/places/index.html
+
+### Raspberry Pi 5.jpg
+
+- Local: assets/images/licensed/raspberry-pi-5-9381b701.webp (1200 × 887, 211134 bytes)
+- Creator: SimonWaldherr
+- Source: https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5.jpg
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 66fc84e33ea830cf502a2893871c63de0b02de387eaec99807f9776197fa8ca2
+- Used on: technology/hardware/index.html
+
 ### Sinclair ZX Spectrum +2 (RetroMadrid 2018).jpg
 
 - Local: assets/images/licensed/sinclair-zx-spectrum-2-retromadrid-2018-dbc95e56.webp (1200 × 656, 59918 bytes)
@@ -494,6 +664,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: c8bbbc8f0b8a5f1d89c31939e35b10e87a67517d1c2a262d8b7eeac07924b240
 - Used on: technology/hardware/computers/sinclair/index.html
 
+### Sinclair ZX spectrum, personal computer, 1982.jpg
+
+- Local: assets/images/licensed/sinclair-zx-spectrum-personal-computer-1982-198dc68e.webp (1200 × 624, 78420 bytes)
+- Creator: Sailko
+- Source: https://commons.wikimedia.org/wiki/File:Sinclair_ZX_spectrum,_personal_computer,_1982.jpg
+- Licence: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 52f0960b2b1616482a2b6420e1cf8b9ae88ecc8faa317083ca5e1abb5f4eba7a
+- Used on: technology/hardware/index.html
+
 ### Sinclair ZX80 (1980) - Computer History Museum.jpg
 
 - Local: assets/images/licensed/sinclair-zx80-1980-computer-history-museum-3bb7cc65.webp (1200 × 800, 52230 bytes)
@@ -513,6 +693,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: af5ff4c29606dbe70db18ab6b587de03a0c6e93c6cfc740e38ce005c2d403fea
 - Used on: technology/hardware/computers/sinclair/index.html
+
+### Smeaton's Tower Plymouth Hoe - geograph.org.uk - 2937004.jpg
+
+- Local: assets/images/licensed/smeaton-s-tower-plymouth-hoe-geograph-org-uk-2937004-0c6aab8b.webp (496 × 640, 22538 bytes)
+- Creator: Smeaton's Tower Plymouth Hoe by Roy Hughes
+- Source: https://commons.wikimedia.org/wiki/File:Smeaton%27s_Tower_Plymouth_Hoe_-_geograph.org.uk_-_2937004.jpg
+- Licence: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 268978fd8620f0aec5955e9a08176ae22239f97a9f544d6c37b0f1e6a961fb7c
+- Used on: explore/articles/random-places/index.html
 
 ### Tintagel in north Cornwall - aerial image (29868958812).jpg
 
@@ -538,11 +728,6 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 
 Original references retained; no redistribution implied. Proprietary OS screenshots, GPL/Apache notices, third-party commercial photography and uncertain sources need individual review.
 
-- explore/articles/bass-line/index.html — https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/George_Gabriel.jpeg/1280px-George_Gabriel.jpeg — Rights or source-specific review pending
-- explore/articles/bass-line/index.html — https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Bass_guitar_player_on_stage.jpg/1280px-Bass_guitar_player_on_stage.jpg — Rights or source-specific review pending
-- explore/articles/bass-tone/index.html — https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Bass_rig_with_Behringer_amp_and_three_Boss_pedals.jpg/960px-Bass_rig_with_Behringer_amp_and_three_Boss_pedals.jpg — Rights or source-specific review pending
-- explore/articles/bass-tone/index.html — https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kay_Electric_Bass_Guitar.jpg/960px-Kay_Electric_Bass_Guitar.jpg — Rights or source-specific review pending
-- explore/articles/bass-tone/index.html — https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kay_Electric_Bass_Guitar.jpg/960px-Kay_Electric_Bass_Guitar.jpg — Rights or source-specific review pending
 - explore/articles/crazy-golf/index.html — https://static.where-e.com/United_Kingdom/Safari-Adventure-Golf_30ca2c6d6ea8138584cf7378433c3669.jpg — Rights or source-specific review pending
 - explore/articles/crazy-golf/index.html — https://storage.googleapis.com/mytownrocks.appspot.com/westonsupermarerocks.co.uk/listings/Gf2eJimPCoeGCDFJZNcY/1618406050871_Welcome-to-Pirate-Adventureland.jpg — Rights or source-specific review pending
 - explore/articles/crazy-golf/index.html — https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg — Rights or source-specific review pending
@@ -574,10 +759,6 @@ Original references retained; no redistribution implied. Proprietary OS screensh
 - explore/articles/game-worlds/index.html — https://images.steamusercontent.com/ugc/9563329125465318763/02D48DCD68A2ADD038113A8803EE2F9AAF6920AC/?ima=fit&imcolor=%23000000&impolicy=Letterbox&imw=1024&letterbox=false — Rights or source-specific review pending
 - explore/articles/game-worlds/index.html — https://static.actugaming.net/media/2019/11/STAR-WARS-Jedi_-Fallen-Order%E2%84%A2_20191116182704-1-889x500.jpg — Rights or source-specific review pending
 - explore/articles/game-worlds/index.html — https://storage.ghost.io/c/c0/e7/c0e78dd7-e7af-4603-8ab9-09f05cab06f3/content/images/2023/05/TotK_3rd_04_png_jpgcopy.jpg — Rights or source-specific review pending
-- explore/articles/random-places/index.html — https://c02.purpledshub.com/uploads/sites/47/2025/08/Smeatons-Tower-Plymouth.jpg?w=1200&webp=1 — Rights or source-specific review pending
-- explore/articles/random-places/index.html — https://media.cntraveller.com/photos/611beebeaac234341a8946b5/master/w_1024%2Cc_limit/portmeirion-gettyimages-1273362936.jpg — Rights or source-specific review pending
-- explore/articles/random-places/index.html — https://media.cntraveller.com/photos/611beebeaac234341a8946b5/master/w_1024%2Cc_limit/portmeirion-gettyimages-1273362936.jpg — Rights or source-specific review pending
-- explore/articles/random-places/index.html — https://static.independent.co.uk/2025/03/04/11/36/iStock-2148126312.jpeg — Rights or source-specific review pending
 - explore/articles/systems-that-surprise/index.html — https://cdn.mos.cms.futurecdn.net/6QKyN25yiiFMXYwg2P5FTQ-970-80.jpg — Rights or source-specific review pending
 - explore/articles/systems-that-surprise/index.html — https://eu-images.contentstack.com/v3/assets/blt95b381df7c12c15d/bltba52a0db519cfa02/65368201749250da5a75a8d7/image8.png — Rights or source-specific review pending
 - explore/articles/systems-that-surprise/index.html — https://www.armadafleetcommand.com/lib/botf/images/fed.png — Rights or source-specific review pending
@@ -600,10 +781,7 @@ Original references retained; no redistribution implied. Proprietary OS screensh
 - explore/index.html — https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - explore/index.html — https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=85 — Rights or source-specific review pending
 - explore/music/index.html — https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
-- explore/music/index.html — https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Bass_guitar_player_on_stage.jpg/1280px-Bass_guitar_player_on_stage.jpg — Rights or source-specific review pending
-- explore/places/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Aspendos.jpg?width=1400 — Rights or source-specific review pending
 - explore/places/index.html — https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
-- explore/places/index.html — https://media.cntraveller.com/photos/611beebeaac234341a8946b5/master/w_1024%2Cc_limit/portmeirion-gettyimages-1273362936.jpg — Rights or source-specific review pending
 - explore/places/index.html — https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg — Rights or source-specific review pending
 - learning/computing-studies/index.html — https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - learning/index.html — https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
@@ -614,20 +792,7 @@ Original references retained; no redistribution implied. Proprietary OS screensh
 - learning/music/index.html — https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - learning/notebook/bass-guitar-sound/index.html — https://images.unsplash.com/photo-1757808056177-c74b932db646?auto=format&fit=crop&w=1600&q=85 — Rights or source-specific review pending
 - learning/reference/index.html — https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
-- technology/hardware/computers/atari-st/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Atari-520ST.jpg — Licence requires manual review: CeCILL
-- technology/hardware/computers/commodore/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Commodore%202001%20Series-IMG%200448b.jpg — Licence requires manual review: CC BY-SA 2.0 fr
-- technology/hardware/computers/ibm-pc/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/IBM%20PC%205150.jpg — Creator missing
-- technology/hardware/computers/other-8-bit/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Oric%20Atmos%20%28CNAM-IMG%200579%29.jpg — Licence requires manual review: CC BY-SA 3.0 fr
 - technology/hardware/games-that-shaped-computing/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Adventure.PNG — Rights or source-specific review pending
-- technology/hardware/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Acorn%20Archimedes%20A3000%20Computer%20Main%20Unit.jpg — Rights or source-specific review pending
-- technology/hardware/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Acorn%20BBC%20Micro.jpg — Rights or source-specific review pending
-- technology/hardware/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Classic%20desktop%20computer.jpg — Rights or source-specific review pending
-- technology/hardware/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Commodore%20AMIGA%20A-500.jpg — Rights or source-specific review pending
-- technology/hardware/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Commodore-64-Computer-BL.jpg — Rights or source-specific review pending
-- technology/hardware/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Early%2090s%20Hard%20Disk%20Drive.jpg — Rights or source-specific review pending
-- technology/hardware/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Forty%20years%20of%20Removable%20Storage.jpg — Rights or source-specific review pending
-- technology/hardware/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Raspberry%20Pi%205.jpg — Rights or source-specific review pending
-- technology/hardware/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Sinclair%20ZX%20spectrum%2C%20personal%20computer%2C%201982.jpg — Rights or source-specific review pending
 - technology/index.html — https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=85 — Rights or source-specific review pending
 - technology/index.html — https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
 - technology/interactive-technology/index.html — https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1400&q=85 — Rights or source-specific review pending
