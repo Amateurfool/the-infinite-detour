@@ -1,0 +1,23 @@
+name: v1.2 production asset verification
+on:
+  push:
+    branches: [verification/v1-2-production]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify approved asset bytes and page references on both public hosts
+        run: python scripts/verify_live_v12.py
+      - name: Save verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v1-2-live-verification
+          path: live-verification.json
