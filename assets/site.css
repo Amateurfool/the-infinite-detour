@@ -278,3 +278,6 @@ main { min-width: 0; }
 img[data-load-failed] { color: var(--muted); background: var(--bg-soft); font-size: 13px; }
 .image-load-note { margin: 8px 0; color: var(--muted); font: 12px/1.6 var(--font-body); overflow-wrap: anywhere; }
 .image-load-note a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+
+/* Raise contrast of shared secondary metadata on dark panel surfaces. */
+:root[data-theme="dark"] { --faint: #9aa7b0; }
