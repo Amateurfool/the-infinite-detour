@@ -36,9 +36,22 @@ def request(url,**kw):
 def candidate(page,url):
     u=urlsplit(url)
     name=unquote(u.path.split("/wiki/Special:FilePath/",1)[1]).replace("_"," ") if u.hostname=="commons.wikimedia.org" and "/wiki/Special:FilePath/" in u.path else ""
+    if u.hostname in ("upload.wikimedia.org","thumb.wikimedia.org"):
+        parts=u.path.split("/")
+        if "/wikipedia/commons/" in u.path:
+            name=unquote(parts[-2] if "/thumb/" in u.path else parts[-1]).replace("_"," ")
     if page.startswith("technology/hardware/computers/"):
+        if name=="Atari-520ST.jpg":return "Atari 520 ST (54863064505).jpg","Atari 520 ST computer"
+        if name=="IBM PC 5150.jpg":return "IBM PC 5150 (1).jpg","IBM PC 5150 computer"
         if name=="Sinclair ZX80 (RetroMadrid 2018).jpg":return "Sinclair ZX80 (1980) - Computer History Museum.jpg","Sinclair ZX80 computer at the Computer History Museum"
         if name:return name,None
+    if page=="technology/hardware/index.html" and name:return name,None
+    if page in ("explore/articles/bass-line/index.html","explore/articles/bass-tone/index.html","explore/music/index.html") and name:return name,None
+    if page=="explore/places/index.html" and name=="Aspendos.jpg":return name,None
+    if page in ("explore/articles/random-places/index.html","explore/places/index.html"):
+        if "portmeirion-gettyimages" in url:return "Portmeirion central piazza.jpg","Central piazza and colourful buildings at Portmeirion"
+        if "iStock-2148126312" in url:return "Eastgate clock, Chester, Cheshire, England.jpg","Eastgate Clock in Chester"
+        if "Smeatons-Tower-Plymouth" in url:return "Smeaton's Tower Plymouth Hoe - geograph.org.uk - 2937004.jpg","Smeaton's Tower on Plymouth Hoe"
     if page=="technology/hardware/games-that-shaped-computing/index.html" and name in ("In-game-view-doom.png","ManicMinerLoadingScreen.gif"):return name,None
     if page=="explore/articles/why-history/index.html":
         if "kentattractions.co.uk" in url:return "Dover Castle, the keep.jpg","The stone keep of Dover Castle"
@@ -74,7 +87,7 @@ def acquire(name,info,uses):
     lic=v("LicenseShortName");lu=v("LicenseUrl");author=v("Attribution") or v("Artist")
     if not author or author.lower() in ("unknown","unknown author","not provided"):raise ValueError("Creator missing")
     if v("Restrictions") and v("Restrictions").lower() not in ("none","no"):raise ValueError("Additional restrictions: "+v("Restrictions"))
-    if re.fullmatch(r"CC BY(?:-SA)? (?:1\.0|2\.0|2\.5|3\.0|4\.0)",lic,re.I):
+    if re.fullmatch(r"CC BY(?:-SA)? (?:1\.0|2\.0|2\.5|3\.0|4\.0)(?: fr)?",lic,re.I):
         if not re.match(r"^https?://creativecommons\.org/licenses/by(?:-sa)?/",lu):raise ValueError("Licence link not confirmed")
     elif lic.lower() in ("cc0","cc0 1.0","public domain","public domain mark"):
         if lic.lower()=="public domain" and name!="ManicMinerLoadingScreen.gif" and "public domain" not in v("UsageTerms").lower():raise ValueError("Public-domain basis requires review")
@@ -116,6 +129,13 @@ def acquire(name,info,uses):
         except Exception as ex:last=str(ex)[:180]
     raise ValueError(last)
 
+# Preserve all existing verified entries and discover their actual page references.
+seed_path=ROOT/"docs/image-register-data.json"
+previous=json.loads(seed_path.read_text(encoding="utf-8")) if seed_path.exists() else []
+by_local={e["local"]:e for e in previous}
+for e in previous:
+    e["uses"]=[]
+    if hashlib.sha256((ROOT/e["local"]).read_bytes()).hexdigest()!=e["sha256"]:raise ValueError("Existing image checksum changed: "+e["local"])
 pages={};candidates=defaultdict(list);deferred=[]
 for section in ("technology","explore","learning"):
     for path in sorted((ROOT/section).rglob("*.html")):
@@ -126,16 +146,23 @@ for section in ("technology","explore","learning"):
             sm=SRC.search(im.group())
             if not sm:continue
             url=unescape(sm.group(2))
-            if not url.startswith(("https://","http://")):continue
+            if not url.startswith(("https://","http://")):
+                local=os.path.normpath(os.path.join(os.path.dirname(page),url)).replace(os.sep,"/")
+                if local in by_local:by_local[local]["uses"].append({"page":page,"original":url,"replacement_alt":None})
+                continue
             name,alt=candidate(page,url)
             record={"page":page,"original":url,"replacement_alt":alt}
             if name:candidates[name].append(record)
             else:deferred.append(dict(record,reason="Rights or source-specific review pending"))
 print("Candidates",len(candidates),"other external references",len(deferred),flush=True)
-infos=metadata(list(candidates));entries=[]
+existing={e["file"]:e for e in previous}
+infos=metadata([n for n in candidates if n not in existing]);entries=list(previous)
 for name,uses in candidates.items():
     try:
-        entry=acquire(name,infos.get(name,{"error":"No metadata"}),uses);entries.append(entry)
+        if name in existing:
+            entry=existing[name];entry["uses"].extend(uses)
+        else:
+            entry=acquire(name,infos.get(name,{"error":"No metadata"}),uses);entries.append(entry)
         print("ACQUIRED",name,entry["licence"],entry["bytes"],flush=True)
     except Exception as ex:
         print("DEFERRED",name,str(ex)[:200],flush=True)
@@ -148,7 +175,8 @@ def attribution(e):
     return '<small class="local-image-attribution">Image: '+escape(e["creator"])+' · <a href="'+escape(e["source"],quote=True)+'">original source</a> · <a href="'+escape(e["licence_url"],quote=True)+'">'+escape(e["licence"])+'</a> · '+escape(e["modifications"])+'</small>'
 by_page=defaultdict(dict)
 for e in entries:
-    for u in e["uses"]:by_page[u["page"]][u["original"]]=(e,u)
+    for u in e["uses"]:
+        if u["original"].startswith(("https://","http://")):by_page[u["page"]][u["original"]]=(e,u)
 changed=[]
 for page,mapping in by_page.items():
     old=pages[page]
@@ -177,7 +205,7 @@ for page,mapping in by_page.items():
     updated=IMG.sub(change_img,FIG.sub(change_figure,old))
     if updated==old:continue
     link='<p class="image-credit-links"><a href="'+relative(page,"assets/images/licensed/credits.html")+'">Image sources, creators and licences</a></p>'
-    updated=updated.replace("</main>",link+"</main>",1) if "</main>" in updated else updated.replace("</body>",link+"</body>",1)
+    if "image-credit-links" not in updated:updated=updated.replace("</main>",link+"</main>",1) if "</main>" in updated else updated.replace("</body>",link+"</body>",1)
     (ROOT/page).write_text(updated,encoding="utf-8");changed.append(page)
 
 md=["# Image register","", "Approved standard: local copies only when reuse rights are confirmed; WebP preferred; preserve aspect ratio and GIF animation; maximum hardware width 1200px, editorial hero width 1920px; original alt text and explicit credit. Existing local artwork is not re-licensed by this register.","","## Acquired images",""]
@@ -189,7 +217,8 @@ credits.append('</main><script src="../../site.js" defer></script></body></html>
 (ASSETS/"credits.html").write_text("\n".join(credits),encoding="utf-8")
 md.extend(["## Deferred / still external","","Original references retained; no redistribution implied. Proprietary OS screenshots, GPL/Apache notices, third-party commercial photography and uncertain sources need individual review.",""])
 for u in sorted(deferred,key=lambda x:(x["page"],x["original"])):md.append(f"- {u['page']} — {u['original']} — {u['reason']}")
+(ROOT/"docs/image-register-data.json").write_text(json.dumps(entries,indent=2,ensure_ascii=False),encoding="utf-8")
 (ROOT/"docs/IMAGE-REGISTER.md").write_text("\n".join(md)+"\n",encoding="utf-8")
-report={"candidates":len(candidates),"acquired":len(entries),"changed_pages":changed,"acquired_files":entries,"remaining_external_references":len(deferred),"remaining_external_unique":len(set(x["original"] for x in deferred)),"deferred":deferred}
+report={"candidates":len(candidates),"acquired":len(entries),"changed_pages":sorted(set(u["page"] for e in entries for u in e["uses"])),"acquired_files":entries,"remaining_external_references":len(deferred),"remaining_external_unique":len(set(x["original"] for x in deferred)),"deferred":deferred}
 (OUT/"image-migration.json").write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
 print(json.dumps({k:v for k,v in report.items() if k not in ("acquired_files","deferred")},indent=2),flush=True)

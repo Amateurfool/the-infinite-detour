@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/images/licensed docs/IMAGE-REGISTER.md technology explore learning
+          git add assets/images/licensed docs/IMAGE-REGISTER.md docs/image-register-data.json technology explore learning
           if ! git diff --cached --quiet; then
             git commit -m "Localise verified editorial images and record source licences"
             git push origin HEAD:refs/heads/maintenance/image-reliability-v1-1
