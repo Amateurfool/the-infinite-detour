@@ -281,3 +281,6 @@ img[data-load-failed] { color: var(--muted); background: var(--bg-soft); font-si
 
 /* Raise contrast of shared secondary metadata on dark panel surfaces. */
 :root[data-theme="dark"] { --faint: #9aa7b0; }
+
+/* Light theme: use accessible text accents on all shared neutral surfaces. */
+:root[data-theme="light"] { --accent: #805426; --accent-2: #36645f; --faint: #59656d; }

@@ -28,3 +28,5 @@ The workflow also exercises shared mobile-menu controls, theme persistence, lega
 
 ## Deployment and font checks
 A read-only browser probe tests the two existing public hosts separately from the branch preview. It reports response status, final URL, loaded shared stylesheet presence and background token, and samples declared and loaded font faces on the local preview. Shared foreground/background token contrast ratios are reported for dark and light themes. This is not exhaustive per-element WCAG compliance or human visual inspection. Dark faint metadata has been strengthened for readability. No production deployment is initiated by this workflow.
+
+Light-mode shared accent and secondary accent were also darkened to reach at least 4.5:1 on the three standard neutral surfaces; the warm/teal colour identities remain intact. All per-section accent and image-overlay combinations still require review.
