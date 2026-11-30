@@ -1,0 +1,1642 @@
+[
+  {
+    "file": "AMSTRAD CPC 6128.jpg",
+    "local": "assets/images/licensed/amstrad-cpc-6128-85367ee2.webp",
+    "width": 1200,
+    "height": 679,
+    "bytes": 108362,
+    "creator": "XxCHOYINxX",
+    "source": "https://commons.wikimedia.org/wiki/File:AMSTRAD_CPC_6128.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "8df48e3eea02fb0b4f7f0799ff9dc4218a3b8fbce1c97ced3bd7accccbbc832e",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amstrad/index.html",
+        "original": "../../../../assets/images/licensed/amstrad-cpc-6128-85367ee2.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Acorn 8-bit microcomputers.jpg",
+    "local": "assets/images/licensed/acorn-8-bit-microcomputers-1b324f72.webp",
+    "width": 1200,
+    "height": 800,
+    "bytes": 119904,
+    "creator": "Simon Inns",
+    "source": "https://commons.wikimedia.org/wiki/File:Acorn_8-bit_microcomputers.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "a7e39909f89b812ed9a06ff5b8b15b0ca1679c480428ba51e36d3dec869f0512",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/acorn/index.html",
+        "original": "../../../../assets/images/licensed/acorn-8-bit-microcomputers-1b324f72.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Acorn Atom 1981.jpg",
+    "local": "assets/images/licensed/acorn-atom-1981-6ea672e7.webp",
+    "width": 1200,
+    "height": 800,
+    "bytes": 83380,
+    "creator": "Simon Inns",
+    "source": "https://commons.wikimedia.org/wiki/File:Acorn_Atom_1981.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "634a7a2a0bb3c8e0443a84a30c779b52f527fbd1973a8688de3a2777e670a329",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/acorn/index.html",
+        "original": "../../../../assets/images/licensed/acorn-atom-1981-6ea672e7.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Acorn BBC Micro.jpg",
+    "local": "assets/images/licensed/acorn-bbc-micro-87fb7fe6.webp",
+    "width": 1200,
+    "height": 800,
+    "bytes": 88858,
+    "creator": "simon.inns",
+    "source": "https://commons.wikimedia.org/wiki/File:Acorn_BBC_Micro.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "8bc54d2cace8013846b44949339f662fb936837431e1bd5ac4d5bb1af548fdd7",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/acorn/index.html",
+        "original": "../../../../assets/images/licensed/acorn-bbc-micro-87fb7fe6.webp",
+        "replacement_alt": null
+      },
+      {
+        "page": "technology/hardware/index.html",
+        "original": "../../assets/images/licensed/acorn-bbc-micro-87fb7fe6.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Acorn Electron (1).jpg",
+    "local": "assets/images/licensed/acorn-electron-1-a9a08d38.webp",
+    "width": 1200,
+    "height": 801,
+    "bytes": 106580,
+    "creator": "simon.inns",
+    "source": "https://commons.wikimedia.org/wiki/File:Acorn_Electron_(1).jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "e65767bfb9dd04d958c803667bb447283222ce242ad43558c6a26f386e5427b6",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/acorn/index.html",
+        "original": "../../../../assets/images/licensed/acorn-electron-1-a9a08d38.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amiga 1000 computer.jpg",
+    "local": "assets/images/licensed/amiga-1000-computer-0b20d36b.webp",
+    "width": 1200,
+    "height": 946,
+    "bytes": 169228,
+    "creator": "Jørgen A. Thoresen",
+    "source": "https://commons.wikimedia.org/wiki/File:Amiga_1000_computer.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "c2e8011b9ad381a6f690fde9d4d49fe3597419b237f9d31fed1e96a0bdc8c9b6",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amiga/index.html",
+        "original": "../../../../assets/images/licensed/amiga-1000-computer-0b20d36b.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amiga 1200 computer.jpg",
+    "local": "assets/images/licensed/amiga-1200-computer-4b14ae64.webp",
+    "width": 1200,
+    "height": 798,
+    "bytes": 78092,
+    "creator": "Wojciech Pędzich",
+    "source": "https://commons.wikimedia.org/wiki/File:Amiga_1200_computer.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "bc73784df7ce38d26f4a07539cef05256f16ef40e50f96577ce62a3015d52303",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amiga/index.html",
+        "original": "../../../../assets/images/licensed/amiga-1200-computer-4b14ae64.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amiga500 system.jpg",
+    "local": "assets/images/licensed/amiga500-system-9ab141a6.webp",
+    "width": 1200,
+    "height": 932,
+    "bytes": 102766,
+    "creator": "Bill Bertram",
+    "source": "https://commons.wikimedia.org/wiki/File:Amiga500_system.jpg",
+    "licence": "CC BY-SA 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "11269b66e039b635d0b8d00f6ef286800a9b2bb1b7360de61e6c8b09b913814c",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amiga/index.html",
+        "original": "../../../../assets/images/licensed/amiga500-system-9ab141a6.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amstrad 6128Plus (54848973881).jpg",
+    "local": "assets/images/licensed/amstrad-6128plus-54848973881-383ebe33.webp",
+    "width": 1200,
+    "height": 904,
+    "bytes": 154808,
+    "creator": "Thomas Vogt from Paderborn, Deutschland",
+    "source": "https://commons.wikimedia.org/wiki/File:Amstrad_6128Plus_(54848973881).jpg",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "3743fca6e4765443dbbdac167589313740d5330d5f98f5377ba9f16cb2164fcb",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amstrad/index.html",
+        "original": "../../../../assets/images/licensed/amstrad-6128plus-54848973881-383ebe33.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amstrad CPC 664 with colour monitor.jpg",
+    "local": "assets/images/licensed/amstrad-cpc-664-with-colour-monitor-1f50ae11.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 194472,
+    "creator": "Flamelilyit",
+    "source": "https://commons.wikimedia.org/wiki/File:Amstrad_CPC_664_with_colour_monitor.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "2aaa54c0f389e0881c7fbe779906f5b16d111a976f8d65de898ae997246fc072",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amstrad/index.html",
+        "original": "../../../../assets/images/licensed/amstrad-cpc-664-with-colour-monitor-1f50ae11.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amstrad CPC464.jpg",
+    "local": "assets/images/licensed/amstrad-cpc464-a366216c.webp",
+    "width": 1157,
+    "height": 772,
+    "bytes": 41946,
+    "creator": "Bill Bertram",
+    "source": "https://commons.wikimedia.org/wiki/File:Amstrad_CPC464.jpg",
+    "licence": "CC BY-SA 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "19c286578ab8dd2a2e1ecf0eac81055ce9c3987b3b5debc2e7b7c45df81b4d99",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amstrad/index.html",
+        "original": "../../../../assets/images/licensed/amstrad-cpc464-a366216c.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amstrad PC1512 MM.jpg",
+    "local": "assets/images/licensed/amstrad-pc1512-mm-66e68943.webp",
+    "width": 1200,
+    "height": 1600,
+    "bytes": 104572,
+    "creator": "M ralser",
+    "source": "https://commons.wikimedia.org/wiki/File:Amstrad_PC1512_MM.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "e2681b62b3fac96b6e6d0928000445650c2165aaa941d497c447efb3d7b8b85b",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amstrad-pc/index.html",
+        "original": "../../../../assets/images/licensed/amstrad-pc1512-mm-66e68943.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amstrad PC1512.jpg",
+    "local": "assets/images/licensed/amstrad-pc1512-4e51caa5.webp",
+    "width": 1200,
+    "height": 1600,
+    "bytes": 210558,
+    "creator": "Marcin Wichary",
+    "source": "https://commons.wikimedia.org/wiki/File:Amstrad_PC1512.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "8e3daedf72045c2162f16f9cc79ec96ea826b993aa01a82abcc280d12bebdd70",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amstrad-pc/index.html",
+        "original": "../../../../assets/images/licensed/amstrad-pc1512-4e51caa5.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amstrad PC1640HD20 (2).jpg",
+    "local": "assets/images/licensed/amstrad-pc1640hd20-2-be57718e.webp",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 142532,
+    "creator": "Ismael Olea",
+    "source": "https://commons.wikimedia.org/wiki/File:Amstrad_PC1640HD20_(2).jpg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "1b677587a097987851034ce273af487d71090a8fccc965b693472335f3d521c3",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amstrad-pc/index.html",
+        "original": "../../../../assets/images/licensed/amstrad-pc1640hd20-2-be57718e.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Amstrad-GX4000-Console-Set.jpg",
+    "local": "assets/images/licensed/amstrad-gx4000-console-set-7a0ee388.webp",
+    "width": 1200,
+    "height": 496,
+    "bytes": 23122,
+    "creator": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:Amstrad-GX4000-Console-Set.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "80bae3f232b27fef8b6a32f6e32f6caeab0470c3ad8c19fcc5c14b2afebc3e06",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amstrad/index.html",
+        "original": "../../../../assets/images/licensed/amstrad-gx4000-console-set-7a0ee388.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Apple IIe.jpg",
+    "local": "assets/images/licensed/apple-iie-74150050.webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 54208,
+    "creator": "Bilby",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_IIe.jpg",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "d508f13d751229206f7ae7449bf19856e784f90f3f80dcd04aa7ae6b39c07a30",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/other-8-bit/index.html",
+        "original": "../../../../assets/images/licensed/apple-iie-74150050.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Apple Macintosh Plus.jpg",
+    "local": "assets/images/licensed/apple-macintosh-plus-dfd6d784.webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 73260,
+    "creator": "Felix Winkelnkemper",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_Macintosh_Plus.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "7748f6d02f1c06f2d72821386d20e951a72c55385fa93fe496a2585840765e73",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/macintosh/index.html",
+        "original": "../../../../assets/images/licensed/apple-macintosh-plus-dfd6d784.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Apple Museum (Prague) Macintosh 128K (1984) - 2.jpg",
+    "local": "assets/images/licensed/apple-museum-prague-macintosh-128k-1984-2-80c2a5d2.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 68832,
+    "creator": "Benoît Prieur",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_Museum_(Prague)_Macintosh_128K_(1984)_-_2.jpg",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "5c455b9e6637f0a0714ad1f4a7d87bbc0f93459fc7150fe455e1954022607a21",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/macintosh/index.html",
+        "original": "../../../../assets/images/licensed/apple-museum-prague-macintosh-128k-1984-2-80c2a5d2.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Apple-Macintosh.jpg",
+    "local": "assets/images/licensed/apple-macintosh-1fe884af.webp",
+    "width": 1200,
+    "height": 1499,
+    "bytes": 278112,
+    "creator": "Tmarki",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple-Macintosh.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "aa53be7f1a138efec8595939b56c020cc0f6588f94c9e4357efbe9c166f8d6aa",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/macintosh/index.html",
+        "original": "../../../../assets/images/licensed/apple-macintosh-1fe884af.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Aspendos.jpg",
+    "local": "assets/images/licensed/aspendos-9daf77f4.webp",
+    "width": 1280,
+    "height": 961,
+    "bytes": 313228,
+    "creator": "Nedim Ardoğa",
+    "source": "https://commons.wikimedia.org/wiki/File:Aspendos.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "878e6ca44f6cbb2cadb2acd3ed01ca8bc9d0ac4d8def21c04432aac14991f170",
+    "uses": [
+      {
+        "page": "explore/articles/why-history/index.html",
+        "original": "../../../assets/images/licensed/aspendos-9daf77f4.webp",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/articles/why-history/index.html",
+        "original": "../../../assets/images/licensed/aspendos-9daf77f4.webp",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/places/index.html",
+        "original": "../../assets/images/licensed/aspendos-9daf77f4.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Atari 1040 STE.jpg",
+    "local": "assets/images/licensed/atari-1040-ste-f4696b06.webp",
+    "width": 1200,
+    "height": 926,
+    "bytes": 191982,
+    "creator": "Stefan Didam - Schmallenberg",
+    "source": "https://commons.wikimedia.org/wiki/File:Atari_1040_STE.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "b500b79eaa2afb067076cf887f5acef6860d1a07f656e7f75a0c206088b38dc7",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/atari-st/index.html",
+        "original": "../../../../assets/images/licensed/atari-1040-ste-f4696b06.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Atari 1040ST.jpg",
+    "local": "assets/images/licensed/atari-1040st-4880ea46.webp",
+    "width": 1200,
+    "height": 799,
+    "bytes": 179264,
+    "creator": "Maksym Kozlenko",
+    "source": "https://commons.wikimedia.org/wiki/File:Atari_1040ST.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "19963a5987f934f5aa59c56aa59869a59e95a77f6a3954a2d0bdb94d30d56d8d",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/atari-st/index.html",
+        "original": "../../../../assets/images/licensed/atari-1040st-4880ea46.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Atari Falcon030 LHmod.jpg",
+    "local": "assets/images/licensed/atari-falcon030-lhmod-5722925e.webp",
+    "width": 1200,
+    "height": 797,
+    "bytes": 143268,
+    "creator": "LosHawlos",
+    "source": "https://commons.wikimedia.org/wiki/File:Atari_Falcon030_LHmod.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "310115f8e719bc349be639de5aca79bf5b6da10e122f99b16c0857402b07b9fb",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/atari-st/index.html",
+        "original": "../../../../assets/images/licensed/atari-falcon030-lhmod-5722925e.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Atari-800-Computer-BL.jpg",
+    "local": "assets/images/licensed/atari-800-computer-bl-bdcca33a.webp",
+    "width": 1200,
+    "height": 683,
+    "bytes": 69196,
+    "creator": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:Atari-800-Computer-BL.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "4c5333a68caf098d0f1537a3c4d0e22f42fed32e7b55d472397ef0b1c26a9488",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/other-8-bit/index.html",
+        "original": "../../../../assets/images/licensed/atari-800-computer-bl-bdcca33a.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Atari-800XL.jpg",
+    "local": "assets/images/licensed/atari-800xl-2fd4c028.webp",
+    "width": 1200,
+    "height": 612,
+    "bytes": 52750,
+    "creator": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:Atari-800XL.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "51f3209347a00c0384a72fa3ecdd0b5fe2f63830d61c4ee485094b092eddef28",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/other-8-bit/index.html",
+        "original": "../../../../assets/images/licensed/atari-800xl-2fd4c028.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Beeb@30 BBC Micro and BBC Master Compact.jpg",
+    "local": "assets/images/licensed/beeb-30-bbc-micro-and-bbc-master-compact-4a4dc2d7.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 112794,
+    "creator": "Sam Radmall",
+    "source": "https://commons.wikimedia.org/wiki/File:Beeb@30_BBC_Micro_and_BBC_Master_Compact.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "2427c3821666a1eeae7e0db90723d085d9cfd57a280f60b9605eadd29a10c3a9",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/acorn/index.html",
+        "original": "../../../../assets/images/licensed/beeb-30-bbc-micro-and-bbc-master-compact-4a4dc2d7.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Beeb@30- The Domesday System.jpg",
+    "local": "assets/images/licensed/beeb-30-the-domesday-system-49bf373f.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 129766,
+    "creator": "Sam Radmall",
+    "source": "https://commons.wikimedia.org/wiki/File:Beeb@30-_The_Domesday_System.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "49d2cba2f80ecfa1cd9dddc926f478dc2e30d1475251ab1c4d3796d5cdb5c81c",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/acorn/index.html",
+        "original": "../../../../assets/images/licensed/beeb-30-the-domesday-system-49bf373f.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Commodore 128D computer.jpg",
+    "local": "assets/images/licensed/commodore-128d-computer-359a390f.webp",
+    "width": 1200,
+    "height": 798,
+    "bytes": 77064,
+    "creator": "Wojciech Pędzich",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore_128D_computer.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "88733e2e5bb44b5ccff53e42ce333743e1afc0a88d0913a6941e8af44df5a323",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/commodore/index.html",
+        "original": "../../../../assets/images/licensed/commodore-128d-computer-359a390f.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Commodore 64C.jpg",
+    "local": "assets/images/licensed/commodore-64c-2d0bd247.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 173708,
+    "creator": "TommyAngelo1988",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore_64C.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "2efe7f007b80c6cce703fa52e0f1a43f746ce3f208f02f1206ffd4f729893920",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/commodore/index.html",
+        "original": "../../../../assets/images/licensed/commodore-64c-2d0bd247.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Commodore-128.jpg",
+    "local": "assets/images/licensed/commodore-128-39a65094.webp",
+    "width": 1200,
+    "height": 638,
+    "bytes": 49280,
+    "creator": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore-128.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "65e8b0ca0cca39374f4a12057d67d3a5161eef9feead875341957e0e2904a42a",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/commodore/index.html",
+        "original": "../../../../assets/images/licensed/commodore-128-39a65094.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Commodore-VIC-20-FL.jpg",
+    "local": "assets/images/licensed/commodore-vic-20-fl-6b4d3c7e.webp",
+    "width": 1200,
+    "height": 678,
+    "bytes": 55262,
+    "creator": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore-VIC-20-FL.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "19228179e00dddf97c6a30dbaf7c947e50287673144704448e0c11744d607a28",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/commodore/index.html",
+        "original": "../../../../assets/images/licensed/commodore-vic-20-fl-6b4d3c7e.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Commodore64.jpg",
+    "local": "assets/images/licensed/commodore64-024bb1ec.webp",
+    "width": 1200,
+    "height": 759,
+    "bytes": 82892,
+    "creator": "Bill Bertram",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore64.jpg",
+    "licence": "CC BY-SA 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "9435bc5f95ffa2ba308a957757d89fa36df6044e15ec55b33c382a8fe1cd7abe",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/commodore/index.html",
+        "original": "../../../../assets/images/licensed/commodore64-024bb1ec.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Desk with notebook pens and glasses.jpg",
+    "local": "assets/images/licensed/desk-with-notebook-pens-and-glasses-b8292c86.webp",
+    "width": 1280,
+    "height": 853,
+    "bytes": 54030,
+    "creator": "Shixart1985",
+    "source": "https://commons.wikimedia.org/wiki/File:Desk_with_notebook_pens_and_glasses.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "5769c09e29eb6194e245ecc450488c2bfdd1df6c3c6c76cdbf04257325768f38",
+    "uses": [
+      {
+        "page": "learning/log/index.html",
+        "original": "../../assets/images/licensed/desk-with-notebook-pens-and-glasses-b8292c86.webp",
+        "replacement_alt": null
+      },
+      {
+        "page": "learning/notebook/index.html",
+        "original": "../../assets/images/licensed/desk-with-notebook-pens-and-glasses-b8292c86.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Dover Castle, the keep.jpg",
+    "local": "assets/images/licensed/dover-castle-the-keep-7437fc50.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 418396,
+    "creator": "Michael Coppins",
+    "source": "https://commons.wikimedia.org/wiki/File:Dover_Castle,_the_keep.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "1bcc4ae8a55d1ef488d667a36f7eca67f5399bfc35be83140278f4dc7190da80",
+    "uses": [
+      {
+        "page": "explore/articles/why-history/index.html",
+        "original": "../../../assets/images/licensed/dover-castle-the-keep-7437fc50.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Dragon 32.jpg",
+    "local": "assets/images/licensed/dragon-32-b0217470.webp",
+    "width": 1200,
+    "height": 948,
+    "bytes": 72478,
+    "creator": "Liftarn , Editing by: Bill Bertram ( Pixel8 )",
+    "source": "https://commons.wikimedia.org/wiki/File:Dragon_32.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "7803752a7fa874d6daa4e4b0e1c558ae3b83e4f4b7e56b4e672be565228fbfa9",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/other-8-bit/index.html",
+        "original": "../../../../assets/images/licensed/dragon-32-b0217470.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Dragon 64.jpg",
+    "local": "assets/images/licensed/dragon-64-ef787855.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 106644,
+    "creator": "Beatrice Rescazzi",
+    "source": "https://commons.wikimedia.org/wiki/File:Dragon_64.jpg",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "724ae045bafab097f9aabdba6635bb4efe78dec6958b99860679700f7e108a42",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/other-8-bit/index.html",
+        "original": "../../../../assets/images/licensed/dragon-64-ef787855.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "IBM PC-5150.JPG",
+    "local": "assets/images/licensed/ibm-pc-5150-263e4faf.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 100686,
+    "creator": "Jordiferrer",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_PC-5150.JPG",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "eef799a2c2206928d8592f8f4352475e82cef5c36e7646c782994a807a9690fa",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/ibm-pc/index.html",
+        "original": "../../../../assets/images/licensed/ibm-pc-5150-263e4faf.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Ibm pc 5150.jpg",
+    "local": "assets/images/licensed/ibm-pc-5150-5316790f.webp",
+    "width": 1200,
+    "height": 1115,
+    "bytes": 98052,
+    "creator": "Ruben de Rijcke",
+    "source": "https://commons.wikimedia.org/wiki/File:Ibm_pc_5150.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "0aacc5fa13c3ae363e82d0a2adad6da14fec449be0d1124a82d62c673d4bf3c4",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/ibm-pc/index.html",
+        "original": "../../../../assets/images/licensed/ibm-pc-5150-5316790f.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "In-game-view-doom.png",
+    "local": "assets/images/licensed/in-game-view-doom-d4175125.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 66540,
+    "creator": "Freedoom community, Fredrik , user:Milasudril",
+    "source": "https://commons.wikimedia.org/wiki/File:In-game-view-doom.png",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "1a738db13605d3c68b66263d1c50c044dcb74ce310f93aac849f146bff2824d4",
+    "uses": [
+      {
+        "page": "technology/hardware/games-that-shaped-computing/index.html",
+        "original": "../../../assets/images/licensed/in-game-view-doom-d4175125.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "MSX Turbo R (1990).jpg",
+    "local": "assets/images/licensed/msx-turbo-r-1990-b2b9f29b.webp",
+    "width": 1200,
+    "height": 720,
+    "bytes": 116008,
+    "creator": "Tilemahos Efthimiadis",
+    "source": "https://commons.wikimedia.org/wiki/File:MSX_Turbo_R_(1990).jpg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "717cd58ec1b2363f72ea3417f5af9c78496f294a74dd967dff48b2641ceb87c2",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/msx/index.html",
+        "original": "../../../../assets/images/licensed/msx-turbo-r-1990-b2b9f29b.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "ManicMinerLoadingScreen.gif",
+    "local": "assets/images/licensed/manicminerloadingscreen-8e22414e.gif",
+    "width": 256,
+    "height": 192,
+    "bytes": 2422,
+    "creator": "Mathew Smith",
+    "source": "https://commons.wikimedia.org/wiki/File:ManicMinerLoadingScreen.gif",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Original animated GIF preserved",
+    "sha256": "9e7d20d6b9c6d1623e73fa78f63f42fe0913c785858c85f196911fa62ee2d471",
+    "uses": [
+      {
+        "page": "technology/hardware/games-that-shaped-computing/index.html",
+        "original": "../../../assets/images/licensed/manicminerloadingscreen-8e22414e.gif",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Oric1 01.jpg",
+    "local": "assets/images/licensed/oric1-01-4b00a8d7.webp",
+    "width": 1200,
+    "height": 738,
+    "bytes": 135404,
+    "creator": "Tiziano Garuti ( 1000Bit",
+    "source": "https://commons.wikimedia.org/wiki/File:Oric1_01.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "354de9f312d85332dd8ba08d69d4e4a6e4e84b3a563846aabce2fa170f58f8b1",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/other-8-bit/index.html",
+        "original": "../../../../assets/images/licensed/oric1-01-4b00a8d7.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "PC1640HD20.jpg",
+    "local": "assets/images/licensed/pc1640hd20-690e5f23.webp",
+    "width": 1200,
+    "height": 1546,
+    "bytes": 289360,
+    "creator": "Maurindaco",
+    "source": "https://commons.wikimedia.org/wiki/File:PC1640HD20.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "8458dfcc9877969c2997628a07fc11354697d9e95aae6d39909f9a59777a201c",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/amstrad-pc/index.html",
+        "original": "../../../../assets/images/licensed/pc1640hd20-690e5f23.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Philips VG 8020 MSX computer (RetroMadrid 2017).jpg",
+    "local": "assets/images/licensed/philips-vg-8020-msx-computer-retromadrid-2017-49673fb8.webp",
+    "width": 1200,
+    "height": 627,
+    "bytes": 115326,
+    "creator": "AUIC Oficial",
+    "source": "https://commons.wikimedia.org/wiki/File:Philips_VG_8020_MSX_computer_(RetroMadrid_2017).jpg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "c4d15071fb686c0955da7e3c0e8393c355c6fefd63c990e23fa5b11903f5dcd3",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/msx/index.html",
+        "original": "../../../../assets/images/licensed/philips-vg-8020-msx-computer-retromadrid-2017-49673fb8.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Philips VG8235 Computer.png",
+    "local": "assets/images/licensed/philips-vg8235-computer-7935dcee.webp",
+    "width": 1200,
+    "height": 614,
+    "bytes": 70212,
+    "creator": "Clint Basinger",
+    "source": "https://commons.wikimedia.org/wiki/File:Philips_VG8235_Computer.png",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "e63d376b635f8f5c66273637d4c126a88b8593f59c353c45837ba2e98326094a",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/msx/index.html",
+        "original": "../../../../assets/images/licensed/philips-vg8235-computer-7935dcee.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Sinclair ZX Spectrum +2 (RetroMadrid 2018).jpg",
+    "local": "assets/images/licensed/sinclair-zx-spectrum-2-retromadrid-2018-dbc95e56.webp",
+    "width": 1200,
+    "height": 656,
+    "bytes": 59918,
+    "creator": "AUIC Oficial",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinclair_ZX_Spectrum_%2B2_(RetroMadrid_2018).jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "360bc8c865fb3b19d6ddcfe28c0903dd15070e17d51b4abd1935fe3fa4c222fd",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/sinclair/index.html",
+        "original": "../../../../assets/images/licensed/sinclair-zx-spectrum-2-retromadrid-2018-dbc95e56.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Sinclair ZX Spectrum +3 (AUIC).jpg",
+    "local": "assets/images/licensed/sinclair-zx-spectrum-3-auic-e9220d09.webp",
+    "width": 1200,
+    "height": 654,
+    "bytes": 44656,
+    "creator": "AUIC Oficial - (c) Fernando Sáenz - Public Domain Work",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinclair_ZX_Spectrum_%2B3_(AUIC).jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "4276a4367b2dfecd6e449efeb18e350a60bbb5388091e36253ad264406c876f9",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/sinclair/index.html",
+        "original": "../../../../assets/images/licensed/sinclair-zx-spectrum-3-auic-e9220d09.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Sinclair ZX Spectrum 128 (AUIC).jpg",
+    "local": "assets/images/licensed/sinclair-zx-spectrum-128-auic-511bec66.webp",
+    "width": 1200,
+    "height": 674,
+    "bytes": 84964,
+    "creator": "AUIC Oficial - (c) Fernando Sáenz - Public Domain Work",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinclair_ZX_Spectrum_128_(AUIC).jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "9ba99a7336c983eaa5043874a936e3fad8d451313c453e8ef328a024f401c203",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/sinclair/index.html",
+        "original": "../../../../assets/images/licensed/sinclair-zx-spectrum-128-auic-511bec66.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Sinclair ZX Spectrum+ (AUIC).jpg",
+    "local": "assets/images/licensed/sinclair-zx-spectrum-auic-d9b2b45e.webp",
+    "width": 1200,
+    "height": 639,
+    "bytes": 48488,
+    "creator": "AUIC Oficial - (c) Fernando Sáenz - Public Domain Work",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinclair_ZX_Spectrum%2B_(AUIC).jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "c8bbbc8f0b8a5f1d89c31939e35b10e87a67517d1c2a262d8b7eeac07924b240",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/sinclair/index.html",
+        "original": "../../../../assets/images/licensed/sinclair-zx-spectrum-auic-d9b2b45e.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Sinclair ZX80 (1980) - Computer History Museum.jpg",
+    "local": "assets/images/licensed/sinclair-zx80-1980-computer-history-museum-3bb7cc65.webp",
+    "width": 1200,
+    "height": 800,
+    "bytes": 52230,
+    "creator": "Michael Hicks from Saint Paul, MN, USA",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinclair_ZX80_(1980)_-_Computer_History_Museum.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "6b180579304eb81744e771b670a924a821a61bc2b7fc9293ebf92592b824f772",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/sinclair/index.html",
+        "original": "../../../../assets/images/licensed/sinclair-zx80-1980-computer-history-museum-3bb7cc65.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Sinclair ZX81 (RetroMadrid 2018).jpg",
+    "local": "assets/images/licensed/sinclair-zx81-retromadrid-2018-e307fc15.webp",
+    "width": 1200,
+    "height": 800,
+    "bytes": 71686,
+    "creator": "AUIC Oficial",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinclair_ZX81_(RetroMadrid_2018).jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "af5ff4c29606dbe70db18ab6b587de03a0c6e93c6cfc740e38ce005c2d403fea",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/sinclair/index.html",
+        "original": "../../../../assets/images/licensed/sinclair-zx81-retromadrid-2018-e307fc15.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Tintagel in north Cornwall - aerial image (29868958812).jpg",
+    "local": "assets/images/licensed/tintagel-in-north-cornwall-aerial-image-29868958812-f651c418.webp",
+    "width": 1280,
+    "height": 848,
+    "bytes": 484046,
+    "creator": "John Fielding from Norwich, UK",
+    "source": "https://commons.wikimedia.org/wiki/File:Tintagel_in_north_Cornwall_-_aerial_image_(29868958812).jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "ea0720ff1b543d3dcb6f01f38b593471c49e862e59995c1c154da339aefbec8b",
+    "uses": [
+      {
+        "page": "explore/articles/why-history/index.html",
+        "original": "../../../assets/images/licensed/tintagel-in-north-cornwall-aerial-image-29868958812-f651c418.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "ZXSpectrum48k.jpg",
+    "local": "assets/images/licensed/zxspectrum48k-110294dc.webp",
+    "width": 1200,
+    "height": 882,
+    "bytes": 88134,
+    "creator": "Bill Bertram",
+    "source": "https://commons.wikimedia.org/wiki/File:ZXSpectrum48k.jpg",
+    "licence": "CC BY-SA 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "sha256": "58f72cf762ddae374710a75c55b79ad9e9a92660572d23cb5b3105f47cd8f709",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/sinclair/index.html",
+        "original": "../../../../assets/images/licensed/zxspectrum48k-110294dc.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Atari 520 ST (54863064505).jpg",
+    "creator": "Thomas Vogt from Paderborn, Deutschland",
+    "source": "https://commons.wikimedia.org/wiki/File:Atari_520_ST_(54863064505).jpg",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "local": "assets/images/licensed/atari-520-st-54863064505-5b675c00.webp",
+    "width": 1200,
+    "height": 904,
+    "bytes": 162312,
+    "sha256": "3411c758e0e0cd937da21c40c3084748f1bd6b08a855d10a7bd318d1716ae4c8",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/atari-st/index.html",
+        "original": "../../../../assets/images/licensed/atari-520-st-54863064505-5b675c00.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Commodore 2001 Series-IMG 0448b.jpg",
+    "creator": "Photograph by Rama , Wikimedia Commons, Cc-by-sa-2.0-fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore_2001_Series-IMG_0448b.jpg",
+    "licence": "CC BY-SA 2.0 fr",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+    "local": "assets/images/licensed/commodore-2001-series-img-0448b-3a70a1cd.webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 53958,
+    "sha256": "3756135e0774bdef0dca86114f05000e8f7e182c3efa311c155e1f7f52d09203",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/commodore/index.html",
+        "original": "../../../../assets/images/licensed/commodore-2001-series-img-0448b-3a70a1cd.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "IBM PC 5150 (1).jpg",
+    "creator": "edwardhblake",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_PC_5150_(1).jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "local": "assets/images/licensed/ibm-pc-5150-1-f7e56626.webp",
+    "width": 1200,
+    "height": 861,
+    "bytes": 105708,
+    "sha256": "d99364d2a948aaabf8b88721f2d850bcb0313c23d2a371ee687d49d6c321c982",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/ibm-pc/index.html",
+        "original": "../../../../assets/images/licensed/ibm-pc-5150-1-f7e56626.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Oric Atmos (CNAM-IMG 0579).jpg",
+    "creator": "Rama",
+    "source": "https://commons.wikimedia.org/wiki/File:Oric_Atmos_(CNAM-IMG_0579).jpg",
+    "licence": "CC BY-SA 3.0 fr",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+    "local": "assets/images/licensed/oric-atmos-cnam-img-0579-fb6ad3a7.webp",
+    "width": 1200,
+    "height": 751,
+    "bytes": 105720,
+    "sha256": "e0bee3b408b9ddbe228a7d244ef6c01f110d8bc69a4d0b93cfce209c371195bb",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/computers/other-8-bit/index.html",
+        "original": "../../../../assets/images/licensed/oric-atmos-cnam-img-0579-fb6ad3a7.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Commodore-64-Computer-BL.jpg",
+    "creator": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-BL.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "local": "assets/images/licensed/commodore-64-computer-bl-c639dd3c.webp",
+    "width": 1200,
+    "height": 678,
+    "bytes": 54640,
+    "sha256": "347bc174e814eb3d261bc2218e789edfa876375b3c90adff7c5353bf2fcc853b",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/index.html",
+        "original": "../../assets/images/licensed/commodore-64-computer-bl-c639dd3c.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Sinclair ZX spectrum, personal computer, 1982.jpg",
+    "creator": "Sailko",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinclair_ZX_spectrum,_personal_computer,_1982.jpg",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "local": "assets/images/licensed/sinclair-zx-spectrum-personal-computer-1982-198dc68e.webp",
+    "width": 1200,
+    "height": 624,
+    "bytes": 78420,
+    "sha256": "52f0960b2b1616482a2b6420e1cf8b9ae88ecc8faa317083ca5e1abb5f4eba7a",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/index.html",
+        "original": "../../assets/images/licensed/sinclair-zx-spectrum-personal-computer-1982-198dc68e.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Commodore AMIGA A-500.jpg",
+    "creator": "Sintegrity",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore_AMIGA_A-500.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/commodore-amiga-a-500-e61fb5a9.webp",
+    "width": 1200,
+    "height": 804,
+    "bytes": 84428,
+    "sha256": "dc5cd9626973e9484584c2f5cfbf873e5571286b3ee154ff60d807e81198ed84",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/index.html",
+        "original": "../../assets/images/licensed/commodore-amiga-a-500-e61fb5a9.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Acorn Archimedes A3000 Computer Main Unit.jpg",
+    "creator": "Binarysequence",
+    "source": "https://commons.wikimedia.org/wiki/File:Acorn_Archimedes_A3000_Computer_Main_Unit.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "local": "assets/images/licensed/acorn-archimedes-a3000-computer-main-unit-da6e2940.webp",
+    "width": 1200,
+    "height": 625,
+    "bytes": 100322,
+    "sha256": "d6f928450029253362eb7e92c23a31b92cbc9370746a58b2c847b5daf534a1ef",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/index.html",
+        "original": "../../assets/images/licensed/acorn-archimedes-a3000-computer-main-unit-da6e2940.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Classic desktop computer.jpg",
+    "creator": "Microrao",
+    "source": "https://commons.wikimedia.org/wiki/File:Classic_desktop_computer.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/classic-desktop-computer-bb035e72.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 100272,
+    "sha256": "0ec3acb2713b8cde0cd1dad1f2886554c213b85550eb60901019de8f16bcd515",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/index.html",
+        "original": "../../assets/images/licensed/classic-desktop-computer-bb035e72.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Early 90s Hard Disk Drive.jpg",
+    "creator": "CodeMaximus XT",
+    "source": "https://commons.wikimedia.org/wiki/File:Early_90s_Hard_Disk_Drive.jpg",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "local": "assets/images/licensed/early-90s-hard-disk-drive-2fdb718b.webp",
+    "width": 1200,
+    "height": 2134,
+    "bytes": 548006,
+    "sha256": "f25eef0886718a034a2b76e0fe5aafea1c789a39dee79295b8aa4532df715f90",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/index.html",
+        "original": "../../assets/images/licensed/early-90s-hard-disk-drive-2fdb718b.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Forty years of Removable Storage.jpg",
+    "creator": "avaragado from Cambridge",
+    "source": "https://commons.wikimedia.org/wiki/File:Forty_years_of_Removable_Storage.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "local": "assets/images/licensed/forty-years-of-removable-storage-46da330f.webp",
+    "width": 1200,
+    "height": 800,
+    "bytes": 136668,
+    "sha256": "360bc6a997cd159b715fc540a289831c9250a17542df9169e187a60723a64a66",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/index.html",
+        "original": "../../assets/images/licensed/forty-years-of-removable-storage-46da330f.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Raspberry Pi 5.jpg",
+    "creator": "SimonWaldherr",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5.jpg",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "local": "assets/images/licensed/raspberry-pi-5-9381b701.webp",
+    "width": 1200,
+    "height": 887,
+    "bytes": 211134,
+    "sha256": "66fc84e33ea830cf502a2893871c63de0b02de387eaec99807f9776197fa8ca2",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "technology/hardware/index.html",
+        "original": "../../assets/images/licensed/raspberry-pi-5-9381b701.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "George Gabriel.jpeg",
+    "creator": "F.J. Jasinski from Rocklin, Calif, United States",
+    "source": "https://commons.wikimedia.org/wiki/File:George_Gabriel.jpeg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "local": "assets/images/licensed/george-gabriel-81d6f17d.webp",
+    "width": 1280,
+    "height": 853,
+    "bytes": 95446,
+    "sha256": "a9a5f41364fd3afc83bb702071ce8a613c798d8125001990b94d69adafa54171",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/articles/bass-line/index.html",
+        "original": "../../../assets/images/licensed/george-gabriel-81d6f17d.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Bass guitar player on stage.jpg",
+    "creator": "PiRGoif",
+    "source": "https://commons.wikimedia.org/wiki/File:Bass_guitar_player_on_stage.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/bass-guitar-player-on-stage-46502786.webp",
+    "width": 1280,
+    "height": 853,
+    "bytes": 92248,
+    "sha256": "7ed92b83404f3504348b5d34d5d659f72ed6f7af669e88795aaca652bbb452d4",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/articles/bass-line/index.html",
+        "original": "../../../assets/images/licensed/bass-guitar-player-on-stage-46502786.webp",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "../../assets/images/licensed/bass-guitar-player-on-stage-46502786.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Kay Electric Bass Guitar.jpg",
+    "creator": "Melissa Ursula Dawn Goldsmith",
+    "source": "https://commons.wikimedia.org/wiki/File:Kay_Electric_Bass_Guitar.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/kay-electric-bass-guitar-d780a742.webp",
+    "width": 1280,
+    "height": 1920,
+    "bytes": 278022,
+    "sha256": "f2236e31f61c245b38c82f7ae4c2eb0961bdf68b243d44786759529d5432f038",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/articles/bass-tone/index.html",
+        "original": "../../../assets/images/licensed/kay-electric-bass-guitar-d780a742.webp",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/articles/bass-tone/index.html",
+        "original": "../../../assets/images/licensed/kay-electric-bass-guitar-d780a742.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Bass rig with Behringer amp and three Boss pedals.jpg",
+    "creator": "Alex Harden from Harrisburg, PA, USA",
+    "source": "https://commons.wikimedia.org/wiki/File:Bass_rig_with_Behringer_amp_and_three_Boss_pedals.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "local": "assets/images/licensed/bass-rig-with-behringer-amp-and-three-boss-pedals-216634fd.webp",
+    "width": 1200,
+    "height": 1600,
+    "bytes": 251172,
+    "sha256": "cc4dc20515130cd12d5eb2bb2d868c4e91a046873e6ee32ab8794cb88d916f76",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/articles/bass-tone/index.html",
+        "original": "../../../assets/images/licensed/bass-rig-with-behringer-amp-and-three-boss-pedals-216634fd.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Portmeirion central piazza.jpg",
+    "creator": "Tanith17",
+    "source": "https://commons.wikimedia.org/wiki/File:Portmeirion_central_piazza.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/portmeirion-central-piazza-1c3259cd.webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 319226,
+    "sha256": "6710120c202ab4fccb76bde9f2ff4a1410a3b3f8c404de6b08ca21075353377e",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/articles/random-places/index.html",
+        "original": "../../../assets/images/licensed/portmeirion-central-piazza-1c3259cd.webp",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/articles/random-places/index.html",
+        "original": "../../../assets/images/licensed/portmeirion-central-piazza-1c3259cd.webp",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/places/index.html",
+        "original": "../../assets/images/licensed/portmeirion-central-piazza-1c3259cd.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Eastgate clock, Chester, Cheshire, England.jpg",
+    "creator": "Rosser1954",
+    "source": "https://commons.wikimedia.org/wiki/File:Eastgate_clock,_Chester,_Cheshire,_England.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/eastgate-clock-chester-cheshire-england-f70777cc.webp",
+    "width": 1280,
+    "height": 974,
+    "bytes": 285622,
+    "sha256": "c68c8ad3e0211cc676c5030235a969aa5e8476a9a6e367b5f861694569d8dd83",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/articles/random-places/index.html",
+        "original": "../../../assets/images/licensed/eastgate-clock-chester-cheshire-england-f70777cc.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Smeaton's Tower Plymouth Hoe - geograph.org.uk - 2937004.jpg",
+    "creator": "Smeaton's Tower Plymouth Hoe by Roy Hughes",
+    "source": "https://commons.wikimedia.org/wiki/File:Smeaton%27s_Tower_Plymouth_Hoe_-_geograph.org.uk_-_2937004.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "local": "assets/images/licensed/smeaton-s-tower-plymouth-hoe-geograph-org-uk-2937004-0c6aab8b.webp",
+    "width": 496,
+    "height": 640,
+    "bytes": 22538,
+    "sha256": "268978fd8620f0aec5955e9a08176ae22239f97a9f544d6c37b0f1e6a961fb7c",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/articles/random-places/index.html",
+        "original": "../../../assets/images/licensed/smeaton-s-tower-plymouth-hoe-geograph-org-uk-2937004-0c6aab8b.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Crazy Golf, sea front, Hastings - geograph.org.uk - 1051057.jpg",
+    "creator": "Nigel Chadwick",
+    "source": "https://commons.wikimedia.org/wiki/File:Crazy_Golf,_sea_front,_Hastings_-_geograph.org.uk_-_1051057.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "local": "assets/images/licensed/crazy-golf-sea-front-hastings-geograph-org-uk-1051057-26af2085.webp",
+    "width": 640,
+    "height": 430,
+    "bytes": 65324,
+    "sha256": "6627068e10ee85dee3d17e304fb4f8eb38c7e592d54db2e27cb12662a68b7f01",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/articles/crazy-golf/index.html",
+        "original": "https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg",
+        "replacement_alt": "Archival photograph of crazy golf on Hastings seafront"
+      },
+      {
+        "page": "explore/articles/crazy-golf/index.html",
+        "original": "https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg",
+        "replacement_alt": "Archival photograph of crazy golf on Hastings seafront"
+      },
+      {
+        "page": "explore/places/index.html",
+        "original": "https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg",
+        "replacement_alt": "Archival photograph of crazy golf on Hastings seafront"
+      }
+    ]
+  },
+  {
+    "file": "Library books (3553821419).jpg",
+    "creator": "CCAC North Library",
+    "source": "https://commons.wikimedia.org/wiki/File:Library_books_(3553821419).jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "local": "assets/images/licensed/library-books-3553821419-d623198e.webp",
+    "width": 1280,
+    "height": 851,
+    "bytes": 70476,
+    "sha256": "8ed13541bf5e2cc30e3cc7aa8b0d282a6141a2d758c96e08183469a2aa197042",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/film-books/index.html",
+        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Bookshelves in a library"
+      },
+      {
+        "page": "explore/index.html",
+        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85",
+        "replacement_alt": "Bookshelves in a library"
+      },
+      {
+        "page": "learning/index.html",
+        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85",
+        "replacement_alt": "Bookshelves in a library"
+      },
+      {
+        "page": "learning/reference/index.html",
+        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Bookshelves in a library"
+      }
+    ]
+  },
+  {
+    "file": "Small Bedroom Studio (31906778417).jpg",
+    "creator": "Dejan Krsmanovic",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_Bedroom_Studio_(31906778417).jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "local": "assets/images/licensed/small-bedroom-studio-31906778417-47bda6e4.webp",
+    "width": 1280,
+    "height": 1946,
+    "bytes": 301634,
+    "sha256": "f0acdbc25d8b07abf86948fb5a55f137a270002435fa73421c2761830ddbbd62",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/index.html",
+        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1000&q=85",
+        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+      },
+      {
+        "page": "learning/index.html",
+        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=85",
+        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+      },
+      {
+        "page": "learning/music/index.html",
+        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+      }
+    ]
+  },
+  {
+    "file": "Computer workstation while out of use.jpg",
+    "creator": "Fredericknoronha",
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_workstation_while_out_of_use.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/computer-workstation-while-out-of-use-7afb3f34.webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 165494,
+    "sha256": "d6385cdfd8efd7877a9ebbe9e1d241ce2920a51a645bed3046b90f1572f8b9a5",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "learning/computing-studies/index.html",
+        "original": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Computer workstation"
+      }
+    ]
+  },
+  {
+    "file": "Laptop Programmcode.jpg",
+    "creator": "Negative Space",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "local": "assets/images/licensed/laptop-programmcode-da47e65a.webp",
+    "width": 1280,
+    "height": 853,
+    "bytes": 68672,
+    "sha256": "3ba380b26f4f23010f92bf6bd5c820ccb0bb2caa0364b1600b05740b31a54938",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "learning/index.html",
+        "original": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85",
+        "replacement_alt": "Laptop displaying programming code"
+      }
+    ]
+  },
+  {
+    "file": "Macro circuit board.JPG",
+    "creator": "Ingo Dierking",
+    "source": "https://commons.wikimedia.org/wiki/File:Macro_circuit_board.JPG",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/macro-circuit-board-89c5f522.webp",
+    "width": 1280,
+    "height": 853,
+    "bytes": 102000,
+    "sha256": "0b55a5ee6e2470a73a48674bf072a28acee50ba4624fe4c91b4d7ea54ca06c39",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "learning/index.html",
+        "original": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+        "replacement_alt": "Close-up of a circuit board with electronic components"
+      }
+    ]
+  }
+]

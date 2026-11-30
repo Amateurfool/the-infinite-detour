@@ -1,0 +1,53 @@
+name: Editorial image migration
+on:
+  push:
+    branches: [maintenance/image-reliability-v1-1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/maintenance/image-reliability-v1-1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire and attribute reusable editorial images
+        run: |
+          pip install requests pillow playwright
+          python scripts/localise_editorial_images.py
+      - name: Static reference validation
+        run: python scripts/audit_site.py --strict
+      - name: Verify local images in both hosting path layouts
+        run: |
+          python -m playwright install --with-deps chromium
+          mkdir -p /tmp/tid-images-preview
+          ln -s "$PWD" /tmp/tid-images-preview/the-infinite-detour
+          python -m http.server 8000 --bind 127.0.0.1 --directory /tmp/tid-images-preview >/tmp/tid-images-prefix.log 2>&1 &
+          mkdir -p /tmp/tid-images-root
+          cp -R about adhd assets create explore faith learning technology journal index.html 404.html favicon.svg /tmp/tid-images-root/
+          find /tmp/tid-images-root -type f -name '*.html' -exec sed -i 's|/the-infinite-detour/|/|g' {} +
+          python -m http.server 8001 --bind 127.0.0.1 --directory /tmp/tid-images-root >/tmp/tid-images-root.log 2>&1 &
+          sleep 2
+          python scripts/verify_local_images.py
+          python scripts/browser_audit.py --strict
+      - name: Commit verified images to review branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images/licensed docs/IMAGE-REGISTER.md docs/image-register-data.json technology explore learning
+          if ! git diff --cached --quiet; then
+            git commit -m "Localise verified editorial images and record source licences"
+            git push origin HEAD:refs/heads/maintenance/image-reliability-v1-1
+          fi
+      - name: Save image migration and verification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-reliability-review
+          path: qa-output/
