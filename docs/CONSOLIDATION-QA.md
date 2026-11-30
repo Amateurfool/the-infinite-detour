@@ -19,3 +19,9 @@ Run `python scripts/audit_site.py` for the local reference inventory. `scripts/b
 
 ## Functional smoke checks
 The workflow also exercises shared mobile-menu controls, theme persistence, legacy redirects, the Wildernet chapter selector, bookmarks and font-size controls, and launches all standalone browser games without playing them. Results are reported separately in interaction-audit.json. A launch check is not a full gameplay test. Third-party image failures require independent source review; no image licences or replacement artworks have been assumed.
+
+## Second full QA result (run 46484567844)
+- Static: 249 HTML files, zero issues; one intentionally empty asset placeholder.
+- Browser: 934 checks, 124 screenshots, zero reported layout/navigation/local asset issues (previously 60 overflow and 8 404 exceptions). 200 external-image failure observations across 47 distinct URLs; transient availability varies between runs.
+- Functional: 56 of 61 checks passed. The reader bookmark failed. Four standalone games reported launch errors: cartographers_procedural_exploration_engine.html (Unexpected token ')'), cartographers_ship_management.html (Unexpected identifier 'buyFuel'), magnificently_inconvenient_rpg.html (Invalid or unexpected token), orbital_dead_station.html (nav(...).join is not a function). No game source was changed. These are a separate functional repair backlog requiring approval; launch checks are not gameplay tests.
+- Reader correction: align explicit chapter jumps with measured sticky control height and remove intermediate smooth-scroll bookmark updates; preserve all manuscript bytes before the reader script. Retest required.
