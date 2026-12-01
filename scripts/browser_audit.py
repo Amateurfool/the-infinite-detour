@@ -52,7 +52,8 @@ with sync_playwright() as p:
                     if nav.count():
                         labels=nav.locator("a").all_text_contents()
                         if [x.strip() for x in labels]!=NAV:issue(path,theme,width,f"Unexpected {sel} labels/order")
-                        expected_active=0 if path=="404.html" else 1
+                        # Copyright is a footer-only destination, outside the main menu.
+                        expected_active=0 if path in ("404.html","copyright/") else 1
                         if nav.locator("a.active").count()!=expected_active:issue(path,theme,width,f"Expected {expected_active} active {sel} links")
                 if page.locator(".menu-toggle").count() and width<=1100:
                     if not page.locator(".menu-toggle").is_visible():issue(path,theme,width,"Mobile menu toggle not visible")

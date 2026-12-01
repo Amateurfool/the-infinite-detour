@@ -30,7 +30,7 @@ jobs:
           ln -s "$PWD" /tmp/tid-images-preview/the-infinite-detour
           python -m http.server 8000 --bind 127.0.0.1 --directory /tmp/tid-images-preview >/tmp/tid-images-prefix.log 2>&1 &
           mkdir -p /tmp/tid-images-root
-          cp -R about adhd assets create explore faith learning technology journal index.html 404.html favicon.svg /tmp/tid-images-root/
+          cp -R about adhd assets copyright create explore faith learning technology journal index.html 404.html favicon.svg /tmp/tid-images-root/
           find /tmp/tid-images-root -type f -name '*.html' -exec sed -i 's|/the-infinite-detour/|/|g' {} +
           python -m http.server 8001 --bind 127.0.0.1 --directory /tmp/tid-images-root >/tmp/tid-images-root.log 2>&1 &
           sleep 2
