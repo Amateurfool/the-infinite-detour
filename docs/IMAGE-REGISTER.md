@@ -314,6 +314,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 49d2cba2f80ecfa1cd9dddc926f478dc2e30d1475251ab1c4d3796d5cdb5c81c
 - Used on: technology/hardware/computers/acorn/index.html
 
+### Bon Jovi O2 Arena Circle Tour.JPG
+
+- Local: assets/images/licensed/bon-jovi-o2-arena-circle-tour-8238cd20.webp (1920 × 1440, 330988 bytes)
+- Creator: Miyagawa
+- Source: https://commons.wikimedia.org/wiki/File:Bon_Jovi_O2_Arena_Circle_Tour.JPG
+- Licence: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: b25474e30125c5d07809ee1173b9a3109aec462dd5ebbdd1f119be4b1b9613de
+- Used on: explore/music/artists/bon-jovi/index.html, explore/music/index.html
+
 ### Bon Jovi live.jpg
 
 - Local: assets/images/licensed/bon-jovi-live-79052cc2.webp (1280 × 485, 60672 bytes)
@@ -322,7 +332,7 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Licence: [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: 76a028a870ac8432fe235b8546f0431cea6aa963024eecf64ff6e70933da655e
-- Used on: explore/music/artists/bon-jovi/index.html, explore/music/index.html
+- Used on: 
 
 ### Bruceandsteve.jpg
 
@@ -452,6 +462,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: f8da8f9095028e24b8a4881f034c5206a93450ee741511e5ad67bc62d874d89c
+- Used on: 
+
+### Def Leppard Sweden Rock 2008.jpg
+
+- Local: assets/images/licensed/def-leppard-sweden-rock-2008-0402c5ef.webp (1920 × 1032, 255188 bytes)
+- Creator: Äppelmos
+- Source: https://commons.wikimedia.org/wiki/File:Def_Leppard_Sweden_Rock_2008.jpg
+- Licence: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: f15cea4456409f163540488d065599c9b9808717e1af719bccc2153bffefcc44
 - Used on: explore/music/artists/def-leppard/index.html, explore/music/index.html
 
 ### Desk with notebook pens and glasses.jpg
@@ -662,6 +682,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Licence: [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: fa2396e8947eacc43bc35eff38b02ca9eeb21557b362230b552e0b3b4b01407f
+- Used on: 
+
+### Metallica Live at The O2, London, England, 22 October 2017.jpg
+
+- Local: assets/images/licensed/metallica-live-at-the-o2-london-england-22-october-2017-1a0cdea6.webp (1920 × 1440, 224734 bytes)
+- Creator: Kreepin Deth
+- Source: https://commons.wikimedia.org/wiki/File:Metallica_Live_at_The_O2,_London,_England,_22_October_2017.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: d8400cdbe51504d911e205bf2ec03fe7df1f3d7ebada2d13023b6af6c43a1d88
 - Used on: explore/music/artists/metallica/index.html, explore/music/index.html
 
 ### Oric Atmos (CNAM-IMG 0579).jpg
