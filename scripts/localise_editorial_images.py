@@ -42,7 +42,7 @@ def candidate(page,url):
             name=unquote(parts[-2] if "/thumb/" in u.path else parts[-1]).replace("_"," ")
     # Artist photo refresh: only explicitly reviewed artist files on music pages.
     if page == "explore/music/index.html" or page.startswith("explore/music/artists/"):
-        if name in ["QueenPerforming1977.jpg","Magnum Holmfirth 2018.jpg","Bruceandsteve.jpg","Metallica Damaged Justice Tour.jpg","PinkFloyd1973.jpg","Status Quo1978.jpg","Dire straits 22101985 23 800.jpg","Def Leppard 2018.jpg","Bon Jovi live.jpg","Def Leppard Sweden Rock 2008.jpg","Bon Jovi, Cardiff City Stadium 2013 - panoramio.jpg","Metallica Live at The O2, London, England, 22 October 2017.jpg"]:return name,None
+        if name in ["QueenPerforming1977.jpg","Magnum Holmfirth 2018.jpg","Bruceandsteve.jpg","Metallica Damaged Justice Tour.jpg","PinkFloyd1973.jpg","Status Quo1978.jpg","Dire straits 22101985 23 800.jpg","Def Leppard 2018.jpg","Bon Jovi live.jpg","Def Leppard Sweden Rock 2008.jpg","Bon Jovi O2 Arena Circle Tour.JPG","Metallica Live at The O2, London, England, 22 October 2017.jpg"]:return name,None
     return None,None
     if page.startswith("technology/hardware/computers/"):
         if name=="Atari-520ST.jpg":return "Atari 520 ST (54863064505).jpg","Atari 520 ST computer"
