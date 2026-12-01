@@ -1651,18 +1651,7 @@
     "bytes": 60672,
     "sha256": "76a028a870ac8432fe235b8546f0431cea6aa963024eecf64ff6e70933da655e",
     "modifications": "Resized if needed and converted to WebP; no crop",
-    "uses": [
-      {
-        "page": "explore/music/artists/bon-jovi/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bon_Jovi_live.jpg",
-        "replacement_alt": null
-      },
-      {
-        "page": "explore/music/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bon_Jovi_live.jpg",
-        "replacement_alt": null
-      }
-    ]
+    "uses": []
   },
   {
     "file": "Def Leppard 2018.jpg",
@@ -1676,18 +1665,7 @@
     "bytes": 103118,
     "sha256": "f8da8f9095028e24b8a4881f034c5206a93450ee741511e5ad67bc62d874d89c",
     "modifications": "Resized if needed and converted to WebP; no crop",
-    "uses": [
-      {
-        "page": "explore/music/artists/def-leppard/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Def_Leppard_2018.jpg",
-        "replacement_alt": null
-      },
-      {
-        "page": "explore/music/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Def_Leppard_2018.jpg",
-        "replacement_alt": null
-      }
-    ]
+    "uses": []
   },
   {
     "file": "Dire straits 22101985 23 800.jpg",
@@ -1704,12 +1682,12 @@
     "uses": [
       {
         "page": "explore/music/artists/dire-straits/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Dire_straits_22101985_23_800.jpg",
+        "original": "../../../../assets/images/licensed/dire-straits-22101985-23-800-3e67e7e4.webp",
         "replacement_alt": null
       },
       {
         "page": "explore/music/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Dire_straits_22101985_23_800.jpg",
+        "original": "../../assets/images/licensed/dire-straits-22101985-23-800-3e67e7e4.webp",
         "replacement_alt": null
       }
     ]
@@ -1729,12 +1707,12 @@
     "uses": [
       {
         "page": "explore/music/artists/iron-maiden/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bruceandsteve.jpg",
+        "original": "../../../../assets/images/licensed/bruceandsteve-69940214.webp",
         "replacement_alt": null
       },
       {
         "page": "explore/music/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bruceandsteve.jpg",
+        "original": "../../assets/images/licensed/bruceandsteve-69940214.webp",
         "replacement_alt": null
       }
     ]
@@ -1754,12 +1732,12 @@
     "uses": [
       {
         "page": "explore/music/artists/magnum/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Magnum_Holmfirth_2018.jpg",
+        "original": "../../../../assets/images/licensed/magnum-holmfirth-2018-ef95b870.webp",
         "replacement_alt": null
       },
       {
         "page": "explore/music/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Magnum_Holmfirth_2018.jpg",
+        "original": "../../assets/images/licensed/magnum-holmfirth-2018-ef95b870.webp",
         "replacement_alt": null
       }
     ]
@@ -1776,18 +1754,7 @@
     "bytes": 19832,
     "sha256": "fa2396e8947eacc43bc35eff38b02ca9eeb21557b362230b552e0b3b4b01407f",
     "modifications": "Resized if needed and converted to WebP; no crop",
-    "uses": [
-      {
-        "page": "explore/music/artists/metallica/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Metallica_Damaged_Justice_Tour.jpg",
-        "replacement_alt": null
-      },
-      {
-        "page": "explore/music/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Metallica_Damaged_Justice_Tour.jpg",
-        "replacement_alt": null
-      }
-    ]
+    "uses": []
   },
   {
     "file": "PinkFloyd1973.jpg",
@@ -1804,12 +1771,12 @@
     "uses": [
       {
         "page": "explore/music/artists/pink-floyd/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/PinkFloyd1973.jpg",
+        "original": "../../../../assets/images/licensed/pinkfloyd1973-dc1e476f.webp",
         "replacement_alt": null
       },
       {
         "page": "explore/music/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/PinkFloyd1973.jpg",
+        "original": "../../assets/images/licensed/pinkfloyd1973-dc1e476f.webp",
         "replacement_alt": null
       }
     ]
@@ -1829,12 +1796,12 @@
     "uses": [
       {
         "page": "explore/music/artists/queen/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/QueenPerforming1977.jpg",
+        "original": "../../../../assets/images/licensed/queenperforming1977-d039945c.webp",
         "replacement_alt": null
       },
       {
         "page": "explore/music/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/QueenPerforming1977.jpg",
+        "original": "../../assets/images/licensed/queenperforming1977-d039945c.webp",
         "replacement_alt": null
       }
     ]
@@ -1854,12 +1821,87 @@
     "uses": [
       {
         "page": "explore/music/artists/status-quo/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Status_Quo1978.jpg",
+        "original": "../../../../assets/images/licensed/status-quo1978-7044594d.webp",
         "replacement_alt": null
       },
       {
         "page": "explore/music/index.html",
-        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Status_Quo1978.jpg",
+        "original": "../../assets/images/licensed/status-quo1978-7044594d.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Bon Jovi O2 Arena Circle Tour.JPG",
+    "creator": "Miyagawa",
+    "source": "https://commons.wikimedia.org/wiki/File:Bon_Jovi_O2_Arena_Circle_Tour.JPG",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "local": "assets/images/licensed/bon-jovi-o2-arena-circle-tour-8238cd20.webp",
+    "width": 1920,
+    "height": 1440,
+    "bytes": 330988,
+    "sha256": "b25474e30125c5d07809ee1173b9a3109aec462dd5ebbdd1f119be4b1b9613de",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/bon-jovi/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bon_Jovi_O2_Arena_Circle_Tour.JPG",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bon_Jovi_O2_Arena_Circle_Tour.JPG",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Def Leppard Sweden Rock 2008.jpg",
+    "creator": "Äppelmos",
+    "source": "https://commons.wikimedia.org/wiki/File:Def_Leppard_Sweden_Rock_2008.jpg",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "local": "assets/images/licensed/def-leppard-sweden-rock-2008-0402c5ef.webp",
+    "width": 1920,
+    "height": 1032,
+    "bytes": 255188,
+    "sha256": "f15cea4456409f163540488d065599c9b9808717e1af719bccc2153bffefcc44",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/def-leppard/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Def_Leppard_Sweden_Rock_2008.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Def_Leppard_Sweden_Rock_2008.jpg",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Metallica Live at The O2, London, England, 22 October 2017.jpg",
+    "creator": "Kreepin Deth",
+    "source": "https://commons.wikimedia.org/wiki/File:Metallica_Live_at_The_O2,_London,_England,_22_October_2017.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/metallica-live-at-the-o2-london-england-22-october-2017-1a0cdea6.webp",
+    "width": 1920,
+    "height": 1440,
+    "bytes": 224734,
+    "sha256": "d8400cdbe51504d911e205bf2ec03fe7df1f3d7ebada2d13023b6af6c43a1d88",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/metallica/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Metallica_Live_at_The_O2%2C_London%2C_England%2C_22_October_2017.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Metallica_Live_at_The_O2%2C_London%2C_England%2C_22_October_2017.jpg",
         "replacement_alt": null
       }
     ]
