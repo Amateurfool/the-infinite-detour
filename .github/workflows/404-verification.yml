@@ -1,0 +1,28 @@
+name: Verify published Unexpected Detour
+on:
+  push:
+    branches: [main]
+    paths:
+      - '404.html'
+      - 'assets/404*'
+      - 'assets/images/unexpected-detour.webp'
+      - '.github/workflows/404-verification.yml'
+      - 'scripts/verify_404.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify both published hosts
+        run: python scripts/verify_404.py
