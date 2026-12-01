@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echoes of the Machine</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-main: #33ff33;
+            --text-dim: #1a801a;
+            --alert: #ff3333;
+            --accent: #33ccff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            text-shadow: 0 0 5px var(--text-main);
+            margin-top: 0;
+        }
+
+        /* Start Menu */
+        #start-screen {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            background: #111;
+            border: 1px solid var(--text-dim);
+            padding: 40px;
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        #start-screen h2 { margin: 0 0 20px 0; color: var(--accent); }
+
+        .diff-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .diff-btn small {
+            display: block;
+            font-weight: normal;
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+        #btn-easy { border-color: var(--text-dim); color: var(--text-main); }
+        #btn-med { border-color: #ffaa00; color: #ffaa00; }
+        #btn-hard { border-color: var(--alert); color: var(--alert); }
+        
+        #btn-easy:hover { background: var(--text-dim); color: #000; }
+        #btn-med:hover { background: #ffaa00; color: #000; }
+        #btn-hard:hover { background: var(--alert); color: #000; }
+
+        /* Hide game initially */
+        #game-wrapper {
+            display: none; /* Changed by JS */
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* Stats Panel */
+        #stats-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid var(--text-main);
+            padding: 10px;
+            margin-bottom: 20px;
+            background: #000;
+            box-sizing: border-box;
+        }
+
+        .stat { font-weight: bold; }
+        
+        /* Game Area */
+        #game-container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+        }
+
+        #map-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(8, 40px);
+            grid-template-rows: repeat(8, 40px);
+            gap: 2px;
+            background: #111;
+            padding: 10px;
+            border: 1px solid var(--text-dim);
+        }
+
+        .tile {
+            width: 40px;
+            height: 40px;
+            background-color: #000;
+            border: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .tile.unexplored { background-color: #0a0a0a; color: transparent; }
+        .tile.explored { background-color: #051a05; color: #1a801a; }
+        .tile.player { background-color: var(--text-dim); color: #000; animation: blink 1s infinite; }
+        .tile.mainframe { background-color: #1a0533; color: var(--accent); border-color: var(--accent); }
+        
+        @keyframes blink { 50% { opacity: 0.5; } }
+
+        /* Right Panel */
+        #interface-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #log-window {
+            height: 250px;
+            border: 1px solid var(--text-dim);
+            padding: 10px;
+            overflow-y: auto;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .log-entry { margin: 0; line-height: 1.4; }
+        .log-alert { color: var(--alert); }
+        .log-system { color: var(--accent); }
+
+        #controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+
+        button {
+            background-color: #000;
+            color: var(--text-main);
+            border: 1px solid var(--text-dim);
+            padding: 10px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover:not(:disabled) { background-color: var(--text-dim); color: #000; }
+        button:disabled { border-color: #333; color: #333; cursor: not-allowed; }
+
+        #combat-controls, #upgrade-controls { display: flex; gap: 10px; margin-top: 10px; }
+        .hidden { display: none !important; }
+    </style>
+<style>
+.detour-return{display:block;flex:none;align-self:center;color:#fff;background:#222;border:1px solid #777;border-radius:5px;padding:8px 12px;margin:6px;font:14px system-ui;text-decoration:none;z-index:20}.detour-return:focus-visible{outline:2px solid white;outline-offset:2px} #start-screen{box-sizing:border-box} #stats-bar{flex-wrap:wrap;gap:8px} @media(max-width:760px){#game-container{flex-direction:column} #map-container{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,auto)} .tile{width:100%;height:auto;aspect-ratio:1;box-sizing:border-box} #combat-controls,#upgrade-controls{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<a class="detour-return" href="./">← Back to The Infinite Detour games</a>
+
+    <h1>ECHOES OF THE MACHINE v3.0</h1>
+    
+    <div id="start-screen">
+        <h2>SELECT DIFFICULTY</h2>
+        <button id="btn-easy" class="diff-btn" onclick="startGame('easy')">
+            EASY <small>Massive stats, weak drones, huge loot drops.</small>
+        </button>
+        <button id="btn-med" class="diff-btn" onclick="startGame('medium')">
+            MEDIUM <small>Standard scavenge and survive experience.</small>
+        </button>
+        <button id="btn-hard" class="diff-btn" onclick="startGame('hard')">
+            HARD <small>Low rations, deadly drones. Survival is unlikely.</small>
+        </button>
+    </div>
+
+    <div id="game-wrapper">
+        <div id="stats-bar">
+            <span class="stat">HP: <span id="val-hp">100</span></span>
+            <span class="stat">RATIONS: <span id="val-rations">10</span></span>
+            <span class="stat">SCRAP: <span id="val-scrap">0</span></span>
+            <span class="stat" id="val-emp" style="color:var(--alert)">EMP: MISSING</span>
+        </div>
+
+        <div id="game-container">
+            <div>
+                <div id="map-container"></div>
+                
+                <div id="upgrade-controls">
+                    <button id="btn-up-weap" onclick="upgrade('weapon')">Upgrade WPN</button>
+                    <button id="btn-up-arm" onclick="upgrade('armor')">Upgrade AMR</button>
+                </div>
+            </div>
+
+            <div id="interface-panel">
+                <div id="log-window"></div>
+                
+                <div id="nav-controls">
+                    <div style="display: flex; justify-content: center; margin-bottom: 5px;">
+                        <button onclick="move(0, -1)" id="btn-n">NORTH [W]</button>
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 5px;">
+                        <button onclick="move(-1, 0)" id="btn-w">WEST [A]</button>
+                        <button onclick="move(0, 1)" id="btn-s">SOUTH [S]</button>
+                        <button onclick="move(1, 0)" id="btn-e">EAST [D]</button>
+                    </div>
+                </div>
+
+                <div id="combat-controls" class="hidden">
+                    <button onclick="attack()" style="border-color: var(--alert); color: var(--alert);">ATTACK DRONE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DIFFICULTY SETTINGS ---
+        const DIFFICULTIES = {
+            easy: {
+                hp: 200, rations: 50,
+                droneChance: 0.10, scrapChance: 0.40, rationsChance: 0.70, 
+                droneHpBase: 10, droneHpRand: 10, droneDmg: 5,
+                playerDmgBase: 30, playerDmgMult: 15, armorMult: 10,
+                rationsDrop: 10, scrapDropMin: 3, scrapDropMax: 5, droneScrap: 5
+            },
+            medium: {
+                hp: 100, rations: 15,
+                droneChance: 0.25, scrapChance: 0.40, rationsChance: 0.55,
+                droneHpBase: 30, droneHpRand: 20, droneDmg: 20,
+                playerDmgBase: 15, playerDmgMult: 10, armorMult: 5,
+                rationsDrop: 3, scrapDropMin: 1, scrapDropMax: 2, droneScrap: 2
+            },
+            hard: {
+                hp: 50, rations: 10,
+                droneChance: 0.45, scrapChance: 0.55, rationsChance: 0.60,
+                droneHpBase: 50, droneHpRand: 30, droneDmg: 40,
+                playerDmgBase: 10, playerDmgMult: 5, armorMult: 2,
+                rationsDrop: 1, scrapDropMin: 1, scrapDropMax: 1, droneScrap: 1
+            }
+        };
+
+        // --- GAME DATA ---
+        const MAP_SIZE = 8;
+        let map = [];
+        let player = {};
+        let config = null; // Holds the active difficulty settings
+        let currentEnemy = null;
+        let isGameOver = false;
+
+        const WEAPON_NAMES = ["Rusty Pipe", "Stun Baton", "Plasma Cutter", "Railgun"];
+        const ARMOR_NAMES = ["Scrap Cloth", "Metal Plating", "Kevlar Mesh", "Energy Shield"];
+
+        // --- INITIALIZATION ---
+        function startGame(difficultyMode) {
+            config = DIFFICULTIES[difficultyMode];
+            
+            player = {
+                x: 0, y: 0,
+                hp: config.hp,
+                rations: config.rations,
+                scrap: 0,
+                weaponLvl: 1, 
+                armorLvl: 1, 
+                hasEMP: false
+            };
+
+            // Switch views
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('game-wrapper').style.display = 'flex';
+
+            document.getElementById('log-window').innerHTML = ''; // Clear logs if resetting
+            
+            generateMap();
+            revealAdjacent();
+            updateUI();
+            
+            log(`SYSTEM ONLINE. Difficulty: ${difficultyMode.toUpperCase()}`, "log-system");
+            log("Objective: Locate the EMP Protocol hidden in the ruins and deliver it to the Mainframe (M).");
+            log("Warning: Moving costs Rations. Drones patrol the sector.");
+        }
+
+        function generateMap() {
+            map = [];
+            let empPlaced = false;
+
+            for (let y = 0; y < MAP_SIZE; y++) {
+                let row = [];
+                for (let x = 0; x < MAP_SIZE; x++) {
+                    row.push({ type: 'ruins', visible: false, visited: false, event: 'none' });
+                }
+                map.push(row);
+            }
+
+            map[0][0].type = 'start';
+            map[0][0].visible = true;
+            map[0][0].visited = true;
+            map[MAP_SIZE-1][MAP_SIZE-1].type = 'mainframe';
+
+            // Populate events based on difficulty probabilities
+            for (let y = 0; y < MAP_SIZE; y++) {
+                for (let x = 0; x < MAP_SIZE; x++) {
+                    if ((x === 0 && y === 0) || (x === MAP_SIZE-1 && y === MAP_SIZE-1)) continue;
+                    
+                    let rand = Math.random();
+                    // Probability breakpoints must be sequential
+                    if (rand < config.droneChance) map[y][x].event = 'drone';
+                    else if (rand < config.scrapChance) map[y][x].event = 'scrap';
+                    else if (rand < config.rationsChance) map[y][x].event = 'rations';
+                }
+            }
+
+            // Guarantee EMP is placed somewhere safe-ish
+            while (!empPlaced) {
+                let rx = Math.floor(Math.random() * MAP_SIZE);
+                let ry = Math.floor(Math.random() * MAP_SIZE);
+                if ((rx !== 0 || ry !== 0) && (rx !== MAP_SIZE-1 || ry !== MAP_SIZE-1) && map[ry][rx].event !== 'drone') {
+                    map[ry][rx].event = 'emp';
+                    empPlaced = true;
+                }
+            }
+        }
+
+        // --- CORE MECHANICS ---
+        function move(dx, dy) {
+            if (isGameOver || currentEnemy || !config) return;
+
+            let newX = player.x + dx;
+            let newY = player.y + dy;
+
+            if (newX < 0 || newX >= MAP_SIZE || newY < 0 || newY >= MAP_SIZE) {
+                log("Path blocked by collapsed infrastructure.");
+                return;
+            }
+
+            player.rations--;
+            player.x = newX;
+            player.y = newY;
+            
+            let cell = map[player.y][player.x];
+            
+            if (!cell.visited) {
+                cell.visited = true;
+                handleEvent(cell);
+            } else if (cell.type === 'mainframe') {
+                checkWinCondition();
+            } else {
+                log("You navigate familiar ruins.");
+            }
+
+            revealAdjacent();
+            checkSurvival();
+            updateUI();
+        }
+
+        function revealAdjacent() {
+            map[player.y][player.x].visible = true;
+            map[player.y][player.x].visited = true;
+
+            const directions = [[0,1], [1,0], [0,-1], [-1,0]];
+            for (let d of directions) {
+                let adjX = player.x + d[0];
+                let adjY = player.y + d[1];
+                if (adjX >= 0 && adjX < MAP_SIZE && adjY >= 0 && adjY < MAP_SIZE) {
+                    map[adjY][adjX].visible = true;
+                }
+            }
+        }
+
+        function handleEvent(cell) {
+            switch(cell.event) {
+                case 'drone':
+                    log("⚠️ ALERT: Rogue Patrol Drone detected!", "log-alert");
+                    currentEnemy = { hp: config.droneHpBase + (Math.floor(Math.random() * config.droneHpRand)) };
+                    document.getElementById('nav-controls').classList.add('hidden');
+                    document.getElementById('combat-controls').classList.remove('hidden');
+                    break;
+                case 'scrap':
+                    let s = Math.floor(Math.random() * (config.scrapDropMax - config.scrapDropMin + 1)) + config.scrapDropMin;
+                    player.scrap += s;
+                    log(`Scavenged ${s} Scrap metal.`, "log-system");
+                    cell.event = 'none';
+                    break;
+                case 'rations':
+                    player.rations += config.rationsDrop;
+                    log(`Found preserved protein paste. (+${config.rationsDrop} Rations)`, "log-system");
+                    cell.event = 'none';
+                    break;
+                case 'emp':
+                    player.hasEMP = true;
+                    log("JACKPOT! You found the EMP Protocol flash drive!", "log-system");
+                    document.getElementById('val-emp').textContent = "EMP: ACQUIRED";
+                    document.getElementById('val-emp').style.color = "var(--accent)";
+                    cell.event = 'none';
+                    break;
+                default:
+                    log("Empty sector. Nothing but dust and shadows.");
+            }
+            
+            if (cell.type === 'mainframe') {
+                checkWinCondition();
+            }
+        }
+
+        function attack() {
+            if (!currentEnemy) return;
+
+            // Player attacks based on difficulty multiplier
+            let playerDmg = config.playerDmgBase + (player.weaponLvl * config.playerDmgMult);
+            currentEnemy.hp -= playerDmg;
+            log(`You strike with your ${WEAPON_NAMES[player.weaponLvl-1]} for ${playerDmg} damage.`);
+
+            if (currentEnemy.hp <= 0) {
+                log(`Drone destroyed! Found ${config.droneScrap} Scrap in the wreckage.`, "log-system");
+                player.scrap += config.droneScrap;
+                currentEnemy = null;
+                document.getElementById('nav-controls').classList.remove('hidden');
+                document.getElementById('combat-controls').classList.add('hidden');
+                updateUI();
+                return;
+            }
+
+            // Drone attacks based on difficulty
+            let baseDroneDmg = config.droneDmg;
+            let blocked = player.armorLvl * config.armorMult;
+            let finalDmg = Math.max(0, baseDroneDmg - blocked);
+            
+            player.hp -= finalDmg;
+            log(`Drone fires lasers! Your ${ARMOR_NAMES[player.armorLvl-1]} absorbs ${blocked} dmg. You take ${finalDmg} dmg.`, "log-alert");
+            
+            checkSurvival();
+            updateUI();
+        }
+
+        function upgrade(type) {
+            let cost = type === 'weapon' ? player.weaponLvl * 3 : player.armorLvl * 3;
+            
+            if (player.scrap >= cost) {
+                if (type === 'weapon' && player.weaponLvl < WEAPON_NAMES.length) {
+                    player.scrap -= cost;
+                    player.weaponLvl++;
+                    log(`Weapon upgraded to ${WEAPON_NAMES[player.weaponLvl-1]}!`, "log-system");
+                } else if (type === 'armor' && player.armorLvl < ARMOR_NAMES.length) {
+                    player.scrap -= cost;
+                    player.armorLvl++;
+                    log(`Armor upgraded to ${ARMOR_NAMES[player.armorLvl-1]}!`, "log-system");
+                } else {
+                    log("Maximum upgrade level reached.");
+                }
+                updateUI();
+            } else {
+                log(`Not enough scrap. Need ${cost}.`);
+            }
+        }
+
+        // --- SYSTEM CHECKS ---
+        function checkSurvival() {
+            if (player.hp <= 0) {
+                log("CRITICAL DAMAGE. Vital signs lost. GAME OVER.", "log-alert");
+                gameOver();
+            } else if (player.rations < 0) {
+                log("STARVATION. You collapsed in the wasteland. GAME OVER.", "log-alert");
+                gameOver();
+            }
+        }
+
+        function checkWinCondition() {
+            if (player.hasEMP) {
+                log("UPLOADING EMP PROTOCOL...", "log-system");
+                setTimeout(() => {
+                    log("UPLOAD COMPLETE. The Mainframe shatters into darkness.", "log-system");
+                    log("YOU SURVIVED. SECTOR 4 IS FREE.", "log-system");
+                    gameOver();
+                }, 1000);
+            } else {
+                log("You reached the Mainframe, but lack the EMP Protocol! Search the ruins.", "log-alert");
+            }
+        }
+
+        function gameOver() {
+            isGameOver = true;
+            document.getElementById('nav-controls').classList.add('hidden');
+            document.getElementById('combat-controls').classList.add('hidden');
+            document.getElementById('upgrade-controls').classList.add('hidden');
+            log("Refresh the page (F5) to restart.");
+        }
+
+        // --- RENDERING ---
+        function updateUI() {
+            document.getElementById('val-hp').textContent = player.hp;
+            document.getElementById('val-rations').textContent = player.rations;
+            document.getElementById('val-scrap').textContent = player.scrap;
+
+            let wCost = player.weaponLvl * 3;
+            let aCost = player.armorLvl * 3;
+            
+            let wpnText = player.weaponLvl < WEAPON_NAMES.length ? `Upgrade WPN (${wCost} Scrap)<br>${WEAPON_NAMES[player.weaponLvl-1]}` : `WPN MAXED<br>${WEAPON_NAMES[player.weaponLvl-1]}`;
+            let armText = player.armorLvl < ARMOR_NAMES.length ? `Upgrade AMR (${aCost} Scrap)<br>${ARMOR_NAMES[player.armorLvl-1]}` : `AMR MAXED<br>${ARMOR_NAMES[player.armorLvl-1]}`;
+            
+            document.getElementById('btn-up-weap').innerHTML = wpnText;
+            document.getElementById('btn-up-arm').innerHTML = armText;
+
+            renderMap();
+        }
+
+        function renderMap() {
+            const container = document.getElementById('map-container');
+            container.innerHTML = '';
+
+            for (let y = 0; y < MAP_SIZE; y++) {
+                for (let x = 0; x < MAP_SIZE; x++) {
+                    let cell = map[y][x];
+                    let div = document.createElement('div');
+                    div.className = 'tile';
+                    
+                    if (player.x === x && player.y === y) {
+                        div.classList.add('player');
+                        div.textContent = '@';
+                    } else if (!cell.visible) {
+                        div.classList.add('unexplored');
+                        div.textContent = ' ';
+                    } else {
+                        div.classList.add('explored');
+                        if (cell.type === 'mainframe') {
+                            div.classList.add('mainframe');
+                            div.textContent = 'M';
+                        } else if (cell.type === 'start') {
+                            div.textContent = 'H';
+                        } else if (!cell.visited) {
+                            div.textContent = '?'; 
+                        } else {
+                            div.textContent = '.'; 
+                        }
+                    }
+                    container.appendChild(div);
+                }
+            }
+        }
+
+        function log(msg, className = "log-entry") {
+            const lw = document.getElementById('log-window');
+            const entry = document.createElement('p');
+            entry.className = className;
+            entry.textContent = `> ${msg}`;
+            lw.appendChild(entry);
+            lw.scrollTop = lw.scrollHeight;
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (isGameOver || currentEnemy || !config) return;
+            switch(e.key.toLowerCase()) {
+                case 'w': move(0, -1); break;
+                case 'a': move(-1, 0); break;
+                case 's': move(0, 1); break;
+                case 'd': move(1, 0); break;
+            }
+        });
+    </script>
+</body>
+</html>

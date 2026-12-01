@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endless Depths</title>
+    <style>
+        body {
+            background-color: #111;
+            color: #eee;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        #game-container {
+            width: 100%;
+            max-width: 800px;
+            background: #222;
+            border: 2px solid #555;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: #d4af37;
+        }
+        .panel {
+            background: #333;
+            border: 1px solid #444;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .log-box {
+            height: 150px;
+            overflow-y: auto;
+            background: #000;
+            padding: 10px;
+            border: 1px solid #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .log-entry { margin: 5px 0; }
+        .log-player { color: #4caf50; }
+        .log-enemy { color: #f44336; }
+        .log-system { color: #03a9f4; }
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        button {
+            background: #444;
+            color: #fff;
+            border: 1px solid #666;
+            padding: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        button:hover:not(:disabled) {
+            background: #666;
+        }
+        button:disabled {
+            background: #222;
+            color: #555;
+            cursor: not-allowed;
+        }
+        .hidden { display: none; }
+        #enemy-panel { text-align: center; border-color: #f44336; }
+    </style>
+<style>
+.detour-return{display:block;flex:none;align-self:center;color:#fff;background:#222;border:1px solid #777;border-radius:5px;padding:8px 12px;margin:6px;font:14px system-ui;text-decoration:none;z-index:20}.detour-return:focus-visible{outline:2px solid white;outline-offset:2px} #game-container{box-sizing:border-box;min-width:0} @media(max-width:480px){body{padding:8px} #game-container{padding:10px}} body{flex-direction:column;align-items:center;justify-content:flex-start}
+</style>
+</head>
+<body>
+<a class="detour-return" href="./">← Back to The Infinite Detour games</a>
+
+<div id="game-container">
+    <h1>ENDLESS DEPTHS</h1>
+    
+    <div class="stats-grid">
+        <div class="panel">
+            <h3>Hero Stats</h3>
+            <div>HP: <span id="player-hp">100</span> / <span id="player-maxhp">100</span></div>
+            <div>Gold: <span id="player-gold">0</span> | XP: <span id="player-xp">0</span></div>
+            <hr>
+            <div>Weapon (Lv <span id="equip-weap">1</span>): <span id="stat-atk">10</span> DMG</div>
+            <div>Armor (Lv <span id="equip-arm">0</span>): <span id="stat-def">0</span> Block</div>
+            <div>Precision (Lv <span id="skill-crit">1</span>): <span id="stat-crit">5</span>% Crit</div>
+        </div>
+        
+        <div class="panel" id="enemy-panel">
+            <h3>Depth: <span id="current-depth">1</span></h3>
+            <h2 id="enemy-name">Goblin</h2>
+            <div>HP: <span id="enemy-hp">30</span> / <span id="enemy-maxhp">30</span></div>
+            <div>Attack: <span id="enemy-atk">5</span></div>
+        </div>
+    </div>
+
+    <div class="log-box" id="combat-log"></div>
+
+    <div id="combat-actions" class="button-grid">
+        <button onclick="attack()">Attack</button>
+        <button onclick="heal()">Use Potion (30 HP)</button>
+    </div>
+
+    <div id="camp-actions" class="hidden">
+        <h3 style="text-align: center; color: #fff;">Camp Upgrades</h3>
+        <div class="button-grid">
+            <button onclick="upgradeWeapon()">Upgrade Weapon (<span id="cost-weap">20</span>G)</button>
+            <button onclick="upgradeArmor()">Upgrade Armor (<span id="cost-arm">20</span>G)</button>
+            <button onclick="upgradeHealth()">Vitality Skill (<span id="cost-hp">30</span>XP)</button>
+            <button onclick="upgradeCrit()">Precision Skill (<span id="cost-crit">30</span>XP)</button>
+        </div>
+        <button style="width: 100%; margin-top: 10px; background: #2e7d32;" onclick="nextDepth()">Descend Deeper</button>
+    </div>
+</div>
+
+<script>
+    // Game State
+    let depth = 1;
+    let player = {
+        hp: 100, maxHp: 100, gold: 0, xp: 0,
+        weapLv: 1, armLv: 0, critLv: 1,
+        atkBase: 10, defBase: 0, critChance: 5
+    };
+    let enemy = { name: '', hp: 0, maxHp: 0, atk: 0 };
+    
+    // Enemy Templates
+    const bestiary = [
+        { name: "Goblin", hpBase: 30, atkBase: 5, goldBase: 10, xpBase: 15 },
+        { name: "Troll", hpBase: 70, atkBase: 12, goldBase: 25, xpBase: 30 }
+    ];
+
+    function log(message, type) {
+        const logBox = document.getElementById('combat-log');
+        const entry = document.createElement('div');
+        entry.className = `log-entry log-${type}`;
+        entry.innerText = message;
+        logBox.appendChild(entry);
+        logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function updateUI() {
+        document.getElementById('player-hp').innerText = Math.max(0, player.hp);
+        document.getElementById('player-maxhp').innerText = player.maxHp;
+        document.getElementById('player-gold').innerText = player.gold;
+        document.getElementById('player-xp').innerText = player.xp;
+        
+        document.getElementById('equip-weap').innerText = player.weapLv;
+        document.getElementById('stat-atk').innerText = player.atkBase + (player.weapLv * 4);
+        document.getElementById('equip-arm').innerText = player.armLv;
+        document.getElementById('stat-def').innerText = player.defBase + (player.armLv * 2);
+        document.getElementById('skill-crit').innerText = player.critLv;
+        document.getElementById('stat-crit').innerText = player.critChance + (player.critLv * 2);
+
+        document.getElementById('current-depth').innerText = depth;
+        document.getElementById('enemy-name').innerText = enemy.name;
+        document.getElementById('enemy-hp').innerText = Math.max(0, enemy.hp);
+        document.getElementById('enemy-maxhp').innerText = enemy.maxHp;
+        document.getElementById('enemy-atk').innerText = enemy.atk;
+
+        document.getElementById('cost-weap').innerText = player.weapLv * 20;
+        document.getElementById('cost-arm').innerText = (player.armLv + 1) * 20;
+        document.getElementById('cost-hp').innerText = (player.maxHp / 10) * 15;
+        document.getElementById('cost-crit').innerText = player.critLv * 30;
+    }
+
+    function spawnEnemy() {
+        const template = bestiary[Math.floor(Math.random() * bestiary.length)];
+        const scale = 1 + (depth * 0.15); // Enemies get 15% stronger per depth
+        
+        enemy.name = `Depth ${depth} ${template.name}`;
+        enemy.maxHp = Math.floor(template.hpBase * scale);
+        enemy.hp = enemy.maxHp;
+        enemy.atk = Math.floor(template.atkBase * scale);
+        
+        enemy.goldYield = Math.floor(template.goldBase * scale);
+        enemy.xpYield = Math.floor(template.xpBase * scale);
+        
+        log(`A ${enemy.name} emerges from the shadows!`, 'system');
+        updateUI();
+    }
+
+    function attack() {
+        // Player Turn
+        let dmg = player.atkBase + (player.weapLv * 4);
+        let critRoll = Math.random() * 100;
+        let isCrit = critRoll <= (player.critChance + (player.critLv * 2));
+        
+        if (isCrit) {
+            dmg *= 2;
+            log(`CRITICAL HIT! You strike the ${enemy.name} for ${dmg} damage!`, 'player');
+        } else {
+            log(`You strike the ${enemy.name} for ${dmg} damage.`, 'player');
+        }
+        
+        enemy.hp -= dmg;
+
+        if (enemy.hp <= 0) {
+            winCombat();
+            return;
+        }
+
+        // Enemy Turn
+        let blocked = player.defBase + (player.armLv * 2);
+        let enemyDmg = Math.max(1, enemy.atk - blocked);
+        player.hp -= enemyDmg;
+        
+        log(`The ${enemy.name} hits you for ${enemyDmg} damage (Blocked: ${blocked}).`, 'enemy');
+        updateUI();
+
+        if (player.hp <= 0) {
+            log(`You have perished at Depth ${depth}. Refresh the page to try again.`, 'enemy');
+            document.getElementById('combat-actions').classList.add('hidden');
+        }
+    }
+
+    function heal() {
+        if (player.hp === player.maxHp) {
+            log(`You are already at full health.`, 'system');
+            return;
+        }
+        let healAmount = 30;
+        player.hp = Math.min(player.maxHp, player.hp + healAmount);
+        log(`You drink a potion and recover ${healAmount} HP.`, 'player');
+        
+        // Enemy still gets to attack if you heal
+        let blocked = player.defBase + (player.armLv * 2);
+        let enemyDmg = Math.max(1, enemy.atk - blocked);
+        player.hp -= enemyDmg;
+        log(`The ${enemy.name} hits you for ${enemyDmg} damage while you healed.`, 'enemy');
+        updateUI();
+    }
+
+    function winCombat() {
+        log(`You defeated the ${enemy.name}! Gained ${enemy.goldYield} Gold and ${enemy.xpYield} XP.`, 'system');
+        player.gold += enemy.goldYield;
+        player.xp += enemy.xpYield;
+        
+        document.getElementById('combat-actions').classList.add('hidden');
+        document.getElementById('camp-actions').classList.remove('hidden');
+        document.getElementById('enemy-panel').classList.add('hidden');
+        updateUI();
+    }
+
+    function nextDepth() {
+        depth++;
+        document.getElementById('combat-actions').classList.remove('hidden');
+        document.getElementById('camp-actions').classList.add('hidden');
+        document.getElementById('enemy-panel').classList.remove('hidden');
+        log(`--- Descending to Depth ${depth} ---`, 'system');
+        spawnEnemy();
+    }
+
+    // Upgrades
+    function upgradeWeapon() {
+        let cost = player.weapLv * 20;
+        if (player.gold >= cost) {
+            player.gold -= cost;
+            player.weapLv++;
+            log(`Weapon upgraded to Level ${player.weapLv}!`, 'system');
+            updateUI();
+        } else log(`Not enough gold.`, 'system');
+    }
+
+    function upgradeArmor() {
+        let cost = (player.armLv + 1) * 20;
+        if (player.gold >= cost) {
+            player.gold -= cost;
+            player.armLv++;
+            log(`Armor upgraded to Level ${player.armLv}!`, 'system');
+            updateUI();
+        } else log(`Not enough gold.`, 'system');
+    }
+
+    function upgradeHealth() {
+        let cost = (player.maxHp / 10) * 15;
+        if (player.xp >= cost) {
+            player.xp -= cost;
+            player.maxHp += 10;
+            player.hp += 10; // Heal for the newly gained amount
+            log(`Vitality increased! Max HP is now ${player.maxHp}.`, 'system');
+            updateUI();
+        } else log(`Not enough XP.`, 'system');
+    }
+
+    function upgradeCrit() {
+        let cost = player.critLv * 30;
+        if (player.xp >= cost) {
+            player.xp -= cost;
+            player.critLv++;
+            log(`Precision increased! Crit Chance is now ${player.critChance + (player.critLv * 2)}%.`, 'system');
+            updateUI();
+        } else log(`Not enough XP.`, 'system');
+    }
+
+    // Initialize Game
+    spawnEnemy();
+</script>
+</body>
+</html>

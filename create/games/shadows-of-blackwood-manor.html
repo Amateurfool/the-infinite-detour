@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadows of Blackwood Manor - Expanded</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+        #game-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #1e1e1e;
+            border: 2px solid #444;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+        h1 {
+            color: #8b0000;
+            text-align: center;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        #room-title {
+            color: #d4af37;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        #scene-desc {
+            font-size: 1.1em;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+        .section-title {
+            color: #888;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            border-bottom: 1px dashed #444;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1em;
+            transition: all 0.2s ease;
+        }
+        button:hover {
+            background-color: #555;
+            border-color: #888;
+        }
+        button.accuse-btn {
+            background-color: #4a0000;
+            border-color: #ff0000;
+            color: #ff9999;
+        }
+        button.accuse-btn:hover {
+            background-color: #8b0000;
+            color: #fff;
+        }
+        button.nav-btn {
+            background-color: #1a3a5c;
+            border-color: #3a7ca5;
+        }
+        button.nav-btn:hover {
+            background-color: #2a5a8c;
+        }
+        #inventory-panel {
+            background-color: #2a2a2a;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #d4af37;
+            line-height: 1.6;
+        }
+        #terminal-log {
+            background-color: #000;
+            color: #0f0;
+            height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            border: 1px solid #333;
+            font-size: 0.95em;
+        }
+        .error-text { color: #ff4444; font-style: italic; }
+        .clue-text { color: #d4af37; }
+    </style>
+<style>
+.detour-return{display:block;flex:none;align-self:center;color:#fff;background:#222;border:1px solid #777;border-radius:5px;padding:8px 12px;margin:6px;font:14px system-ui;text-decoration:none;z-index:20}.detour-return:focus-visible{outline:2px solid white;outline-offset:2px} #game-container{box-sizing:border-box;min-width:0} h1{color:#ef7777} @media(max-width:480px){body{padding:8px} #game-container{padding:10px}} body{flex-direction:column;align-items:center;justify-content:flex-start}
+</style>
+</head>
+<body>
+<a class="detour-return" href="./">← Back to The Infinite Detour games</a>
+
+<div id="game-container">
+    <h1>SHADOWS OF BLACKWOOD MANOR</h1>
+    
+    <div id="room-title">Loading...</div>
+    <div id="scene-desc">Initializing game engine...</div>
+    
+    <div class="section-title">Interact & Investigate</div>
+    <div id="actions-container" class="button-group">
+        <span class="error-text">Loading controls... If this text remains, ensure JavaScript is enabled and the script was fully copied.</span>
+    </div>
+    
+    <div class="section-title">Navigate Manor</div>
+    <div id="nav-container" class="button-group"></div>
+    
+    <div id="inventory-panel">
+        <strong>Evidence Log:</strong> <span id="inventory-list">None</span>
+    </div>
+    
+    <div class="section-title">Detective's Notes (Log)</div>
+    <div id="terminal-log"></div>
+</div>
+
+<script>
+try {
+    // --- DATABASE ---
+    const suspectsData = {
+        "Lady Blackwood": {
+            room: "library",
+            motive: { name: "Burned Will", desc: "A partially burned will writing Lady Blackwood out of the fortune." },
+            movement: { name: "Muddy High-Heels", desc: "Distinctive high-heeled footprints found near the crime scene." },
+            redHerring: { name: "Divorce Papers", desc: "Drafted divorce papers. She was planning to leave him legally, avoiding a messy murder." },
+            dialogue: "'I have been reading here by the fire all evening. I care little for what my wretched husband was up to.'"
+        },
+        "Mr. Graves": {
+            room: "foyer",
+            motive: { name: "Embezzlement Ledger", desc: "A ledger proving Graves has been stealing thousands from the estate." },
+            movement: { name: "Torn Butler's Glove", desc: "A piece of white cotton from a butler's glove, snagged on the study door handle." },
+            redHerring: { name: "Stash of Vintage Wine", desc: "A secret stash of stolen wine. Petty theft, but hardly a reason to kill." },
+            dialogue: "'I was organizing the coats in the foyer when I heard the thunder. I saw and heard nothing else, Detective.'"
+        },
+        "Miss Scarlett": {
+            room: "kitchen",
+            motive: { name: "Blackmail Note", desc: "A note from Lord Blackwood threatening to expose Scarlett's criminal past." },
+            movement: { name: "Torn Apron Fabric", desc: "A piece of a maid's apron found snagged under the victim's desk." },
+            redHerring: { name: "Pawned Silver Receipt", desc: "A receipt showing she fenced some stolen silverware. A thief, perhaps, but a killer?" },
+            dialogue: "'I swear I was cleaning the kitchen! I didn't even go near the study! Please don't arrest me!'"
+        },
+        "Dr. Thorne": {
+            room: "conservatory",
+            motive: { name: "Malpractice Draft", desc: "Legal documents prepared by Blackwood intended to ruin Dr. Thorne's medical career." },
+            movement: { name: "Dropped Syringe", desc: "A specialized medical syringe found rolled beneath the victim's chair." },
+            redHerring: { name: "Stolen Nerve Medication", desc: "Bottles of heavy sedatives in Thorne's name. He's an addict hiding his habit." },
+            dialogue: "'I am a man of science, Detective. I was admiring these rare orchids to calm my nerves after a stressful day.'"
+        },
+        "Lord Sterling": {
+            room: "cellar",
+            motive: { name: "Dissolution Contract", desc: "A signed contract forcing Sterling out of Blackwood's lucrative company." },
+            movement: { name: "Distinctive Cigar Ash", desc: "Ash from a rare Cuban cigar—Sterling's favorite—found right on the victim's desk." },
+            redHerring: { name: "Forged IOU", desc: "An IOU showing massive debt, but it was stamped 'PAID IN FULL' yesterday." },
+            dialogue: "'My business partner is dead? A shame. I've been down here sampling the 1945 Bordeaux all night.'"
+        }
+    };
+
+    const weaponsData = {
+        "Poison": { name: "Empty Poison Vial", desc: "A small vial smelling strongly of bitter almonds.", bodyDesc: "You notice a faint smell of bitter almonds on his lips. Cyanide poisoning." },
+        "Dagger": { name: "Bloody Rag", desc: "A rag soaked in fresh blood, used to wipe a blade.", bodyDesc: "There is a deep, precise stab wound in his chest." },
+        "Candlestick": { name: "Dented Candlestick", desc: "A heavy silver candlestick with blood and hair on the base.", bodyDesc: "The back of his skull is crushed from severe blunt force trauma." },
+        "Pistol": { name: "Spent 9mm Casing", desc: "A brass shell casing from a 9mm handgun.", bodyDesc: "A single gunshot wound to the heart. Immediate and fatal." },
+        "Piano Wire": { name: "Bloody Piano Wire", desc: "A length of high-tensile wire coated in dried blood.", bodyDesc: "Deep, brutal ligature marks wrap entirely around his throat." }
+    };
+
+    const roomDefs = {
+        "foyer": { title: "The Grand Foyer", desc: "The grand entrance. Rain lashes against the oak doors. Mr. Graves stands stiffly by the coat rack.", nav: ["study", "library", "kitchen", "bedroom"], search: "coats" },
+        "study": { title: "The Study (Crime Scene)", desc: "Lord Blackwood lies slumped over his mahogany desk, dead. The window is cracked open.", nav: ["foyer", "garden"], search: "desk" },
+        "library": { title: "The Library", desc: "Wall-to-wall books and a roaring fireplace. Lady Blackwood sits in a leather armchair sipping wine.", nav: ["foyer", "billiards"], search: "fireplace" },
+        "kitchen": { title: "The Kitchen", desc: "A spotless, industrial kitchen. Miss Scarlett is frantically scrubbing a clean countertop.", nav: ["foyer", "cellar"], search: "trash" },
+        "garden": { title: "The Garden", desc: "The pouring rain turns the manicured garden into a mud pit.", nav: ["study", "conservatory"], search: "mud" },
+        "bedroom": { title: "Master Bedroom", desc: "An opulent bedroom at the top of the stairs. The bed is unmade and a safe is left open.", nav: ["foyer"], search: "bed" },
+        "cellar": { title: "Wine Cellar", desc: "Dusty, dimly lit, and filled with expensive vintages. Lord Sterling is leaning against a barrel.", nav: ["kitchen"], search: "rack" },
+        "billiards": { title: "Billiards Room", desc: "A smoky room with a large pool table and a fully stocked bar.", nav: ["library"], search: "pooltable" },
+        "conservatory": { title: "Conservatory", desc: "A humid glass greenhouse filled with exotic plants. Dr. Thorne is inspecting the orchids.", nav: ["garden"], search: "plants" }
+    };
+
+    const searchSpotNames = {
+        "coats": "Search the Coat Rack", "desk": "Search the Mahogany Desk", "fireplace": "Inspect the Fireplace Ashes", 
+        "trash": "Dig through the Trash Bin", "mud": "Inspect the Muddy Ground", "bed": "Search the Bedside Tables", 
+        "rack": "Examine the Wine Racks", "pooltable": "Check the Pool Table pockets", "plants": "Inspect the Potted Ferns"
+    };
+
+    // --- GAME STATE ---
+    let currentRoom = "foyer";
+    let inventory = [];
+    let searchedSpots = {};
+    let flags = { bodyExamined: false, gameWon: false };
+    
+    let trueKiller = "";
+    let trueWeapon = "";
+    let searchAllocations = {}; // Maps search spot ID to a clue object
+
+    // --- DOM ELEMENTS ---
+    const logEl = document.getElementById("terminal-log");
+    const invEl = document.getElementById("inventory-list");
+    const roomTitleEl = document.getElementById("room-title");
+    const descEl = document.getElementById("scene-desc");
+    const actionsEl = document.getElementById("actions-container");
+    const navEl = document.getElementById("nav-container");
+
+    // --- CORE FUNCTIONS ---
+    function log(msg, isImportant = false) {
+        const p = document.createElement("div");
+        p.innerHTML = "> " + msg;
+        if (isImportant) p.style.color = "#ff9999";
+        logEl.appendChild(p);
+        logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function addEvidence(name, desc) {
+        if (!inventory.includes(name)) {
+            inventory.push(name);
+            invEl.innerHTML = inventory.map(i => `<span class="clue-text">[${i}]</span>`).join(", ");
+            log(`<b>EVIDENCE FOUND:</b> ${name} - ${desc}`, true);
+        }
+    }
+
+    // --- INITIALIZATION & RANDOMIZATION ---
+    function initGame() {
+        const suspectNames = Object.keys(suspectsData);
+        const weaponNames = Object.keys(weaponsData);
+        
+        // Randomly pick killer and weapon
+        trueKiller = suspectNames[Math.floor(Math.random() * suspectNames.length)];
+        trueWeapon = weaponNames[Math.floor(Math.random() * weaponNames.length)];
+        
+        let allClues = [];
+        // 1. Add True Clues
+        allClues.push({ type: 'Weapon', data: weaponsData[trueWeapon] });
+        allClues.push({ type: 'Motive', data: suspectsData[trueKiller].motive });
+        allClues.push({ type: 'Presence', data: suspectsData[trueKiller].movement });
+        
+        // 2. Add Red Herrings from Innocent Suspects
+        let innocent = suspectNames.filter(s => s !== trueKiller);
+        innocent.forEach(suspect => {
+            allClues.push({ type: 'Red Herring', data: suspectsData[suspect].redHerring });
+        }); // Adds 4 red herrings
+        
+        // 3. Add Empty spots to reach exactly 9 search locations
+        allClues.push(null);
+        allClues.push(null);
+        
+        // Shuffle clues
+        allClues.sort(() => 0.5 - Math.random());
+        
+        // Assign to search spots
+        let spotIds = Object.keys(searchSpotNames);
+        spotIds.forEach((spot, index) => {
+            searchAllocations[spot] = allClues[index];
+            searchedSpots[spot] = false;
+        });
+
+        log("You arrive at Blackwood Manor. The storm rages outside. A murder has occurred. Find the killer.");
+        renderRoom();
+    }
+
+    function handleSearch(spotId) {
+        if (searchedSpots[spotId]) {
+            log("You already thoroughly searched here. Nothing else to find.");
+            return;
+        }
+        searchedSpots[spotId] = true;
+        
+        let clue = searchAllocations[spotId];
+        if (clue === null) {
+            log("You search the area meticulously, but find absolutely nothing of interest.");
+        } else {
+            addEvidence(clue.data.name, clue.data.desc);
+        }
+        renderRoom();
+    }
+
+    function accuse(suspect) {
+        // Find required true clues for the actual killer
+        let reqMotive = suspectsData[trueKiller].motive.name;
+        let reqMovement = suspectsData[trueKiller].movement.name;
+        let reqWeapon = weaponsData[trueWeapon].name;
+        
+        let hasMotive = inventory.includes(reqMotive);
+        let hasMovement = inventory.includes(reqMovement);
+        let hasWeapon = inventory.includes(reqWeapon);
+        let hasAllEvidence = (hasMotive && hasMovement && hasWeapon);
+
+        if (suspect === trueKiller) {
+            if (hasAllEvidence) {
+                log("=====================================", true);
+                log("ACCUSATION SUCCESSFUL!", true);
+                log(`You corner ${suspect} and lay out the undeniable proof:`, true);
+                log(`1. Motive: ${reqMotive}`);
+                log(`2. Presence: ${reqMovement}`);
+                log(`3. Weapon: ${reqWeapon}`);
+                log(`${suspect} breaks down. 'Alright! I did it! You're too smart, Detective.'`, true);
+                log("YOU WIN! Case closed.", true);
+                flags.gameWon = true;
+                renderRoom();
+            } else {
+                log(`You point the finger at ${suspect}. They glare at you. 'Prove it, Detective.' You realize you don't have the definitive trinity of evidence (Motive, Scene Presence, and Weapon link) to make the arrest stick. Keep searching!`, true);
+            }
+        } else {
+            log(`You accuse ${suspect}. They laugh in your face. 'You are desperate, Detective. Your evidence doesn't add up.' You are accusing the wrong person! Keep searching.`, true);
+        }
+    }
+
+    function renderRoom() {
+        if (flags.gameWon) {
+            actionsEl.innerHTML = "";
+            navEl.innerHTML = "";
+            descEl.innerHTML = "<b style='color:#0f0;'>The case is closed. The murderer is behind bars.</b>";
+            const resetBtn = document.createElement("button");
+            resetBtn.textContent = "Play Again (Generates New Mystery)";
+            resetBtn.onclick = () => location.reload();
+            actionsEl.appendChild(resetBtn);
+            return;
+        }
+
+        const room = roomDefs[currentRoom];
+        roomTitleEl.textContent = room.title;
+        descEl.textContent = room.desc;
+
+        actionsEl.innerHTML = "";
+        navEl.innerHTML = "";
+
+        // 1. Render Scene Actions
+        if (currentRoom === "study") {
+            const bodyBtn = document.createElement("button");
+            bodyBtn.textContent = "Examine Body";
+            bodyBtn.onclick = () => {
+                log(`You inspect Lord Blackwood's body. ${weaponsData[trueWeapon].bodyDesc}`);
+                flags.bodyExamined = true;
+            };
+            actionsEl.appendChild(bodyBtn);
+        }
+
+        // 2. Render Search Action
+        const searchBtn = document.createElement("button");
+        searchBtn.textContent = searchSpotNames[room.search];
+        if (searchedSpots[room.search]) {
+            searchBtn.style.opacity = "0.5";
+            searchBtn.textContent += " (Searched)";
+        }
+        searchBtn.onclick = () => handleSearch(room.search);
+        actionsEl.appendChild(searchBtn);
+
+        // 3. Render Suspect Actions (Talk / Accuse)
+        for (let suspectName in suspectsData) {
+            if (suspectsData[suspectName].room === currentRoom) {
+                const talkBtn = document.createElement("button");
+                talkBtn.textContent = `Talk to ${suspectName}`;
+                talkBtn.onclick = () => log(`${suspectName}: ${suspectsData[suspectName].dialogue}`);
+                actionsEl.appendChild(talkBtn);
+
+                const accuseBtn = document.createElement("button");
+                accuseBtn.className = "accuse-btn";
+                accuseBtn.textContent = `! Accuse ${suspectName} !`;
+                accuseBtn.onclick = () => accuse(suspectName);
+                actionsEl.appendChild(accuseBtn);
+            }
+        }
+
+        // 4. Render Navigation
+        room.nav.forEach(target => {
+            const btn = document.createElement("button");
+            btn.className = "nav-btn";
+            btn.textContent = "Go to " + roomDefs[target].title.replace(/The | \(.*\)/g, '');
+            btn.onclick = () => {
+                currentRoom = target;
+                log(`Moved to ${roomDefs[target].title}.`);
+                renderRoom();
+            };
+            navEl.appendChild(btn);
+        });
+    }
+
+    // Start Engine
+    initGame();
+
+} catch (e) {
+    document.getElementById("actions-container").innerHTML = `<b style='color:red;'>Engine Error: ${e.message}</b>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape from Station 404: The Director's Cut</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1d;
+            --text-color: #c5c6c7;
+            --accent-color: #66fcf1;
+            --secondary-color: #45a29e;
+            --panel-bg: #0b0c10;
+            --npc-color: #fce205;
+            --error-color: #ff4c4c;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        #game-container {
+            width: 1000px;
+            height: 700px;
+            background-color: var(--panel-bg);
+            border: 4px solid var(--secondary-color);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(102, 252, 241, 0.2);
+        }
+        #viewport {
+            flex-grow: 1;
+            border: 2px solid var(--secondary-color);
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #000;
+            overflow-y: auto;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .room-title {
+            color: var(--accent-color);
+            font-size: 1.5em;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--secondary-color);
+            padding-bottom: 5px;
+        }
+        #controls {
+            display: flex;
+            gap: 15px;
+            height: 250px;
+        }
+        .panel {
+            flex: 1;
+            border: 2px solid var(--secondary-color);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            background-color: #111;
+        }
+        .panel-title {
+            color: var(--accent-color);
+            text-align: center;
+            margin-top: 0;
+            border-bottom: 1px solid var(--secondary-color);
+            padding-bottom: 5px;
+        }
+        .action-btn {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--secondary-color);
+            padding: 8px;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            text-align: left;
+        }
+        .action-btn:hover {
+            background-color: var(--secondary-color);
+            color: #000;
+        }
+        .highlight { color: var(--accent-color); }
+        .npc-text { color: var(--npc-color); font-style: italic; }
+        .alert { color: var(--error-color); font-weight: bold; }
+    </style>
+<style>
+.detour-return{display:block;flex:none;align-self:center;color:#fff;background:#222;border:1px solid #777;border-radius:5px;padding:8px 12px;margin:6px;font:14px system-ui;text-decoration:none;z-index:20}.detour-return:focus-visible{outline:2px solid white;outline-offset:2px} body{height:auto;min-height:100dvh;padding:12px;align-items:flex-start} #game-container{box-sizing:border-box;width:min(100%,1000px);height:700px;max-height:none} @media(max-width:650px){#game-container{height:auto;padding:10px} #viewport{min-height:220px;max-height:45vh} #controls{height:auto;flex-direction:column} .panel{min-height:100px}} body{flex-direction:column;align-items:center;justify-content:flex-start}
+</style>
+</head>
+<body>
+<a class="detour-return" href="./">← Back to The Infinite Detour games</a>
+
+<div id="game-container">
+    <div id="viewport">
+        <div class='room-title'>Docking Bay 94</div>
+        <p>Your smoking hunk of junk, the <span class='highlight'>Scout Ship</span>, is clamped to the docking ring. There is a locked metal <span class='highlight'>Crate</span> here.</p>
+        <p id="ship-diagnostic">* The ship diagnostic requires: <span class='highlight' id="needed-parts-list">Loading parts...</span></p>
+    </div>
+    
+    <div id="controls">
+        <div class="panel" id="navigation-panel">
+            <h3 class="panel-title">Navigation</h3>
+            <div id="nav-buttons" style="display: flex; flex-direction: column; overflow-y: auto;">
+                <button class="action-btn" onclick="tryMove('promenade')">Walk to Promenade</button>
+            </div>
+        </div>
+        
+        <div class="panel" id="interact-panel">
+            <h3 class="panel-title">Interact</h3>
+            <div id="interact-buttons" style="display: flex; flex-direction: column; overflow-y: auto;">
+                <button class="action-btn" onclick="rooms.docking_bay.interactables[0].action()">Interact: Scout Ship</button>
+                <button class="action-btn" onclick="rooms.docking_bay.interactables[1].action()">Interact: Metal Crate</button>
+            </div>
+        </div>
+
+        <div class="panel" id="inventory-panel">
+            <h3 class="panel-title">Inventory</h3>
+            <div id="inventory-items" style="display: flex; flex-direction: column; overflow-y: auto;">
+                <p style='color: #555; text-align:center;'>Empty pockets</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- GAME ENGINE SETUP ---
+    const allPossibleParts = [
+        "Ignition Wire", 
+        "Flux Capacitor", 
+        "Plasma Wiggle-Pin", 
+        "O2 Scrubber", 
+        "Quantum CPU", 
+        "Thrust-O-Matic Nozzle"
+    ];
+    
+    let shuffledParts = [...allPossibleParts].sort(() => 0.5 - Math.random());
+    let partsNeededForShip = shuffledParts.slice(0, 3);
+    let partsInstalled = 0;
+
+    let inventory = [];
+    let currentRoom = "docking_bay";
+    
+    let flags = {
+        crate_open: false, bot_shorted: false, rubble_searched: false,
+        spoke_to_blorp: false, toolbox_searched: false, corner_searched: false,
+        hiccups_cured: false, cabinet_searched: false, corpse_looted: false,
+        bunk_searched: false, got_drink: false, engineering_unlocked: false,
+        security_unlocked: false, got_pin: false, safe_code_known: false, 
+        safe_open: false, plant_dead: false, toilet_plunged: false, desk_searched: false
+    };
+
+    function logMessage(msg) {
+        const vp = document.getElementById("viewport");
+        if (!vp) return;
+        const p = document.createElement("p");
+        p.innerHTML = msg;
+        vp.appendChild(p);
+        vp.scrollTop = vp.scrollHeight;
+    }
+
+    function clearViewport() { 
+        const vp = document.getElementById("viewport");
+        if (vp) vp.innerHTML = ""; 
+    }
+    
+    function takeItem(item) {
+        if (!inventory.includes(item)) { 
+            inventory.push(item); 
+            updateUI(); 
+        }
+    }
+    
+    function removeItem(item) {
+        inventory = inventory.filter(i => i !== item); 
+        updateUI();
+    }
+
+    const rooms = {
+        docking_bay: {
+            title: "Docking Bay 94",
+            description: "Your smoking hunk of junk, the <span class='highlight'>Scout Ship</span>, is clamped to the docking ring. There is a locked metal <span class='highlight'>Crate</span> here.",
+            exits: { promenade: "Walk to Promenade" },
+            interactables: [
+                {
+                    id: "ship", name: "Scout Ship",
+                    action: function() {
+                        if (partsInstalled >= 3) {
+                            logMessage("<br><span style='color:var(--accent-color); font-size:1.5em'><strong>THE ENGINES ROAR TO LIFE! YOU BLAST OFF INTO THE VOID. YOU WIN!</strong></span>");
+                            document.getElementById("controls").style.display = "none";
+                        } else {
+                            logMessage(`The diagnostic computer states you need the following parts to launch: <br><span class='alert'>- ${partsNeededForShip.join("<br>- ")}</span>`);
+                        }
+                    }
+                },
+                {
+                    id: "crate", name: "Metal Crate",
+                    action: function() {
+                        if (flags.crate_open) logMessage("The crate is empty.");
+                        else if (inventory.includes("Crowbar")) {
+                            logMessage("You pry the crate open with the Crowbar. You found some <span class='highlight'>Ignition Wire</span>!");
+                            flags.crate_open = true;
+                            takeItem("Ignition Wire");
+                        } else logMessage("It's sealed tight. You need a lever-based prying tool.");
+                    }
+                }
+            ]
+        },
+        promenade: {
+            title: "Central Promenade",
+            description: "A decaying commercial hub. A homicidal <span class='highlight'>Janitor Bot</span> blocks an old tech shop. There is a <span class='highlight'>Pile of Debris</span>.",
+            exits: { docking_bay: "To Docking Bay", quarters: "To Crew Quarters", cantina: "To The Cantina", medbay: "To MedBay", engineering: "To Engineering", lab: "To Science Lab", hydroponics: "To Hydroponics", security: "To Security", airloo: "To Airloo" },
+            interactables: [
+                {
+                    id: "bot", name: "Janitor Bot",
+                    action: function() {
+                        if (flags.bot_shorted) logMessage("The bot is a sparking, smoking ruin.");
+                        else if (inventory.includes("Cup of Sludge")) {
+                            logMessage("You throw the corrosive liquid onto the robot. It explodes! You pick up its shiny <span class='highlight'>Flux Capacitor</span>.");
+                            flags.bot_shorted = true;
+                            removeItem("Cup of Sludge");
+                            takeItem("Flux Capacitor");
+                        } else logMessage("The bot brandishes a mop. <span class='npc-text'>'PREPARE TO BE SANITIZED.'</span> You need to short it out with liquid.");
+                    }
+                },
+                {
+                    id: "rubble", name: "Pile of Debris",
+                    action: function() {
+                        if (!flags.rubble_searched) {
+                            logMessage("You sift through the trash and find a... <span class='highlight'>Rubber Chicken with a Pulley in the Middle</span>.");
+                            flags.rubble_searched = true; takeItem("Rubber Chicken");
+                        } else logMessage("Nothing else of value here.");
+                    }
+                }
+            ]
+        },
+        cantina: {
+            title: "The Rusty Thruster Cantina",
+            description: "A dive bar for scum and villainy. <span class='highlight'>Blorp</span> the bartender is cleaning a mug with a heavy-duty <span class='highlight'>Plunger</span>. There's a <span class='highlight'>Toolbox</span> and a dark <span class='highlight'>Corner</span>.",
+            exits: { promenade: "Back to Promenade" },
+            interactables: [
+                {
+                    id: "blorp", name: "Blorp (Bartender)",
+                    action: function() {
+                        if (inventory.includes("Cuban-Sector Cigar")) {
+                            logMessage("<span class='npc-text'>'Whoa, a real Cuban-Sector Cigar?! Deal!'</span> Blorp takes the cigar and tosses you the <span class='highlight'>Plunger</span>.");
+                            removeItem("Cuban-Sector Cigar"); takeItem("Plunger");
+                        } else if (!flags.spoke_to_blorp) {
+                            logMessage("<span class='npc-text'>'We don't serve your kind. Take this and stop bothering me.'</span> He tosses you a <span class='highlight'>Space Coin</span>. He mentions he won't part with his Plunger for anything less than a rare space-smoke.");
+                            flags.spoke_to_blorp = true; takeItem("Space Coin");
+                        } else logMessage("<span class='npc-text'>'I'm only trading this plunger for a rare cigar. Otherwise, scram.'</span>");
+                    }
+                },
+                {
+                    id: "toolbox", name: "Toolbox",
+                    action: function() {
+                        if (!flags.toolbox_searched) { logMessage("You steal a <span class='highlight'>Wrench</span>."); flags.toolbox_searched = true; takeItem("Wrench"); } 
+                        else logMessage("Just rusty screws.");
+                    }
+                },
+                {
+                    id: "corner", name: "Dark Corner",
+                    action: function() {
+                        if (!flags.corner_searched) { logMessage("You find a heavy steel <span class='highlight'>Crowbar</span>."); flags.corner_searched = true; takeItem("Crowbar"); } 
+                        else logMessage("It's empty.");
+                    }
+                }
+            ]
+        },
+        medbay: {
+            title: "MedBay 4",
+            description: "An alien named <span class='highlight'>Zyx</span> is hiccuping loudly on an exam table. There is a medical <span class='highlight'>Cabinet</span>.",
+            exits: { promenade: "Back to Promenade" },
+            interactables: [
+                {
+                    id: "zyx", name: "Zyx (Patient)",
+                    action: function() {
+                        if (flags.hiccups_cured) logMessage("<span class='npc-text'>'Thanks for curing me!'</span>");
+                        else if (inventory.includes("Rubber Chicken")) {
+                            logMessage("You thrust the Rubber Chicken into Zyx's face! <span class='npc-text'>'GAAAAH!'</span> Zyx screams. <span class='npc-text'>'My hiccups are gone! Take these <span class='highlight'>Heat-Proof Gloves</span>!'</span>");
+                            flags.hiccups_cured = true; takeItem("Heat-Proof Gloves");
+                        } else logMessage("<span class='npc-text'>'*HIC* I need to be frightened to cure these space-hiccups. *HIC*'</span>");
+                    }
+                },
+                {
+                    id: "cabinet", name: "Medical Cabinet",
+                    action: function() {
+                        if (!flags.cabinet_searched) { logMessage("You find some <span class='highlight'>Alien Antacid</span>."); flags.cabinet_searched = true; takeItem("Alien Antacid"); }
+                        else logMessage("Just expired bandages.");
+                    }
+                }
+            ]
+        },
+        quarters: {
+            title: "Crew Quarters",
+            description: "Messy bunks. A <span class='highlight'>Vending Machine</span> hums loudly. There's an <span class='highlight'>Officer's Corpse</span> on the couch and an unmade <span class='highlight'>Bunk</span>.",
+            exits: { promenade: "Return to Promenade" },
+            interactables: [
+                {
+                    id: "corpse", name: "Officer's Corpse",
+                    action: function() {
+                        if (!flags.corpse_looted) { logMessage("You loot the body and find an <span class='highlight'>ID Keycard</span>."); flags.corpse_looted = true; takeItem("ID Keycard"); }
+                        else logMessage("He looks peaceful.");
+                    }
+                },
+                {
+                    id: "vending", name: "Vending Machine",
+                    action: function() {
+                        if (flags.got_drink && !inventory.includes("Cup of Sludge") && (!flags.bot_shorted || !flags.plant_dead)) { logMessage("The machine dispenses a refill of Sludge."); takeItem("Cup of Sludge"); }
+                        else if (flags.got_drink) logMessage("Out of stock.");
+                        else if (inventory.includes("Space Coin")) {
+                            logMessage("You insert the coin. A <span class='highlight'>Cup of Sludge</span> drops out.");
+                            flags.got_drink = true; removeItem("Space Coin"); takeItem("Cup of Sludge");
+                        } else logMessage("Needs a Space Coin.");
+                    }
+                },
+                {
+                    id: "bunk", name: "Unmade Bunk",
+                    action: function() {
+                        if (!flags.bunk_searched) { logMessage("You rummage the sheets and find a <span class='highlight'>Flashlight (Dead)</span>."); flags.bunk_searched = true; takeItem("Flashlight (Dead)"); }
+                        else logMessage("Gross.");
+                    }
+                }
+            ]
+        },
+        engineering: {
+            title: "Engineering Deck",
+            description: "A <span class='highlight'>Plasma Wiggle-Pin</span> is bolted into the glowing, white-hot reactor.",
+            exits: { promenade: "Back to Promenade" },
+            interactables: [
+                {
+                    id: "reactor", name: "Reactor Console",
+                    action: function() {
+                        if (flags.got_pin) logMessage("Dismantled.");
+                        else if (inventory.includes("Wrench") && inventory.includes("Heat-Proof Gloves")) {
+                            logMessage("Wearing the gloves, you unbolt the machinery. You obtained the <span class='highlight'>Plasma Wiggle-Pin</span>!");
+                            flags.got_pin = true; takeItem("Plasma Wiggle-Pin");
+                        } else logMessage("It's bolted tight and too hot to touch. You need a Wrench AND Heat-Proof Gloves.");
+                    }
+                }
+            ]
+        },
+        lab: {
+            title: "Science Lab",
+            description: "A creepy laboratory. There is a <span class='highlight'>Chemistry Set</span>. The back wall is completely shrouded in <span class='highlight'>Darkness</span>.",
+            exits: { promenade: "Back to Promenade" },
+            interactables: [
+                {
+                    id: "chem", name: "Chemistry Set",
+                    action: function() {
+                        if (inventory.includes("Cup of Sludge") && inventory.includes("Alien Antacid")) {
+                            logMessage("You mix the Sludge and the Antacid in a beaker. It violently bubbles and turns bright green. You crafted <span class='highlight'>Toxic Weedkiller</span>!");
+                            removeItem("Cup of Sludge"); removeItem("Alien Antacid"); takeItem("Toxic Weedkiller");
+                        } else logMessage("You need a highly acidic liquid and a strong alkaline base to craft anything useful here.");
+                    }
+                },
+                {
+                    id: "darkness", name: "Dark Wall",
+                    action: function() {
+                        if (inventory.includes("Flashlight (Working)")) {
+                            logMessage("You shine the flashlight on the wall. Written in alien blood is the code: <strong>0451</strong>.");
+                            flags.safe_code_known = true;
+                        } else logMessage("It is pitch black. You are likely to be eaten by a grue. You need a light source.");
+                    }
+                }
+            ]
+        },
+        hydroponics: {
+            title: "Hydroponics Bay",
+            description: "Overgrown and humid. A giant, vicious <span class='highlight'>Mutant Plant</span> has wrapped its vines around an <span class='highlight'>O2 Scrubber</span>.",
+            exits: { promenade: "Back to Promenade" },
+            interactables: [
+                {
+                    id: "plant", name: "Mutant Plant",
+                    action: function() {
+                        if (flags.plant_dead) logMessage("The plant is a withered, brown husk.");
+                        else if (inventory.includes("Toxic Weedkiller")) {
+                            logMessage("You pour the Weedkiller on the plant's roots. It shrieks and instantly withers away, dropping the <span class='highlight'>O2 Scrubber</span>.");
+                            flags.plant_dead = true; removeItem("Toxic Weedkiller"); takeItem("O2 Scrubber");
+                        } else logMessage("It snaps at you with razor-sharp teeth. Conventional weapons won't work. You need strong chemical warfare.");
+                    }
+                }
+            ]
+        },
+        security: {
+            title: "Security Office",
+            description: "Monitors display static. There is a heavy steel <span class='highlight'>Safe</span> and a <span class='highlight'>Security Desk</span>.",
+            exits: { promenade: "Back to Promenade" },
+            interactables: [
+                {
+                    id: "safe", name: "Steel Safe",
+                    action: function() {
+                        if (flags.safe_open) logMessage("The safe is empty.");
+                        else if (flags.safe_code_known) {
+                            logMessage("You punch in 0451. The safe clicks open! Inside is a <span class='highlight'>Quantum CPU</span>.");
+                            flags.safe_open = true; takeItem("Quantum CPU");
+                        } else logMessage("It requires a 4-digit numeric code. You don't know it.");
+                    }
+                },
+                {
+                    id: "desk", name: "Security Desk",
+                    action: function() {
+                        if (!flags.desk_searched) {
+                            logMessage("You check the drawers and find the Chief's secret stash: A <span class='highlight'>Cuban-Sector Cigar</span>.");
+                            flags.desk_searched = true; takeItem("Cuban-Sector Cigar");
+                        } else logMessage("Nothing but parking tickets.");
+                    }
+                }
+            ]
+        },
+        airloo: {
+            title: "The Airloo",
+            description: "A zero-gravity restroom. It smells terrible. There is a clogged <span class='highlight'>Toilet</span> and a high-voltage <span class='highlight'>Hand Dryer</span>.",
+            exits: { promenade: "Back to Promenade" },
+            interactables: [
+                {
+                    id: "toilet", name: "Clogged Toilet",
+                    action: function() {
+                        if (flags.toilet_plunged) logMessage("The toilet water is flowing freely now. You don't want to look closer.");
+                        else if (inventory.includes("Plunger")) {
+                            logMessage("You go to war with the plumbing. *SCHLUCK*. Something dislodges! You reach in (gross) and pull out a <span class='highlight'>Thrust-O-Matic Nozzle</span>.");
+                            flags.toilet_plunged = true; takeItem("Thrust-O-Matic Nozzle");
+                        } else logMessage("Something metallic is wedged deep down in the pipe. You need suction to pull it out.");
+                    }
+                },
+                {
+                    id: "dryer", name: "Hand Dryer",
+                    action: function() {
+                        if (inventory.includes("Flashlight (Dead)")) {
+                            logMessage("You jam the flashlight into the 50,000-volt hand dryer. Sparks fly! It is now a <span class='highlight'>Flashlight (Working)</span>.");
+                            removeItem("Flashlight (Dead)"); takeItem("Flashlight (Working)");
+                        } else logMessage("It blows incredibly hot, electrically-charged air.");
+                    }
+                }
+            ]
+        }
+    };
+
+    function updateUI() {
+        const navContainer = document.getElementById("nav-buttons");
+        const interactContainer = document.getElementById("interact-buttons");
+        const inventoryContainer = document.getElementById("inventory-items");
+        const viewport = document.getElementById("viewport");
+        const neededPartsEl = document.getElementById("needed-parts-list");
+
+        if (!navContainer || !interactContainer || !inventoryContainer || !viewport) return;
+
+        navContainer.innerHTML = "";
+        interactContainer.innerHTML = "";
+        inventoryContainer.innerHTML = "";
+
+        const room = rooms[currentRoom];
+
+        if (!viewport.innerHTML.includes(room.title)) {
+            clearViewport();
+            logMessage(`<div class='room-title'>${room.title}</div>`);
+            logMessage(room.description);
+            if (currentRoom === "docking_bay") {
+                logMessage(`* The ship diagnostic requires: <span class='highlight' id="needed-parts-list">${partsNeededForShip.join(", ")}</span>`);
+            }
+        } else if (currentRoom === "docking_bay" && neededPartsEl) {
+            neededPartsEl.innerText = partsNeededForShip.join(", ");
+        }
+
+        for (const [dest, label] of Object.entries(room.exits)) {
+            const btn = document.createElement("button");
+            btn.className = "action-btn";
+            btn.innerText = label;
+            btn.onclick = () => tryMove(dest);
+            navContainer.appendChild(btn);
+        }
+
+        room.interactables.forEach(item => {
+            const btn = document.createElement("button");
+            btn.className = "action-btn";
+            btn.innerText = "Interact: " + item.name;
+            btn.onclick = () => item.action();
+            interactContainer.appendChild(btn);
+        });
+
+        if (inventory.length === 0) {
+            inventoryContainer.innerHTML = "<p style='color: #555; text-align:center;'>Empty pockets</p>";
+        } else {
+            inventory.forEach(item => {
+                const btn = document.createElement("button");
+                btn.className = "action-btn";
+                btn.innerText = item;
+                
+                if (currentRoom === "docking_bay" && partsNeededForShip.includes(item)) {
+                    btn.onclick = function() {
+                        logMessage(`You slam the ${item} into the ship's subsystem. It locks into place!`);
+                        partsNeededForShip = partsNeededForShip.filter(p => p !== item);
+                        partsInstalled++;
+                        removeItem(item);
+                        
+                        if (partsInstalled === 3) {
+                            logMessage("<br><span style='color:var(--accent-color)'>The ship is fully repaired! Click on the <strong>Scout Ship</strong> to launch.</span>");
+                        } else {
+                            logMessage(`Parts still needed: <span class='alert'>${partsNeededForShip.join(", ")}</span>`);
+                        }
+                    };
+                    btn.innerText += " (Install)";
+                } else {
+                    btn.onclick = () => logMessage(`You look at the ${item}. Yep, it's a ${item}.`);
+                }
+                
+                inventoryContainer.appendChild(btn);
+            });
+        }
+    }
+
+    function tryMove(destination) {
+        if (destination === "engineering" && !flags.engineering_unlocked) {
+            if (inventory.includes("ID Keycard")) {
+                logMessage("You swipe the ID Keycard. The heavy blast doors to Engineering hiss open!");
+                flags.engineering_unlocked = true;
+            } else {
+                logMessage("The door to Engineering requires an ID Keycard."); return; 
+            }
+        }
+        if (destination === "security" && !flags.security_unlocked) {
+            if (inventory.includes("ID Keycard")) {
+                logMessage("You swipe the ID Keycard. The Security Office doors slide open.");
+                flags.security_unlocked = true;
+            } else {
+                logMessage("The door to Security requires an ID Keycard."); return;
+            }
+        }
+        
+        currentRoom = destination;
+        clearViewport();
+        updateUI();
+    }
+
+    // Populate initial parts list text on load
+    window.addEventListener("DOMContentLoaded", () => {
+        const partsEl = document.getElementById("needed-parts-list");
+        if (partsEl) partsEl.innerText = partsNeededForShip.join(", ");
+    });
+</script>
+</body>
+</html>

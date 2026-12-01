@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Space 81 - Advanced Edition</title>
+    <style>
+        body {
+            background-color: #050510; color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; margin: 0; overflow: hidden; box-sizing: border-box;
+        }
+        #game-container {
+            display: flex; gap: 20px; background: #111; padding: 20px;
+            border: 2px solid #00ffcc; border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2); max-height: 95vh;
+        }
+        #left-panel { display: flex; flex-direction: column; align-items: center; }
+        #map-title { font-size: 1.2rem; margin-bottom: 10px; font-weight: bold; }
+        #grid {
+            display: grid; grid-template-columns: repeat(9, 35px); grid-template-rows: repeat(9, 35px);
+            gap: 2px; background: #222; padding: 2px; border: 1px solid #444;
+        }
+        .cell {
+            width: 35px; height: 35px; background: #000; display: flex;
+            justify-content: center; align-items: center; font-size: 18px;
+            font-weight: bold; user-select: none;
+        }
+        .player { color: #fff; text-shadow: 0 0 5px #fff; }
+        .friendly { color: #0f0; } .hostile { color: #f00; }
+        .trader { color: #ff0; } .pirate { color: #d0d; }
+        .visited { background: #0a1a1a; cursor: help; }
+        .visited:hover { background: #1a3a3a; }
+        .fog { color: #222 !important; }
+        .current-sys { outline: 2px solid #fff; z-index: 10; cursor: pointer; }
+        .galaxy-count { color: #0cf; font-size: 14px; }
+        
+        #controls {
+            margin-top: 15px; display: grid; grid-template-columns: repeat(3, 40px);
+            gap: 5px; text-align: center;
+        }
+        .btn {
+            background: #222; color: #00ffcc; border: 1px solid #00ffcc;
+            padding: 8px; cursor: pointer; font-weight: bold; border-radius: 4px;
+        }
+        .btn:hover:not(:disabled) { background: #00ffcc; color: #000; }
+        .btn:disabled { color: #555; border-color: #555; cursor: not-allowed; }
+        
+        #right-panel { width: 450px; display: flex; flex-direction: column; gap: 10px; }
+        .panel-box { border: 1px solid #444; padding: 10px; background: #0a0a0a; }
+        h3 { margin: 0 0 8px 0; border-bottom: 1px solid #444; padding-bottom: 4px; font-size: 1rem;}
+        
+        #stats-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 0.85rem;
+        }
+        .stat-highlight { color: #fff; }
+        
+        #log {
+            height: 180px; overflow-y: auto; font-size: 0.85rem;
+            display: flex; flex-direction: column; gap: 4px;
+        }
+        .log-entry { margin: 0; }
+        #action-panel { display: flex; flex-direction: column; gap: 5px; max-height: 200px; overflow-y:auto; }
+        .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .mine-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    </style>
+<style>
+.detour-return{display:block;flex:none;align-self:center;color:#fff;background:#222;border:1px solid #777;border-radius:5px;padding:8px 12px;margin:6px;font:14px system-ui;text-decoration:none;z-index:20}.detour-return:focus-visible{outline:2px solid white;outline-offset:2px} body{height:auto;min-height:100dvh;overflow:auto} #game-container{max-height:none;box-sizing:border-box;max-width:100%} #right-panel{min-width:0} @media(max-width:850px){#game-container{flex-direction:column;width:100%;padding:10px} #right-panel{width:100%} #grid{grid-template-columns:repeat(9,min(35px,8vw));grid-template-rows:repeat(9,min(35px,8vw))} .cell{width:100%;height:100%}} body{flex-direction:column;align-items:center;justify-content:flex-start}
+</style>
+</head>
+<body>
+<a class="detour-return" href="./">← Back to The Infinite Detour games</a>
+
+<div id="game-container">
+    <div id="left-panel">
+        <div id="map-title">System View</div>
+        <div id="grid"></div>
+        <div style="margin-top: 10px; width: 100%; display: flex; gap: 5px;">
+            <button class="btn" id="toggle-map-btn" style="flex-grow: 1;" onclick="toggleView()">Galaxy Map</button>
+        </div>
+        <div id="controls">
+            <button class="btn" id="btn-q" onclick="tryMove(-1, -1)">Q</button>
+            <button class="btn" onclick="tryMove(0, -1)">W</button>
+            <button class="btn" id="btn-e" onclick="tryMove(1, -1)">E</button>
+            <button class="btn" onclick="tryMove(-1, 0)">A</button>
+            <button class="btn" onclick="tryMove(0, 0)">S</button>
+            <button class="btn" onclick="tryMove(1, 0)">D</button>
+            <button class="btn" id="btn-z" onclick="tryMove(-1, 1)">Z</button>
+            <button class="btn" onclick="tryMove(0, 1)">X</button>
+            <button class="btn" id="btn-c" onclick="tryMove(1, 1)">C</button>
+        </div>
+        <div style="margin-top: 10px; display: flex; gap: 5px; width:100%;">
+            <button class="btn" style="flex-grow: 1; font-size: 0.7rem;" onclick="saveGame()">Save</button>
+            <button class="btn" style="flex-grow: 1; font-size: 0.7rem;" onclick="loadGame()">Load</button>
+        </div>
+    </div>
+    
+    <div id="right-panel">
+        <div class="panel-box">
+            <h3>Ship Computer & Inventory</h3>
+            <div id="stats-grid">
+                <div>Hull: <span class="stat-highlight" id="st-hull"></span></div>
+                <div>Shields: <span class="stat-highlight" id="st-shields" style="color:#0cf;"></span></div>
+                
+                <div>Fuel: <span class="stat-highlight" id="st-fuel"></span></div>
+                <div>Hypercells: <span class="stat-highlight" id="st-cells" style="color:#f0f;"></span></div>
+                
+                <div>Credits: <span class="stat-highlight" id="st-cred" style="color:#ff0;"></span></div>
+                <div>Ore: <span class="stat-highlight" id="st-ore"></span></div>
+                
+                <div>Armor: <span class="stat-highlight" id="st-armor"></span></div>
+                <div>Lasers: Lvl <span class="stat-highlight" id="st-lasers"></span></div>
+                
+                <div style="grid-column: span 2; border-top: 1px solid #333; margin-top:4px; padding-top:4px;">
+                    Arsenal: 
+                    <span style="color:#f55;">Torp: <span id="st-torp">0</span></span> | 
+                    <span style="color:#5cf;">EMP: <span id="st-emp">0</span></span> | 
+                    <span style="color:#aaa;">Smoke: <span id="st-smoke">0</span></span>
+                </div>
+                <div style="grid-column: span 2; color: #0f0;">
+                    Artifacts Found: <span id="st-art">0</span> / 3
+                </div>
+            </div>
+        </div>
+        
+        <div class="panel-box" style="flex-grow: 1;">
+            <h3>Command Log</h3>
+            <div id="log"></div>
+        </div>
+
+        <div class="panel-box" id="action-container" style="display: none;">
+            <h3 id="action-title">Actions</h3>
+            <div id="action-panel"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Game State
+    const GALAXY_SIZE = 9;
+    const SYSTEM_SIZE = 9;
+    let galaxy = [];
+    
+    let p = {
+        gx: 4, gy: 4, sx: 4, sy: 4,
+        hull: 100, maxHull: 100, shields: 0, maxShields: 0, armor: 0,
+        fuel: 60, maxFuel: 100, hypercells: 5, credits: 30, ore: 0, artifacts: 0,
+        lasers: 10, torpedoes: 1, emps: 1, smokes: 1,
+        scanners: false, engines: false, // upgrades
+        mode: 'system', inCombat: false, activeEnemy: null
+    };
+
+    function init() {
+        galaxy = [];
+        for (let y = 0; y < GALAXY_SIZE; y++) {
+            let row = [];
+            for (let x = 0; x < GALAXY_SIZE; x++) row.push(generateSystem(x, y));
+            galaxy.push(row);
+        }
+        
+        // Place 3 Artifacts
+        let arts = 0;
+        while(arts < 3) {
+            let gx = Math.floor(Math.random()*GALAXY_SIZE);
+            let gy = Math.floor(Math.random()*GALAXY_SIZE);
+            if (gx===4 && gy===4) continue;
+            let planets = galaxy[gy][gx].entities.filter(e => e.type === 'planet');
+            if (planets.length > 0 && !planets[0].hasArtifact) {
+                planets[0].hasArtifact = true; arts++;
+            }
+        }
+
+        // Place Boss
+        let corners = [[0,0], [0,8], [8,0], [8,8]];
+        let bc = corners[Math.floor(Math.random()*corners.length)];
+        galaxy[bc[1]][bc[0]].entities.push({ 
+            type: 'pirate', tier: 'boss', name: 'THE PIRATE LORD', 
+            hp: 400, maxHp: 400, dmg: 40, x: 4, y: 4 
+        });
+
+        galaxy[4][4].visited = true;
+        logMsg("System initialized. Welcome to Deep Space 81.", "#00ffcc");
+        logMsg("Goal: Return 3 Artifacts to Earth (4-4), or slay the Pirate Lord.", "#fff");
+        updateUI();
+    }
+
+    function generateSystem(gx, gy) {
+        let sys = { visited: false, entities: [] };
+        if (gx === 4 && gy === 4) {
+            sys.entities.push({ type: 'planet', faction: 'friendly', name: 'Earth Prime', x: 4, y: 4 });
+            return sys;
+        }
+
+        let numPlanets = Math.floor(Math.random() * 4);
+        for (let i = 0; i < numPlanets; i++) {
+            let pos = getUniquePos(sys);
+            sys.entities.push({ type: 'planet', faction: Math.random() > 0.5 ? 'friendly' : 'hostile', x: pos.x, y: pos.y, mined: false });
+        }
+        if (Math.random() > 0.6) {
+            let pos = getUniquePos(sys);
+            sys.entities.push({ type: 'trader', x: pos.x, y: pos.y });
+        }
+        if (Math.random() > 0.5) {
+            let pos = getUniquePos(sys);
+            let roll = Math.random();
+            let tier = roll > 0.8 ? 'dreadnought' : (roll > 0.4 ? 'fighter' : 'scout');
+            let stats = {
+                'scout': { hp: 30, dmg: 8, name: 'Pirate Scout' },
+                'fighter': { hp: 70, dmg: 15, name: 'Pirate Fighter' },
+                'dreadnought': { hp: 150, dmg: 25, name: 'Pirate Dreadnought' }
+            }[tier];
+            sys.entities.push({ type: 'pirate', tier: tier, name: stats.name, hp: stats.hp, maxHp: stats.hp, dmg: stats.dmg, x: pos.x, y: pos.y, stunned: false });
+        }
+        return sys;
+    }
+
+    function getUniquePos(sys) {
+        let pos, occupied = true;
+        while (occupied) {
+            pos = { x: Math.floor(Math.random() * SYSTEM_SIZE), y: Math.floor(Math.random() * SYSTEM_SIZE) };
+            occupied = sys.entities.some(e => e.x === pos.x && e.y === pos.y);
+            if (pos.x === 4 && pos.y === 4) occupied = true; 
+        }
+        return pos;
+    }
+
+    function toggleView() {
+        if (p.inCombat) return logMsg("Cannot open galaxy map during combat!", "#f00");
+        p.mode = p.mode === 'system' ? 'galaxy' : 'system';
+        document.getElementById('toggle-map-btn').innerText = p.mode === 'system' ? "Galaxy Map" : "System Map";
+        document.getElementById('action-container').style.display = 'none';
+        updateUI();
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (document.activeElement.tagName === 'BUTTON') return;
+        let key = e.key.toLowerCase();
+        if (["w","arrowup"].includes(key)) tryMove(0, -1);
+        if (["s","arrowdown"].includes(key)) tryMove(0, 1);
+        if (["a","arrowleft"].includes(key)) tryMove(-1, 0);
+        if (["d","arrowright"].includes(key)) tryMove(1, 0);
+        if (key === 'q') tryMove(-1, -1);
+        if (key === 'e') tryMove(1, -1);
+        if (key === 'z') tryMove(-1, 1);
+        if (key === 'c') tryMove(1, 1);
+    });
+
+    function tryMove(dx, dy) {
+        if (p.inCombat) return logMsg("Locked in combat!", "#f00");
+        if (dx === 0 && dy === 0) return; // 'S' wait key
+        if (Math.abs(dx) === 1 && Math.abs(dy) === 1 && !p.engines) return logMsg("Warp Engines required for diagonal flight.", "#888");
+        if (p.mode === 'galaxy') { toggleView(); return; }
+
+        if (p.fuel <= 0) {
+            return showDistressMenu();
+        }
+
+        document.getElementById('action-container').style.display = 'none';
+        let nx = p.sx + dx; let ny = p.sy + dy;
+
+        // Hyperjump
+        if (nx < 0 || nx >= SYSTEM_SIZE || ny < 0 || ny >= SYSTEM_SIZE) {
+            if (p.hypercells <= 0) return showDistressMenu();
+            let ngx = p.gx + (nx < 0 ? -1 : (nx >= SYSTEM_SIZE ? 1 : 0));
+            let ngy = p.gy + (ny < 0 ? -1 : (ny >= SYSTEM_SIZE ? 1 : 0));
+            
+            if (ngx < 0 || ngx >= GALAXY_SIZE || ngy < 0 || ngy >= GALAXY_SIZE) return logMsg("Edge of galaxy reached.", "#f00");
+            
+            p.hypercells--;
+            p.gx = ngx; p.gy = ngy;
+            p.sx = nx < 0 ? SYSTEM_SIZE-1 : (nx >= SYSTEM_SIZE ? 0 : p.sx);
+            p.sy = ny < 0 ? SYSTEM_SIZE-1 : (ny >= SYSTEM_SIZE ? 0 : p.sy);
+            galaxy[p.gy][p.gx].visited = true;
+            logMsg(`Jumped to Sector ${p.gx}-${p.gy}.`, "#f0f");
+        } else {
+            p.fuel--;
+            p.sx = nx; p.sy = ny;
+            if (p.shields > 0 && p.shields < p.maxShields && Math.random() > 0.5) p.shields++; // slow regen
+        }
+        
+        checkEncounters();
+        updateUI();
+    }
+
+    function showDistressMenu() {
+        logMsg("WARNING: Insufficient Fuel/Cells. Must send Distress Beacon.", "#f00");
+        let panel = document.getElementById('action-panel');
+        document.getElementById('action-title').innerText = "SYSTEM FAILURE";
+        document.getElementById('action-container').style.display = 'block';
+        panel.innerHTML = `<button class="btn" onclick="distressBeacon()">Send Distress Beacon</button>`;
+    }
+
+    function distressBeacon() {
+        document.getElementById('action-container').style.display = 'none';
+        p.fuel += 10; p.hypercells += 1;
+        logMsg("Beacon sent. Recovered 10 Fuel and 1 Cell from emergency reserves.", "#ff0");
+        if (Math.random() > 0.25) {
+            logMsg("The beacon attracted a Pirate!", "#f00");
+            let pirate = { type: 'pirate', tier: 'fighter', name: 'Scavenger', hp: 50, maxHp: 50, dmg: 12, x: p.sx, y: p.sy, stunned: false };
+            galaxy[p.gy][p.gx].entities.push(pirate);
+            startCombat(pirate, galaxy[p.gy][p.gx].entities.length - 1);
+        } else {
+            logMsg("No hostiles detected. You are safe... for now.", "#0f0");
+            updateUI();
+        }
+    }
+
+    function checkEncounters() {
+        let sys = galaxy[p.gy][p.gx];
+        let entityIndex = sys.entities.findIndex(e => e.x === p.sx && e.y === p.sy);
+        
+        if (entityIndex !== -1) {
+            let entity = sys.entities[entityIndex];
+            if (entity.type === 'planet') {
+                if (entity.name === 'Earth Prime') return earthMenu();
+                if (entity.faction === 'friendly') return planetMenu(entity);
+                if (entity.faction === 'hostile') {
+                    let dmg = Math.max(1, (10 + Math.floor(Math.random() * 15)) - p.armor);
+                    takeDamage(dmg);
+                    logMsg(`Hostile planet hazard! Took ${dmg} damage!`, "#f00");
+                }
+            } else if (entity.type === 'trader') {
+                openShop();
+            } else if (entity.type === 'pirate') {
+                startCombat(entity, entityIndex);
+            }
+        }
+    }
+
+    function earthMenu() {
+        logMsg("Docked at Earth Prime.", "#0f0");
+        let panel = document.getElementById('action-panel');
+        document.getElementById('action-title').innerText = "EARTH PRIME";
+        document.getElementById('action-container').style.display = 'block';
+        
+        let html = `<button class="btn" onclick="p.hull=p.maxHull; p.fuel=p.maxFuel; updateUI(); logMsg('Fully repaired and refueled!','#0f0');">Free Refit</button>`;
+        if (p.artifacts >= 3) {
+            html += `<button class="btn" style="background:#0f0; color:#000;" onclick="winGame('artifacts')">Deliver Artifacts (WIN)</button>`;
+        }
+        html += `<button class="btn" onclick="document.getElementById('action-container').style.display='none'">Depart</button>`;
+        panel.innerHTML = html;
+    }
+
+    function planetMenu(planet) {
+        if (p.fuel > 0) logMsg("Orbiting friendly planet. Ready to mine.", "#0f0");
+        let panel = document.getElementById('action-panel');
+        document.getElementById('action-title').innerText = "PLANET ORBIT";
+        document.getElementById('action-container').style.display = 'block';
+        
+        let idx = galaxy[p.gy][p.gx].entities.indexOf(planet);
+        
+        panel.innerHTML = `
+            <div class="mine-grid">
+                <button class="btn" onclick="minePlanet(${idx}, 1)" ${p.fuel < 1 ? 'disabled' : ''}>Mine x1<br>(1 Fuel)</button>
+                <button class="btn" onclick="minePlanet(${idx}, 5)" ${p.fuel < 5 ? 'disabled' : ''}>Mine x5<br>(5 Fuel)</button>
+                <button class="btn" onclick="minePlanet(${idx}, 10)" ${p.fuel < 10 ? 'disabled' : ''}>Mine x10<br>(10 Fuel)</button>
+            </div>
+            <button class="btn" style="margin-top:5px; width: 100%;" onclick="document.getElementById('action-container').style.display='none'">Leave Orbit</button>
+        `;
+    }
+
+    function minePlanet(index, times) {
+        if (p.fuel < times) return;
+        p.fuel -= times;
+        
+        let planet = galaxy[p.gy][p.gx].entities[index];
+        let totalMined = 0;
+        
+        // Loop the mining yields for the amount of times pressed
+        for (let i = 0; i < times; i++) {
+            totalMined += 1 + Math.floor(Math.random() * 3);
+        }
+        
+        p.ore += totalMined;
+        logMsg(`Drills ran ${times}x times. Yielded ${totalMined} Ore.`, "#0cf");
+        
+        if (planet.hasArtifact) {
+            planet.hasArtifact = false;
+            p.artifacts++;
+            logMsg("!!! ANCIENT ALIEN ARTIFACT DISCOVERED !!!", "#f0f");
+            alert("You found an Ancient Artifact! Return 3 to Earth Prime to win!");
+        }
+        
+        // Refresh the menu to immediately disable buttons if fuel drops too low
+        planetMenu(planet);
+        updateUI();
+    }
+
+    function openShop() {
+        logMsg("Docked with Trader.", "#ff0");
+        let panel = document.getElementById('action-panel');
+        document.getElementById('action-title').innerText = "TRADER NETWORK";
+        document.getElementById('action-container').style.display = 'block';
+        
+        const b = (name, cost, action, condition=true) => 
+            `<button class="btn" onclick="buy('${action}', ${cost})" ${(!condition || p.credits < cost) ? 'disabled' : ''}>${name} (${cost}¢)</button>`;
+        
+        panel.innerHTML = `
+            <button class="btn" style="grid-column: span 2;" onclick="sellOre()" ${p.ore <=0 ? 'disabled':''}>Sell All Ore (+${p.ore*5}¢)</button>
+            <div class="shop-grid">
+                ${b("Fuel x10", 5, "fuel", p.fuel < p.maxFuel)}
+                ${b("Hypercell", 20, "cell")}
+                ${b("Repair Hull", 25, "repair", p.hull < p.maxHull)}
+                ${b("Upgrade Lasers", 60, "lasers")}
+                ${b("Plasma Torpedo", 40, "torp")}
+                ${b("EMP Torpedo", 25, "emp")}
+                ${b("Smoke Canister", 20, "smoke")}
+                ${b("Armor Plating", 100, "armor")}
+                ${b("Deflector Shields", 150, "shields", p.maxShields===0)}
+                ${b("Deep Scanners", 150, "scanners", !p.scanners)}
+                ${b("Warp Engines", 200, "engines", !p.engines)}
+            </div>
+            <button class="btn" style="margin-top:5px;" onclick="document.getElementById('action-container').style.display='none'">Undock</button>
+        `;
+    }
+
+    function sellOre() {
+        if (p.ore > 0) {
+            let gain = p.ore * 5;
+            p.credits += gain; p.ore = 0;
+            logMsg(`Sold ore for ${gain}¢.`, "#0f0");
+            openShop(); updateUI();
+        }
+    }
+
+    function buy(item, cost) {
+        if (p.credits < cost) return;
+        p.credits -= cost;
+        if (item === 'fuel') p.fuel = Math.min(p.maxFuel, p.fuel + 10);
+        if (item === 'cell') p.hypercells++;
+        if (item === 'repair') p.hull = Math.min(p.maxHull, p.hull + 50);
+        if (item === 'lasers') p.lasers += 5;
+        if (item === 'torp') p.torpedoes++;
+        if (item === 'emp') p.emps++;
+        if (item === 'smoke') p.smokes++;
+        if (item === 'armor') p.armor += 2;
+        if (item === 'shields') { p.maxShields = 50; p.shields = 50; }
+        if (item === 'scanners') p.scanners = true;
+        if (item === 'engines') p.engines = true;
+        
+        logMsg(`Purchase successful.`, "#0cf");
+        openShop(); updateUI();
+    }
+
+    function startCombat(pirate, index) {
+        p.inCombat = true; p.activeEnemy = { ref: pirate, index: index };
+        logMsg(`ENGAGED BY ${pirate.name}!`, "#f00");
+        renderCombat();
+    }
+
+    function renderCombat() {
+        let enemy = p.activeEnemy.ref;
+        let panel = document.getElementById('action-panel');
+        document.getElementById('action-title').innerText = "COMBAT PROTOCOL";
+        document.getElementById('action-container').style.display = 'block';
+        
+        let html = `
+            <div style="color:#d0d; margin-bottom:5px; text-align:center;">
+                <strong>${enemy.name}</strong><br>
+                HP: ${enemy.hp}/${enemy.maxHp} | Dmg: ${enemy.dmg}
+                ${enemy.stunned ? '<br><span style="color:#0cf;">[STUNNED]</span>' : ''}
+            </div>
+            <button class="btn" onclick="combatRound('laser')">Fire Lasers (${p.lasers} dmg)</button>
+            <div class="shop-grid">
+                <button class="btn" style="color:#f55;" onclick="combatRound('torp')" ${p.torpedoes<=0?'disabled':''}>Plasma Torp (75 dmg)</button>
+                <button class="btn" style="color:#5cf;" onclick="combatRound('emp')" ${p.emps<=0?'disabled':''}>EMP (Stun)</button>
+            </div>
+            <div class="shop-grid">
+                <button class="btn" onclick="combatRound('flee')">Flee (Thrusters)</button>
+                <button class="btn" style="color:#aaa;" onclick="combatRound('smoke')" ${p.smokes<=0?'disabled':''}>Smoke (100% Flee)</button>
+            </div>
+        `;
+        panel.innerHTML = html;
+    }
+
+    function combatRound(action) {
+        let enemy = p.activeEnemy.ref;
+        let pDmg = 0;
+
+        // Player Turn
+        if (action === 'laser') pDmg = p.lasers + Math.floor(Math.random() * 5);
+        if (action === 'torp') { p.torpedoes--; pDmg = 75; logMsg("Plasma Torpedo launched!", "#f55"); }
+        if (action === 'emp') { p.emps--; enemy.stunned = true; logMsg("Enemy systems disabled via EMP!", "#5cf"); }
+        if (action === 'smoke') { p.smokes--; logMsg("Deployed Smoke. Escaped safely!", "#aaa"); return endCombat(false); }
+        
+        if (action === 'flee') {
+            let chance = enemy.tier === 'scout' ? 0.25 : (enemy.tier === 'boss' ? 0.0 : 0.5);
+            if (Math.random() < chance) {
+                logMsg("Evaded enemy lock. Escaped!", "#0f0");
+                return endCombat(false);
+            } else {
+                logMsg("Flee attempt failed!", "#f00");
+            }
+        }
+
+        if (pDmg > 0) {
+            enemy.hp -= pDmg;
+            logMsg(`Dealt ${pDmg} damage to ${enemy.name}!`, "#0cf");
+            if (enemy.hp <= 0) {
+                if (enemy.tier === 'boss') return winGame('boss');
+                let bounty = enemy.tier === 'scout' ? 15 : (enemy.tier === 'fighter' ? 40 : 100);
+                p.credits += bounty;
+                logMsg(`Enemy destroyed! Claimed ${bounty}¢ bounty.`, "#0f0");
+                return endCombat(true);
+            }
+        }
+
+        // Enemy Turn
+        if (enemy.stunned) {
+            logMsg(`${enemy.name} is stunned and skips their turn!`, "#5cf");
+            enemy.stunned = false;
+        } else {
+            let eDmg = Math.max(1, (enemy.dmg + Math.floor(Math.random() * 6)) - p.armor);
+            takeDamage(eDmg);
+            logMsg(`${enemy.name} fires! Took ${eDmg} damage!`, "#f00");
+        }
+        
+        renderCombat();
+        updateUI();
+        if (p.hull <= 0) gameOver();
+    }
+
+    function takeDamage(amount) {
+        if (p.shields > 0) {
+            p.shields -= amount;
+            if (p.shields < 0) {
+                p.hull += p.shields; p.shields = 0;
+            }
+        } else {
+            p.hull -= amount;
+        }
+    }
+
+    function endCombat(destroyed) {
+        p.inCombat = false;
+        document.getElementById('action-container').style.display = 'none';
+        if (destroyed) galaxy[p.gy][p.gx].entities.splice(p.activeEnemy.index, 1);
+        else {
+            p.sx = p.sx > 0 ? p.sx - 1 : p.sx + 1;
+        }
+        p.activeEnemy = null;
+        updateUI();
+    }
+
+    function winGame(type) {
+        let msg = type === 'boss' ? "YOU DEFEATED THE PIRATE LORD! THE GALAXY IS SAFE." : "ARTIFACTS SECURED. HUMANITY'S FUTURE IS SAVED.";
+        document.getElementById('game-container').innerHTML = `
+            <div style="text-align:center; width:100%;">
+                <h1 style="color:#0f0;">VICTORY!</h1>
+                <p>${msg}</p>
+                <p>Final Credits: ${p.credits} | Artifacts: ${p.artifacts}/3</p>
+                <button class="btn" onclick="location.reload()">Play Again</button>
+            </div>
+        `;
+    }
+
+    function gameOver() {
+        document.getElementById('game-container').innerHTML = `
+            <div style="text-align:center; width:100%;">
+                <h1 style="color:#f00;">HULL INTEGRITY CRITICAL. SHIP DESTROYED.</h1>
+                <button class="btn" onclick="location.reload()">Restart</button>
+            </div>
+        `;
+    }
+
+    function saveGame() {
+        if (p.inCombat) return logMsg("Cannot save in combat!", "#f00");
+        localStorage.setItem("ds81_save_v2", JSON.stringify({p, galaxy}));
+        logMsg("Game progress saved to computer.", "#0f0");
+    }
+
+    function loadGame() {
+        if (p.inCombat) return logMsg("Cannot load in combat!", "#f00");
+        let saved = localStorage.getItem("ds81_save_v2");
+        if (saved) {
+            let data = JSON.parse(saved);
+            p = data.p; galaxy = data.galaxy;
+            logMsg("Save loaded successfully.", "#0f0");
+            updateUI();
+        } else logMsg("No save file found.", "#f00");
+    }
+
+    function logMsg(msg, color="#fff") {
+        let log = document.getElementById('log');
+        let entry = document.createElement('div');
+        entry.className = "log-entry"; entry.style.color = color;
+        entry.innerText = `> ${msg}`;
+        log.appendChild(entry);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    function updateUI() {
+        document.getElementById('btn-q').disabled = !p.engines;
+        document.getElementById('btn-e').disabled = !p.engines;
+        document.getElementById('btn-z').disabled = !p.engines;
+        document.getElementById('btn-c').disabled = !p.engines;
+
+        document.getElementById('st-hull').innerText = `${p.hull}/${p.maxHull}`;
+        document.getElementById('st-shields').innerText = p.maxShields > 0 ? `${p.shields}/${p.maxShields}` : 'N/A';
+        document.getElementById('st-fuel').innerText = `${p.fuel}/${p.maxFuel}`;
+        document.getElementById('st-cells').innerText = p.hypercells;
+        document.getElementById('st-cred').innerText = p.credits;
+        document.getElementById('st-ore').innerText = p.ore;
+        document.getElementById('st-armor').innerText = p.armor;
+        document.getElementById('st-lasers').innerText = (p.lasers - 5) / 5;
+        document.getElementById('st-torp').innerText = p.torpedoes;
+        document.getElementById('st-emp').innerText = p.emps;
+        document.getElementById('st-smoke').innerText = p.smokes;
+        document.getElementById('st-art').innerText = p.artifacts;
+        
+        let grid = document.getElementById('grid');
+        grid.innerHTML = '';
+
+        if (p.mode === 'galaxy') {
+            document.getElementById('map-title').innerText = "GALAXY MAP";
+            for (let y = 0; y < GALAXY_SIZE; y++) {
+                for (let x = 0; x < GALAXY_SIZE; x++) {
+                    let cell = document.createElement('div');
+                    cell.className = 'cell';
+                    let sys = galaxy[y][x];
+                    
+                    let isScanned = p.scanners && Math.max(Math.abs(p.gx-x), Math.abs(p.gy-y)) <= 1;
+
+                    if (x === p.gx && y === p.gy) {
+                        cell.innerText = '@'; cell.classList.add('player', 'current-sys');
+                    } else if (sys.visited || isScanned) {
+                        let count = sys.entities.length;
+                        cell.innerText = count > 0 ? count : '.';
+                        cell.classList.add('visited');
+                        if (count > 0) cell.classList.add('galaxy-count');
+                        if (!sys.visited) cell.style.opacity = '0.5'; 
+                    }
+                    grid.appendChild(cell);
+                }
+            }
+        } else {
+            document.getElementById('map-title').innerText = `SECTOR ${p.gx}-${p.gy}`;
+            let sys = galaxy[p.gy][p.gx];
+
+            for (let y = 0; y < SYSTEM_SIZE; y++) {
+                for (let x = 0; x < SYSTEM_SIZE; x++) {
+                    let cell = document.createElement('div');
+                    cell.className = 'cell';
+                    let isVisible = Math.max(Math.abs(p.sx - x), Math.abs(p.sy - y)) <= 3;
+
+                    if (x === p.sx && y === p.sy) {
+                        cell.innerText = '@'; cell.classList.add('player');
+                    } else if (isVisible) {
+                        let entity = sys.entities.find(e => e.x === x && e.y === y);
+                        if (entity) {
+                            if (entity.type === 'planet') { cell.innerText = 'O'; cell.classList.add(entity.faction); }
+                            else if (entity.type === 'trader') { cell.innerText = '$'; cell.classList.add('trader'); }
+                            else if (entity.type === 'pirate') { cell.innerText = 'V'; cell.classList.add('pirate'); }
+                        } else {
+                            cell.innerText = '.'; cell.style.color = '#333';
+                        }
+                    } else {
+                        cell.innerText = ' '; cell.classList.add('fog');
+                    }
+                    
+                    cell.onclick = () => {
+                        let dx = x - p.sx; let dy = y - p.sy;
+                        if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) tryMove(dx, dy);
+                    };
+                    grid.appendChild(cell);
+                }
+            }
+        }
+    }
+
+    init();
+</script>
+
+</body>
+</html>

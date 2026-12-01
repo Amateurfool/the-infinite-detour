@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero Rescue: Operation Cavern (Extended Cut)</title>
+    <style>
+        body {
+            margin: 0; background-color: #111; color: #eee;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex; flex-direction: column; align-items: center;
+            height: 100vh; overflow: hidden;
+        }
+        #game-container { position: relative; margin-top: 10px; }
+        canvas {
+            background-color: #444; border: 4px solid #333;
+            border-radius: 8px; box-shadow: 0 0 30px rgba(0, 150, 255, 0.2);
+        }
+        #hud {
+            position: absolute; top: 15px; left: 20px; color: #fff;
+            font-weight: bold; font-size: 16px; pointer-events: none;
+            text-shadow: 1px 1px 2px #000;
+        }
+        #mission-status { color: #0f0; margin-top: 5px; }
+        #instructions {
+            margin-top: 15px; text-align: center; max-width: 800px;
+            background: #222; padding: 15px; border-radius: 8px;
+            border: 1px solid #444; font-size: 14px;
+        }
+        .key { background: #444; padding: 4px 8px; border-radius: 4px; color: #0f0; font-weight: bold; }
+        h2 { margin-top: 0; margin-bottom: 10px; color: #fff; }
+    </style>
+<style>
+.detour-return{display:block;flex:none;align-self:center;color:#fff;background:#222;border:1px solid #777;border-radius:5px;padding:8px 12px;margin:6px;font:14px system-ui;text-decoration:none;z-index:20}.detour-return:focus-visible{outline:2px solid white;outline-offset:2px} body{height:auto;min-height:100dvh;overflow:auto} #game-container{max-width:100%} #gameCanvas{max-width:100%;height:auto;box-sizing:border-box} #instructions{box-sizing:border-box;width:100%}
+</style>
+</head>
+<body>
+<a class="detour-return" href="./">← Back to The Infinite Detour games</a>
+
+<div id="game-container">
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+    <div id="hud">
+        ALT: <span id="alt">0</span> ft<br>
+        SPD: <span id="spd">0</span> knots<br>
+        SYS: <span id="status">NOMINAL</span>
+        <div id="mission-status">RESCUED: 0 / 3</div>
+    </div>
+</div>
+
+<div id="instructions">
+    <h2>AERO RESCUE: OPERATION CAVERN</h2>
+    <p>Controls: <span class="key">UP ARROW</span> Main Throttle | <span class="key">LEFT / RIGHT</span> Cyclic Pitch (Tilt)</p>
+    <p>Mission: Navigate the massive cavern, rescue 3 stranded survivors by landing near them, avoid falling rocks, and land safely at Base B.</p>
+    <p style="color: #bbb; font-size: 0.9em;"><em>Note: The physics are slowed down by 50%. Take your time. Keep speed under 1.5 knots when landing! Press 'R' to restart.</em></p>
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const altDisplay = document.getElementById('alt');
+    const spdDisplay = document.getElementById('spd');
+    const statusDisplay = document.getElementById('status');
+    const missionDisplay = document.getElementById('mission-status');
+
+    // --- World & Camera ---
+    const WORLD_W = 3200;
+    const WORLD_H = 1000;
+    const camera = { x: 0, y: 0, width: 800, height: 500 };
+
+    // --- Core Game State ---
+    let gameState = 'PLAYING'; 
+    let msgTimer = 0;
+    let msgText = "";
+
+    // --- Physics Constants (SLOWED BY 50%) ---
+    const GRAVITY = 0.03;       // Was 0.06
+    const THRUST_POWER = 0.075; // Was 0.15
+    const ROTATION_SPEED = 0.02;// Was 0.04
+    const DRAG = 0.99; 
+    const MAX_SAFE_LANDING_SPEED = 1.5; 
+    const MAX_SAFE_LANDING_ANGLE = 0.35; 
+
+    // --- Entities ---
+    let heli = {
+        x: 200, y: 780, vx: 0, vy: 0, angle: 0,
+        width: 40, height: 20, engineOn: false, rotorAngle: 0, passengers: 0
+    };
+
+    let rocks = [];
+    let survivors = [];
+
+    // Terrain polylines
+    const floor = [
+        {x: 0, y: 800}, {x: 400, y: 800}, {x: 600, y: 700}, {x: 900, y: 700},
+        {x: 1200, y: 900}, {x: 1500, y: 850}, {x: 1800, y: 850}, {x: 2100, y: 500},
+        {x: 2200, y: 600}, {x: 2500, y: 600}, {x: 2600, y: 900}, {x: 3200, y: 900}
+    ];
+
+    const ceil = [
+        {x: 0, y: 300}, {x: 500, y: 400}, {x: 1000, y: 200}, {x: 1500, y: 400},
+        {x: 2100, y: 150}, {x: 2400, y: 300}, {x: 3200, y: 400}
+    ];
+
+    const pads = [
+        {x: 100, y: 800, width: 100, name: 'Pad A'},
+        {x: 2900, y: 900, width: 100, name: 'Base B'}
+    ];
+
+    // --- Input Handling ---
+    const keys = { ArrowUp: false, ArrowLeft: false, ArrowRight: false };
+    window.addEventListener('keydown', (e) => {
+        if (keys.hasOwnProperty(e.key)) { keys[e.key] = true; e.preventDefault(); }
+        if (e.key === 'r' || e.key === 'R') initGame();
+    });
+    window.addEventListener('keyup', (e) => {
+        if (keys.hasOwnProperty(e.key)) { keys[e.key] = false; }
+    });
+
+    function initGame() {
+        heli = { x: 150, y: 780, vx: 0, vy: 0, angle: 0, width: 40, height: 20, engineOn: false, rotorAngle: 0, passengers: 0 };
+        survivors = [
+            {x: 750, y: 700, rescued: false}, // Flat area 1
+            {x: 1650, y: 850, rescued: false},// Flat area 2
+            {x: 2350, y: 600, rescued: false} // Flat area 3
+        ];
+        rocks = [];
+        gameState = 'PLAYING';
+        statusDisplay.innerText = "NOMINAL";
+        statusDisplay.style.color = "#0f0";
+        missionDisplay.innerText = "RESCUED: 0 / 3";
+    }
+
+    function getSpeed() { return Math.sqrt(heli.vx * heli.vx + heli.vy * heli.vy); }
+
+    function getTerrainY(x, arr) {
+        if (x <= arr[0].x) return arr[0].y;
+        if (x >= arr[arr.length-1].x) return arr[arr.length-1].y;
+        for (let i=0; i<arr.length-1; i++) {
+            if (x >= arr[i].x && x <= arr[i+1].x) {
+                let t = (x - arr[i].x) / (arr[i+1].x - arr[i].x);
+                return arr[i].y + t * (arr[i+1].y - arr[i].y);
+            }
+        }
+        return 0;
+    }
+
+    function checkCollisions() {
+        let currentFloorY = getTerrainY(heli.x, floor);
+        let currentCeilY = getTerrainY(heli.x, ceil);
+
+        // Ceiling collision
+        if (heli.y - heli.height/2 <= currentCeilY) return 'CRASHED';
+
+        // Ground / Pad collision
+        if (heli.y + heli.height/2 >= currentFloorY) {
+            const speed = getSpeed();
+            if (speed > MAX_SAFE_LANDING_SPEED || Math.abs(heli.angle) > MAX_SAFE_LANDING_ANGLE) {
+                return 'CRASHED';
+            }
+            
+            // Ground physics
+            heli.vy = 0; heli.vx *= 0.85; heli.angle *= 0.8;
+            heli.y = currentFloorY - heli.height/2;
+            
+            // Rescue Logic
+            for(let s of survivors) {
+                if (!s.rescued && Math.abs(heli.x - s.x) < 60) {
+                    s.rescued = true; heli.passengers++;
+                    msgText = "SURVIVOR SECURED!"; msgTimer = 120;
+                    missionDisplay.innerText = `RESCUED: ${heli.passengers} / 3`;
+                }
+            }
+
+            // End Mission Check
+            if (heli.passengers >= 3 && heli.x > pads[1].x && heli.x < pads[1].x + pads[1].width && speed < 0.1) {
+                return 'MISSION_COMPLETE';
+            }
+            return 'TOUCHDOWN';
+        }
+
+        // Rock collision
+        for (let r of rocks) {
+            let dx = r.x - heli.x; let dy = r.y - heli.y;
+            if (dx*dx + dy*dy < (r.radius + 15)*(r.radius + 15)) return 'CRASHED';
+        }
+
+        // Boundaries
+        if (heli.x < 0 || heli.x > WORLD_W) return 'CRASHED';
+        
+        return 'PLAYING';
+    }
+
+    function update() {
+        if (gameState !== 'PLAYING' && gameState !== 'TOUCHDOWN') return;
+        if (msgTimer > 0) msgTimer--;
+
+        // Engine Input
+        heli.engineOn = keys.ArrowUp;
+        if (keys.ArrowLeft) heli.angle -= ROTATION_SPEED;
+        if (keys.ArrowRight) heli.angle += ROTATION_SPEED;
+
+        if (heli.engineOn) {
+            heli.vx += Math.sin(heli.angle) * THRUST_POWER;
+            heli.vy -= Math.cos(heli.angle) * THRUST_POWER;
+        }
+
+        heli.vy += GRAVITY;
+        heli.vx *= DRAG; heli.vy *= DRAG;
+        heli.x += heli.vx; heli.y += heli.vy;
+
+        // Halved rotor animation speed
+        heli.rotorAngle += heli.engineOn ? 0.3 : 0.075; 
+
+        // Hazard Generator (Falling Rocks)
+        if (Math.random() < 0.015) { // 1.5% chance per frame
+            let rockX = camera.x + Math.random() * canvas.width;
+            let rockY = getTerrainY(rockX, ceil) - 10; 
+            rocks.push({ x: rockX, y: rockY, vy: Math.random(), radius: Math.random() * 4 + 4 });
+        }
+        for (let i = rocks.length - 1; i >= 0; i--) {
+            rocks[i].vy += GRAVITY;
+            rocks[i].y += rocks[i].vy;
+            if (rocks[i].y > getTerrainY(rocks[i].x, floor)) rocks.splice(i, 1);
+        }
+
+        // Resolve Collisions
+        let col = checkCollisions();
+        if (col === 'CRASHED') {
+            gameState = 'CRASHED';
+            statusDisplay.innerText = "CRITICAL FAILURE (R to Restart)";
+            statusDisplay.style.color = "red";
+        } else if (col === 'MISSION_COMPLETE') {
+            gameState = 'MISSION_COMPLETE';
+            statusDisplay.innerText = "MISSION SUCCESS (R to Restart)";
+            statusDisplay.style.color = "green";
+        } else if (col === 'TOUCHDOWN') {
+            gameState = 'PLAYING'; 
+        }
+
+        // Update Camera (Lock to world bounds)
+        camera.x = Math.max(0, Math.min(heli.x - canvas.width / 2, WORLD_W - canvas.width));
+        camera.y = Math.max(0, Math.min(heli.y - canvas.height / 2, WORLD_H - canvas.height));
+
+        // HUD Updates
+        altDisplay.innerText = Math.max(0, Math.floor(getTerrainY(heli.x, floor) - (heli.y + heli.height/2)));
+        spdDisplay.innerText = Math.floor(getSpeed() * 10);
+    }
+
+    function draw() {
+        // --- 1. Background ---
+        ctx.fillStyle = '#222';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // --- 2. World Space Rendering ---
+        ctx.save();
+        ctx.translate(-camera.x, -camera.y);
+
+        // Cavern Background Details
+        ctx.fillStyle = '#2a2a2a';
+        ctx.beginPath(); ctx.arc(1200, 600, 400, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(2200, 500, 300, 0, Math.PI*2); ctx.fill();
+
+        // Terrain (Floor)
+        ctx.fillStyle = '#3E5F3B'; 
+        ctx.beginPath();
+        ctx.moveTo(floor[0].x, WORLD_H);
+        for(let p of floor) ctx.lineTo(p.x, p.y);
+        ctx.lineTo(WORLD_W, WORLD_H);
+        ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = '#2A4028'; ctx.stroke();
+
+        // Terrain (Ceiling)
+        ctx.fillStyle = '#4B3621'; 
+        ctx.beginPath();
+        ctx.moveTo(ceil[0].x, 0);
+        for(let p of ceil) ctx.lineTo(p.x, p.y);
+        ctx.lineTo(WORLD_W, 0);
+        ctx.fill();
+        ctx.strokeStyle = '#362312'; ctx.stroke();
+
+        // Pads
+        for (let pad of pads) {
+            ctx.fillStyle = '#555';
+            ctx.fillRect(pad.x, pad.y, pad.width, 10);
+            ctx.fillStyle = '#fff'; ctx.font = '14px Courier New';
+            ctx.fillText(pad.name, pad.x + 25, pad.y + 25);
+        }
+
+        // Survivors
+        for (let s of survivors) {
+            if (!s.rescued) {
+                ctx.fillStyle = '#0f0';
+                // Draw little person
+                ctx.beginPath(); ctx.arc(s.x, s.y - 12, 3, 0, Math.PI*2); ctx.fill(); // Head
+                ctx.fillRect(s.x - 1, s.y - 9, 2, 6); // Body
+                ctx.fillRect(s.x - 3, s.y - 8, 6, 2); // Arms
+                ctx.fillRect(s.x - 3, s.y - 3, 2, 3); // Leg L
+                ctx.fillRect(s.x + 1, s.y - 3, 2, 3); // Leg R
+                
+                // SOS Flare
+                if (Math.random() > 0.5) {
+                    ctx.fillStyle = '#f00';
+                    ctx.beginPath(); ctx.arc(s.x + 5, s.y - 15, 2, 0, Math.PI*2); ctx.fill();
+                }
+            }
+        }
+
+        // Falling Rocks
+        ctx.fillStyle = '#666';
+        for (let r of rocks) {
+            ctx.beginPath(); ctx.arc(r.x, r.y, r.radius, 0, Math.PI*2); ctx.fill();
+        }
+
+        // Helicopter
+        ctx.save();
+        ctx.translate(heli.x, heli.y);
+        ctx.rotate(heli.angle);
+
+        ctx.fillStyle = '#777'; ctx.beginPath(); ctx.ellipse(0, 0, 20, 10, 0, 0, Math.PI*2); ctx.fill(); // Body
+        ctx.fillRect(-38, -2, 20, 4); // Tail
+        ctx.beginPath(); ctx.arc(-38, -4, 6, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#add8e6'; ctx.beginPath(); ctx.arc(10, -1, 7, 0, Math.PI, true); ctx.fill(); // Canopy
+        ctx.fillStyle = '#999'; ctx.fillRect(-15, 10, 30, 2); ctx.fillRect(-10, 5, 2, 5); ctx.fillRect(10, 5, 2, 5); // Skids
+        
+        ctx.fillStyle = '#eee'; ctx.fillRect(-2, -15, 4, 5); // Rotor mast
+        ctx.save(); ctx.translate(0, -15); ctx.scale(Math.cos(heli.rotorAngle), 1); ctx.fillRect(-28, -2, 56, 4); ctx.restore(); // Main Rotor
+
+        ctx.restore();
+
+        // Explosion
+        if (gameState === 'CRASHED') {
+            ctx.fillStyle = '#FF4500'; ctx.beginPath(); ctx.arc(heli.x, heli.y, 40, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#FFFF00'; ctx.beginPath(); ctx.arc(heli.x - 5, heli.y + 5, 20, 0, Math.PI*2); ctx.fill();
+        }
+
+        ctx.restore(); // End World Space Rendering
+
+        // --- 3. Screen Space Rendering (HUD & Minimap) ---
+        
+        // Notifications
+        if (msgTimer > 0) {
+            ctx.fillStyle = '#0f0'; ctx.font = 'bold 20px Courier New';
+            ctx.fillText(msgText, canvas.width/2 - 100, canvas.height/2);
+        }
+
+        // MINIMAP (Shows twice the camera width = 1600px wide area)
+        // Draw Map Border & Background
+        const mapW = 200, mapH = 125, mapX = 580, mapY = 15;
+        ctx.save();
+        ctx.translate(mapX, mapY);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.7)'; ctx.fillRect(0, 0, mapW, mapH);
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(0, 0, mapW, mapH);
+        
+        // Clip everything to map borders
+        ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip();
+
+        let mmScale = 200 / 1600; // 0.125
+        // Center the 1600px map area on the camera's center
+        let mmCamCenterX = camera.x + canvas.width/2;
+        let mmWorldStartX = mmCamCenterX - 800; // Left edge of the map's world view
+        let mmWorldStartY = Math.max(0, camera.y + canvas.height/2 - 500); 
+
+        // Draw Map Terrain (Floor)
+        ctx.fillStyle = '#3E5F3B'; 
+        ctx.beginPath();
+        ctx.moveTo((floor[0].x - mmWorldStartX) * mmScale, mapH);
+        for(let p of floor) ctx.lineTo((p.x - mmWorldStartX) * mmScale, (p.y - mmWorldStartY) * mmScale);
+        ctx.lineTo((WORLD_W - mmWorldStartX) * mmScale, mapH);
+        ctx.fill();
+
+        // Draw Map Terrain (Ceiling)
+        ctx.fillStyle = '#4B3621'; 
+        ctx.beginPath();
+        ctx.moveTo((ceil[0].x - mmWorldStartX) * mmScale, 0);
+        for(let p of ceil) ctx.lineTo((p.x - mmWorldStartX) * mmScale, (p.y - mmWorldStartY) * mmScale);
+        ctx.lineTo((WORLD_W - mmWorldStartX) * mmScale, 0);
+        ctx.fill();
+
+        // Map Pads
+        ctx.fillStyle = '#fff';
+        for (let p of pads) ctx.fillRect((p.x - mmWorldStartX) * mmScale, (p.y - mmWorldStartY) * mmScale, p.width * mmScale, 3);
+
+        // Map Heli Blip
+        ctx.fillStyle = '#0f0';
+        ctx.beginPath(); ctx.arc((heli.x - mmWorldStartX) * mmScale, (heli.y - mmWorldStartY) * mmScale, 3, 0, Math.PI*2); ctx.fill();
+
+        // Map Camera Box (Shows what you see on the main screen)
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; ctx.lineWidth = 1;
+        ctx.strokeRect((camera.x - mmWorldStartX) * mmScale, (camera.y - mmWorldStartY) * mmScale, canvas.width * mmScale, canvas.height * mmScale);
+
+        ctx.restore(); // End Minimap
+    }
+
+    function loop() {
+        update();
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    initGame();
+    loop();
+</script>
+</body>
+</html>

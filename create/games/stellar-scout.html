@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Scout: Space Traffic</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #000;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        #hud {
+            padding: 10px 25px;
+            background: linear-gradient(180deg, #111 0%, #050505 100%);
+            border-bottom: 2px solid #00ffcc;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+            z-index: 10;
+        }
+
+        .stat-group { display: flex; gap: 30px; }
+        .stat span { font-weight: bold; color: #fff; }
+
+        .warning {
+            color: #ff3344 !important;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 0 5px #ff3344; }
+            50% { text-shadow: 0 0 20px #ff3344; }
+            100% { text-shadow: 0 0 5px #ff3344; }
+        }
+
+        #game-container {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Cockpit Overlay Elements */
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        #crosshair::before {
+            content: ''; position: absolute; top: 19px; left: -10px; width: 60px; height: 2px; background: rgba(0, 255, 204, 0.5);
+        }
+        #crosshair::after {
+            content: ''; position: absolute; top: -10px; left: 19px; width: 2px; height: 60px; background: rgba(0, 255, 204, 0.5);
+        }
+
+        #controls-help {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+            pointer-events: none;
+            background: rgba(0,0,0,0.5);
+            padding: 10px;
+            border-left: 2px solid rgba(0,255,204,0.4);
+        }
+
+        #telemetry {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: rgba(2, 5, 10, 0.85);
+            border: 1px solid #00ffcc;
+            padding: 15px;
+            font-size: 12px;
+            pointer-events: none;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.15);
+            min-width: 220px;
+            backdrop-filter: blur(2px);
+        }
+
+        .tel-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            border-bottom: 1px dashed rgba(0, 255, 204, 0.2);
+            padding-bottom: 3px;
+        }
+        .tel-header {
+            text-align: center; 
+            font-weight: bold; 
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            color: #fff;
+            border-bottom: 1px solid #00ffcc;
+            padding-bottom: 5px;
+        }
+
+        #docking-ui {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            display: none;
+            pointer-events: none;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+
+        #game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ffcc;
+            padding: 40px;
+            text-align: center;
+            display: none;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.4);
+        }
+
+        button {
+            margin-top: 20px;
+            background: #00ffcc;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        button:hover { background: #fff; box-shadow: 0 0 15px #00ffcc; }
+    </style>
+<style>
+.detour-return{display:block;flex:none;align-self:center;color:#fff;background:#222;border:1px solid #777;border-radius:5px;padding:8px 12px;margin:6px;font:14px system-ui;text-decoration:none;z-index:20}.detour-return:focus-visible{outline:2px solid white;outline-offset:2px} body,html{height:100dvh} #game-container{min-height:0} #hud,.stat-group{flex-wrap:wrap;gap:8px} @media(max-width:600px){#hud{padding:8px} #telemetry{right:5px;top:5px;min-width:0;padding:6px;font-size:10px} #controls-help{left:5px;bottom:5px;max-width:90%}}
+</style>
+</head>
+<body>
+<a class="detour-return" href="./">← Back to The Infinite Detour games</a>
+
+    <div id="hud">
+        <div class="stat-group">
+            <div class="stat">Hull: <span id="ui-hull">100%</span></div>
+            <div class="stat">Fuel: <span id="ui-fuel">3000</span></div>
+            <div class="stat">Vel: <span id="ui-vel">0</span> km/s</div>
+        </div>
+        <div class="stat-group">
+            <div class="stat">Data: <span id="ui-data">0</span> TB</div>
+            <div class="stat">Status: <span id="ui-status">NOMINAL</span></div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="crosshair"></div>
+        
+        <div id="telemetry">
+            <div class="tel-header">TARGET TELEMETRY</div>
+            <div class="tel-row"><span>TRACKING:</span><span id="tel-target" style="color:#fff;">SOLAR CORE</span></div>
+            <div class="tel-row"><span>DISTANCE:</span><span id="tel-dist">0</span> km</div>
+            <div class="tel-row"><span>CLOSING V:</span><span id="tel-close">0</span> km/s</div>
+            <div style="height: 10px;"></div>
+            <div class="tel-row"><span>V_X:</span><span id="tel-vx">0.00</span></div>
+            <div class="tel-row"><span>V_Y:</span><span id="tel-vy">0.00</span></div>
+            <div class="tel-row"><span>V_Z:</span><span id="tel-vz">0.00</span></div>
+        </div>
+
+        <div id="controls-help">
+            RCS: [W/S] Pitch | [A/D] Yaw | [Q/E] Roll<br>
+            ENG: [X] Fwd Thrust | [Z] Retro Thrust | [C] Inertial Dampener
+        </div>
+        
+        <div id="docking-ui">
+            <h2 style="margin:0;">MAGNETIC LOCK ENGAGED</h2>
+            <p>HULL AND FUEL SYSTEMS REPLENISHED</p>
+            <p style="color:#fff; font-weight:bold;">PRESS [X] TO FIRE MAIN THRUSTERS AND UNDOCK</p>
+        </div>
+
+        <div id="game-over">
+            <h1 id="end-title">SYSTEM FAILURE</h1>
+            <p id="end-desc">Vessel Destroyed.</p>
+            <p>Total Data Recovered: <span id="end-score" style="color: #00ffcc; font-weight:bold;">0</span> TB</p>
+            <button onclick="location.reload()">REBOOT SYSTEM</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        const FOV = 600;
+
+        function resize() {
+            width = canvas.width = canvas.offsetWidth;
+            height = canvas.height = canvas.offsetHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Game State
+        let isRunning = true;
+        let isDocked = false;
+        
+        // Key Tracking
+        const keys = { q:false, w:false, e:false, a:false, s:false, d:false, z:false, x:false, c:false };
+        
+        window.addEventListener('keydown', (e) => {
+            let k = e.key.toLowerCase();
+            if (keys.hasOwnProperty(k)) keys[k] = true;
+        });
+        window.addEventListener('keyup', (e) => {
+            let k = e.key.toLowerCase();
+            if (keys.hasOwnProperty(k)) keys[k] = false;
+        });
+
+        // 3D Vector Math Helpers
+        function normalize(v) {
+            let len = Math.hypot(v.x, v.y, v.z);
+            if (len === 0) return {x:0, y:0, z:0};
+            return {x: v.x/len, y: v.y/len, z: v.z/len};
+        }
+        function cross(a, b) {
+            return { x: a.y*b.z - a.z*b.y, y: a.z*b.x - a.x*b.z, z: a.x*b.y - a.y*b.x };
+        }
+        function rotateVector(v, axis, angle) {
+            const cos = Math.cos(angle), sin = Math.sin(angle);
+            const dot = v.x*axis.x + v.y*axis.y + v.z*axis.z;
+            const c = cross(axis, v);
+            return {
+                x: v.x*cos + c.x*sin + axis.x*dot*(1-cos),
+                y: v.y*cos + c.y*sin + axis.y*dot*(1-cos),
+                z: v.z*cos + c.z*sin + axis.z*dot*(1-cos)
+            };
+        }
+
+        // Ship Camera Vectors
+        let fwd = {x: 0, y: 0, z: 1};
+        let right = {x: 1, y: 0, z: 0};
+        let up = {x: 0, y: 1, z: 0};
+
+        // Ship State (Slowed down another 50%)
+        const ship = {
+            x: 0, y: 0, z: -8000, 
+            vx: 0, vy: 0, vz: 0,
+            rotV: { pitch: 0, yaw: 0, roll: 0 },
+            rcsAccel: 0.000125, // Halved again
+            mainAccel: 0.625,   // Halved again
+            retroAccel: 0.25,   // Halved again
+            fuel: 3000,
+            hull: 100,
+            data: 0
+        };
+
+        // Universe Objects
+        const sun = { x: 0, y: 0, z: 0, radius: 800, mass: 4000 };
+        const planets = [];
+        const fuelPods = [];
+        const stars = [];
+        const aiShips = [];
+        const station = {
+            x: 3500, y: 500, z: -3500,
+            radius: 200,
+            id: "DS-ALPHA HUB"
+        };
+
+        function generateSystem() {
+            // Distant Stars
+            for(let i = 0; i < 400; i++) {
+                let v = normalize({ x: Math.random()-0.5, y: Math.random()-0.5, z: Math.random()-0.5 });
+                let dist = 20000 + Math.random() * 10000;
+                stars.push({ x: v.x * dist, y: v.y * dist, z: v.z * dist, size: Math.random() * 1.5 + 0.5 });
+            }
+
+            // Planets
+            const numPlanets = 5 + Math.floor(Math.random() * 4);
+            for(let i = 0; i < numPlanets; i++) {
+                let angle1 = Math.random() * Math.PI * 2;
+                let angle2 = (Math.random() - 0.5) * Math.PI; 
+                let dist = 4000 + Math.random() * 8000;
+                planets.push({
+                    x: Math.cos(angle1) * Math.cos(angle2) * dist,
+                    y: Math.sin(angle2) * dist,
+                    z: Math.sin(angle1) * Math.cos(angle2) * dist,
+                    radius: 150 + Math.random() * 300,
+                    color: `hsl(${Math.random() * 360}, 60%, 40%)`,
+                    scanned: false,
+                    scanProgress: 0,
+                    id: `PLANET-0${i + 1}`
+                });
+            }
+
+            for(let i = 0; i < 20; i++) spawnFuelPod();
+
+            // AI Traffic Ships
+            for(let i = 0; i < 8; i++) {
+                let angle = Math.random() * Math.PI * 2;
+                let dist = 3000 + Math.random() * 6000;
+                aiShips.push({
+                    x: Math.cos(angle) * dist,
+                    y: (Math.random() - 0.5) * 1000,
+                    z: Math.sin(angle) * dist,
+                    vx: -Math.sin(angle) * 3, // Initial orbital velocity
+                    vy: (Math.random() - 0.5) * 0.5,
+                    vz: Math.cos(angle) * 3,
+                    radius: 20,
+                    id: `VSSL-${Math.floor(Math.random()*9000)+1000}`
+                });
+            }
+        }
+
+        function spawnFuelPod() {
+            let pos = normalize({ x: Math.random()-0.5, y: Math.random()-0.5, z: Math.random()-0.5 });
+            let dist = 2000 + Math.random() * 10000;
+            fuelPods.push({
+                x: pos.x * dist, y: pos.y * dist, z: pos.z * dist,
+                radius: 40
+            });
+        }
+
+        function update() {
+            if (!isRunning) return;
+
+            // Docking Mechanics Check
+            const distToStation = Math.hypot(station.x - ship.x, station.y - ship.y, station.z - ship.z);
+            const velocityMag = Math.hypot(ship.vx, ship.vy, ship.vz);
+
+            if (!isDocked && distToStation < station.radius + 200) {
+                if (velocityMag < 1.0) {
+                    isDocked = true; // Engage Magnetic Lock
+                } else if (distToStation < station.radius) {
+                    ship.hull -= 1.0; // Collision damage
+                }
+            }
+
+            if (isDocked) {
+                // Lock ship to station coordinates
+                ship.vx = 0; ship.vy = 0; ship.vz = 0;
+                ship.rotV.pitch *= 0.9; ship.rotV.yaw *= 0.9; ship.rotV.roll *= 0.9;
+                ship.x = station.x;
+                ship.y = station.y + station.radius + 50;
+                ship.z = station.z;
+                
+                // Repair and Refuel
+                ship.fuel = 3000;
+                ship.hull = 100;
+
+                // Look around still allowed
+                if (keys.w) ship.rotV.pitch += ship.rcsAccel;
+                if (keys.s) ship.rotV.pitch -= ship.rcsAccel;
+                if (keys.a) ship.rotV.yaw -= ship.rcsAccel;
+                if (keys.d) ship.rotV.yaw += ship.rcsAccel;
+                if (keys.q) ship.rotV.roll -= ship.rcsAccel;
+                if (keys.e) ship.rotV.roll += ship.rcsAccel;
+
+                // Undock mechanism
+                if (keys.x) {
+                    isDocked = false;
+                    ship.vx = fwd.x * 3;
+                    ship.vy = fwd.y * 3;
+                    ship.vz = fwd.z * 3;
+                }
+            } else {
+                // Free Flight Physics
+                let rcsActive = false;
+                if (ship.fuel > 0) {
+                    if (keys.w) { ship.rotV.pitch += ship.rcsAccel; rcsActive = true; }
+                    if (keys.s) { ship.rotV.pitch -= ship.rcsAccel; rcsActive = true; }
+                    if (keys.a) { ship.rotV.yaw -= ship.rcsAccel; rcsActive = true; }
+                    if (keys.d) { ship.rotV.yaw += ship.rcsAccel; rcsActive = true; }
+                    if (keys.q) { ship.rotV.roll -= ship.rcsAccel; rcsActive = true; }
+                    if (keys.e) { ship.rotV.roll += ship.rcsAccel; rcsActive = true; }
+                    
+                    if (keys.c) { // Inertial Dampener
+                        ship.rotV.pitch *= 0.90; ship.rotV.yaw *= 0.90; ship.rotV.roll *= 0.90;
+                        ship.vx *= 0.98; ship.vy *= 0.98; ship.vz *= 0.98;
+                        ship.fuel -= 1.5;
+                    }
+
+                    if (keys.x) { // Main
+                        ship.vx += fwd.x * ship.mainAccel;
+                        ship.vy += fwd.y * ship.mainAccel;
+                        ship.vz += fwd.z * ship.mainAccel;
+                        ship.fuel -= 2;
+                    }
+                    if (keys.z) { // Retro
+                        ship.vx -= fwd.x * ship.retroAccel;
+                        ship.vy -= fwd.y * ship.retroAccel;
+                        ship.vz -= fwd.z * ship.retroAccel;
+                        ship.fuel -= 1;
+                    }
+                    if (rcsActive) ship.fuel -= 0.2;
+                }
+
+                // Gravity from Sun (Halved again to 25)
+                const distToSunSq = ship.x*ship.x + ship.y*ship.y + ship.z*ship.z;
+                const distToSun = Math.sqrt(distToSunSq);
+                
+                if (distToSun > sun.radius) {
+                    const gravity = sun.mass / distToSunSq;
+                    ship.vx -= (ship.x / distToSun) * gravity * 25; 
+                    ship.vy -= (ship.y / distToSun) * gravity * 25;
+                    ship.vz -= (ship.z / distToSun) * gravity * 25;
+                }
+
+                // Heat Damage
+                if (distToSun < sun.radius + 600) {
+                    ship.hull -= 0.5;
+                    document.getElementById('ui-status').innerText = "CRITICAL HEAT";
+                    document.getElementById('ui-status').className = "warning";
+                }
+            }
+
+            // Apply Rotations
+            up = rotateVector(up, right, ship.rotV.pitch);
+            fwd = rotateVector(fwd, right, ship.rotV.pitch);
+            
+            right = rotateVector(right, up, ship.rotV.yaw);
+            fwd = rotateVector(fwd, up, ship.rotV.yaw);
+            
+            up = rotateVector(up, fwd, ship.rotV.roll);
+            right = rotateVector(right, fwd, ship.rotV.roll);
+
+            fwd = normalize(fwd);
+            right = normalize(cross(up, fwd));
+            up = normalize(cross(fwd, right));
+
+            // Apply Velocity (if not docked)
+            if (!isDocked) {
+                ship.x += ship.vx;
+                ship.y += ship.vy;
+                ship.z += ship.vz;
+            }
+
+            // Update AI Traffic
+            aiShips.forEach(s => {
+                let dSq = s.x*s.x + s.y*s.y + s.z*s.z;
+                let d = Math.sqrt(dSq);
+                let g = sun.mass / dSq;
+                s.vx -= (s.x / d) * g * 25;
+                s.vy -= (s.y / d) * g * 25;
+                s.vz -= (s.z / d) * g * 25;
+                s.x += s.vx; s.y += s.vy; s.z += s.vz;
+            });
+
+            // Scanning Planets
+            planets.forEach(p => {
+                if (!p.scanned) {
+                    const d = Math.hypot(p.x - ship.x, p.y - ship.y, p.z - ship.z);
+                    if (d < p.radius + 600) {
+                        p.scanProgress += 1.0;
+                        if (p.scanProgress >= 100) {
+                            p.scanned = true;
+                            ship.data += Math.floor(15 + Math.random() * 30);
+                        }
+                    } else if (p.scanProgress > 0) {
+                        p.scanProgress -= 0.5;
+                    }
+                }
+            });
+
+            // Collect Fuel Pods
+            for (let i = fuelPods.length - 1; i >= 0; i--) {
+                const f = fuelPods[i];
+                const d = Math.hypot(f.x - ship.x, f.y - ship.y, f.z - ship.z);
+                if (d < f.radius + 150) {
+                    ship.fuel += 400;
+                    fuelPods.splice(i, 1);
+                    spawnFuelPod();
+                }
+            }
+
+            if (ship.hull <= 0) endGame("HULL INCINERATED");
+            else if (ship.fuel <= 0 && Math.hypot(ship.vx, ship.vy, ship.vz) < 1.0 && !isDocked) endGame("STRANDED IN THE VOID");
+
+            updateUI();
+        }
+
+        function project(obj) {
+            let dx = obj.x - ship.x;
+            let dy = obj.y - ship.y;
+            let dz = obj.z - ship.z;
+
+            let lx = dx*right.x + dy*right.y + dz*right.z;
+            let ly = dx*up.x + dy*up.y + dz*up.z;
+            let lz = dx*fwd.x + dy*fwd.y + dz*fwd.z;
+
+            if (lz > 0) {
+                return {
+                    x: width/2 + (lx / lz) * FOV,
+                    y: height/2 - (ly / lz) * FOV,
+                    scale: FOV / lz,
+                    dist: lz,
+                    ref: obj,
+                    type: obj.radius ? 'sphere' : 'star'
+                };
+            }
+            return null;
+        }
+
+        function draw() {
+            ctx.fillStyle = '#020205';
+            ctx.fillRect(0, 0, width, height);
+
+            let renderList = [];
+
+            stars.forEach(s => { let p = project(s); if(p) renderList.push(p); });
+            planets.forEach(p => { let proj = project(p); if(proj) renderList.push(proj); });
+            fuelPods.forEach(f => { let p = project(f); if(p) { p.type='fuel'; renderList.push(p); } });
+            aiShips.forEach(a => { let p = project(a); if(p) { p.type='ai'; renderList.push(p); } });
+            
+            let sunProj = project(sun);
+            if (sunProj) { sunProj.type = 'sun'; renderList.push(sunProj); }
+            
+            let stnProj = project(station);
+            if (stnProj) { stnProj.type = 'station'; renderList.push(stnProj); }
+
+            renderList.sort((a, b) => b.dist - a.dist);
+
+            renderList.forEach(item => {
+                if (item.type === 'star') {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, 5000/item.dist)})`;
+                    ctx.beginPath(); ctx.arc(item.x, item.y, item.ref.size * item.scale * 100, 0, Math.PI*2); ctx.fill();
+                } 
+                else if (item.type === 'sun') {
+                    const r = item.ref.radius * item.scale;
+                    let gradient = ctx.createRadialGradient(item.x, item.y, r*0.5, item.x, item.y, r*3);
+                    gradient.addColorStop(0, 'rgba(255, 200, 0, 1)');
+                    gradient.addColorStop(0.3, 'rgba(255, 100, 0, 0.8)');
+                    gradient.addColorStop(1, 'rgba(255, 0, 0, 0)');
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath(); ctx.arc(item.x, item.y, r*3, 0, Math.PI*2); ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath(); ctx.arc(item.x, item.y, r, 0, Math.PI*2); ctx.fill();
+                }
+                else if (item.type === 'station') {
+                    const r = item.ref.radius * item.scale;
+                    // Draw central hub
+                    ctx.fillStyle = '#223344';
+                    ctx.beginPath(); ctx.arc(item.x, item.y, r, 0, Math.PI*2); ctx.fill();
+                    // Draw outer solar panels / ring
+                    ctx.strokeStyle = '#00aaff';
+                    ctx.lineWidth = 4 * item.scale;
+                    ctx.strokeRect(item.x - r*2.5, item.y - r*0.2, r*5, r*0.4);
+                    // Proximity ring
+                    ctx.strokeStyle = 'rgba(0, 255, 204, 0.3)';
+                    ctx.beginPath(); ctx.arc(item.x, item.y, r + (200 * item.scale), 0, Math.PI*2); ctx.stroke();
+                    
+                    ctx.fillStyle = '#00aaff';
+                    ctx.font = `${Math.max(10, 20 * item.scale)}px Courier`;
+                    ctx.fillText(item.ref.id, item.x - r, item.y - r - 10);
+                }
+                else if (item.type === 'ai') {
+                    const r = item.ref.radius * item.scale;
+                    ctx.fillStyle = '#ff3344';
+                    ctx.beginPath(); ctx.arc(item.x, item.y, r, 0, Math.PI*2); ctx.fill();
+                    ctx.strokeStyle = 'rgba(255, 51, 68, 0.6)';
+                    ctx.strokeRect(item.x - r*2, item.y - r*2, r*4, r*4); // Targeting box
+                }
+                else if (item.type === 'sphere') {
+                    const p = item.ref;
+                    const r = p.radius * item.scale;
+                    
+                    let grad = ctx.createRadialGradient(item.x - r*0.3, item.y - r*0.3, r*0.1, item.x, item.y, r);
+                    grad.addColorStop(0, p.color);
+                    grad.addColorStop(1, '#000000');
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath(); ctx.arc(item.x, item.y, r, 0, Math.PI*2); ctx.fill();
+
+                    if (!p.scanned && p.scanProgress > 0) {
+                        ctx.strokeStyle = `rgba(0, 255, 204, ${p.scanProgress / 100})`;
+                        ctx.lineWidth = 4;
+                        ctx.beginPath(); ctx.arc(item.x, item.y, r + (20 * item.scale), 0, Math.PI*2); ctx.stroke();
+                        ctx.fillStyle = '#00ffcc';
+                        ctx.font = '14px Courier';
+                        ctx.fillText(`SCANNING... ${Math.floor(p.scanProgress)}%`, item.x + r + 10, item.y);
+                    } else if (p.scanned) {
+                        ctx.strokeStyle = 'rgba(0, 255, 204, 0.4)';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath(); ctx.arc(item.x, item.y, r + (10 * item.scale), 0, Math.PI*2); ctx.stroke();
+                    }
+                }
+                else if (item.type === 'fuel') {
+                    const r = item.ref.radius * item.scale;
+                    ctx.fillStyle = '#ff00ff';
+                    ctx.fillRect(item.x - r, item.y - r, r*2, r*2);
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(item.x - r, item.y - r, r*2, r*2);
+                }
+            });
+        }
+
+        function updateUI() {
+            const hullEl = document.getElementById('ui-hull');
+            const fuelEl = document.getElementById('ui-fuel');
+            const statusEl = document.getElementById('ui-status');
+            const dockUI = document.getElementById('docking-ui');
+            
+            hullEl.innerText = Math.max(0, Math.floor(ship.hull)) + "%";
+            fuelEl.innerText = Math.max(0, Math.floor(ship.fuel));
+            document.getElementById('ui-data').innerText = ship.data;
+
+            let velocity = Math.hypot(ship.vx, ship.vy, ship.vz);
+            document.getElementById('ui-vel').innerText = velocity.toFixed(1);
+
+            hullEl.className = ship.hull < 30 ? "warning" : "";
+            fuelEl.className = ship.fuel < 400 ? "warning" : "";
+
+            if (isDocked) {
+                statusEl.innerText = "DOCKED";
+                statusEl.className = "";
+                statusEl.style.color = "#00ffcc";
+                dockUI.style.display = "block";
+            } else {
+                dockUI.style.display = "none";
+                statusEl.style.color = "#fff";
+                const distToSun = Math.hypot(sun.x - ship.x, sun.y - ship.y, sun.z - ship.z);
+                if (distToSun < sun.radius + 600) {
+                    statusEl.innerText = "CRITICAL HEAT";
+                    statusEl.className = "warning";
+                } else {
+                    statusEl.innerText = "NOMINAL";
+                    statusEl.className = "";
+                }
+            }
+
+            // TELEMETRY: Find closest body (Sun, Planet, Station, AI)
+            let targets = [sun, station, ...planets, ...aiShips];
+            let nearest = targets[0];
+            let minDist = Infinity;
+            
+            targets.forEach(t => {
+                let d = Math.hypot(t.x - ship.x, t.y - ship.y, t.z - ship.z);
+                if (d < minDist) {
+                    minDist = d;
+                    nearest = t;
+                }
+            });
+
+            // Closing Velocity
+            let dirX = (nearest.x - ship.x) / minDist;
+            let dirY = (nearest.y - ship.y) / minDist;
+            let dirZ = (nearest.z - ship.z) / minDist;
+            
+            // Note: If object is moving (like AI), this is relative to static space, 
+            // but closing speed usually means relative velocity. We keep it simple here.
+            let closingSpeed = (ship.vx * dirX) + (ship.vy * dirY) + (ship.vz * dirZ);
+
+            document.getElementById('tel-target').innerText = nearest.id || "SOLAR CORE";
+            document.getElementById('tel-dist').innerText = Math.floor(minDist).toLocaleString();
+            
+            const closeEl = document.getElementById('tel-close');
+            closeEl.innerText = closingSpeed.toFixed(2);
+            closeEl.style.color = closingSpeed > 0 ? "#00ffcc" : "#ff3344";
+
+            document.getElementById('tel-vx').innerText = ship.vx.toFixed(2);
+            document.getElementById('tel-vy').innerText = ship.vy.toFixed(2);
+            document.getElementById('tel-vz').innerText = ship.vz.toFixed(2);
+        }
+
+        function endGame(reason) {
+            isRunning = false;
+            document.getElementById('game-over').style.display = 'block';
+            document.getElementById('end-title').innerText = reason;
+            document.getElementById('end-score').innerText = ship.data;
+        }
+
+        function loop() {
+            update();
+            draw();
+            requestAnimationFrame(loop);
+        }
+
+        // Initialize
+        generateSystem();
+        loop();
+
+    </script>
+</body>
+</html>
