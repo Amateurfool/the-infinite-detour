@@ -40,6 +40,10 @@ def candidate(page,url):
         parts=u.path.split("/")
         if "/wikipedia/commons/" in u.path:
             name=unquote(parts[-2] if "/thumb/" in u.path else parts[-1]).replace("_"," ")
+    # Artist photo refresh: only the nine explicitly reviewed files on music pages.
+    if page == "explore/music/index.html" or page.startswith("explore/music/artists/"):
+        if name in ["QueenPerforming1977.jpg","Magnum Holmfirth 2018.jpg","Bruceandsteve.jpg","Metallica Damaged Justice Tour.jpg","PinkFloyd1973.jpg","Status Quo1978.jpg","Dire straits 22101985 23 800.jpg","Def Leppard 2018.jpg","Bon Jovi live.jpg"]:return name,None
+    return None,None
     if page.startswith("technology/hardware/computers/"):
         if name=="Atari-520ST.jpg":return "Atari 520 ST (54863064505).jpg","Atari 520 ST computer"
         if name=="IBM PC 5150.jpg":return "IBM PC 5150 (1).jpg","IBM PC 5150 computer"
@@ -104,7 +108,7 @@ def acquire(name,info,uses):
     if re.fullmatch(r"CC BY(?:-SA)? (?:1\.0|2\.0|2\.5|3\.0|4\.0)(?: fr)?",lic,re.I):
         if not re.match(r"^https?://creativecommons\.org/licenses/by(?:-sa)?/",lu):raise ValueError("Licence link not confirmed")
     elif lic.lower() in ("cc0","cc0 1.0","public domain","public domain mark"):
-        if lic.lower()=="public domain" and name!="ManicMinerLoadingScreen.gif" and "public domain" not in v("UsageTerms").lower():raise ValueError("Public-domain basis requires review")
+        if lic.lower()=="public domain" and name not in ("ManicMinerLoadingScreen.gif","Status Quo1978.jpg") and "public domain" not in v("UsageTerms").lower():raise ValueError("Public-domain basis requires review")
         lu=lu or ("https://creativecommons.org/publicdomain/zero/1.0/" if lic.lower().startswith("cc0") else "https://creativecommons.org/publicdomain/mark/1.0/")
     else:raise ValueError("Licence requires manual review: "+(lic or "unspecified"))
     if urlsplit(lu).hostname!="creativecommons.org":raise ValueError("Licence host not recognised")
