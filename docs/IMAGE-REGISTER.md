@@ -314,6 +314,26 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 49d2cba2f80ecfa1cd9dddc926f478dc2e30d1475251ab1c4d3796d5cdb5c81c
 - Used on: technology/hardware/computers/acorn/index.html
 
+### Bon Jovi live.jpg
+
+- Local: assets/images/licensed/bon-jovi-live-79052cc2.webp (1280 × 485, 60672 bytes)
+- Creator: Flominator
+- Source: https://commons.wikimedia.org/wiki/File:Bon_Jovi_live.jpg
+- Licence: [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 76a028a870ac8432fe235b8546f0431cea6aa963024eecf64ff6e70933da655e
+- Used on: explore/music/artists/bon-jovi/index.html, explore/music/index.html
+
+### Bruceandsteve.jpg
+
+- Local: assets/images/licensed/bruceandsteve-69940214.webp (1219 × 865, 49596 bytes)
+- Creator: The wizard95
+- Source: https://commons.wikimedia.org/wiki/File:Bruceandsteve.jpg
+- Licence: [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 1c2aa94b8d0b5ca5bca5c051c44ed62f97e30e452e0f1e6b8fb5182ced3e721b
+- Used on: explore/music/artists/iron-maiden/index.html, explore/music/index.html
+
 ### Classic desktop computer.jpg
 
 - Local: assets/images/licensed/classic-desktop-computer-bb035e72.webp (1200 × 900, 100272 bytes)
@@ -424,6 +444,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 6627068e10ee85dee3d17e304fb4f8eb38c7e592d54db2e27cb12662a68b7f01
 - Used on: explore/articles/crazy-golf/index.html, explore/places/index.html
 
+### Def Leppard 2018.jpg
+
+- Local: assets/images/licensed/def-leppard-2018-f5d766b6.webp (1280 × 853, 103118 bytes)
+- Creator: Kevin Nixon
+- Source: https://commons.wikimedia.org/wiki/File:Def_Leppard_2018.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: f8da8f9095028e24b8a4881f034c5206a93450ee741511e5ad67bc62d874d89c
+- Used on: explore/music/artists/def-leppard/index.html, explore/music/index.html
+
 ### Desk with notebook pens and glasses.jpg
 
 - Local: assets/images/licensed/desk-with-notebook-pens-and-glasses-b8292c86.webp (1280 × 853, 54030 bytes)
@@ -433,6 +463,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: 5769c09e29eb6194e245ecc450488c2bfdd1df6c3c6c76cdbf04257325768f38
 - Used on: learning/log/index.html, learning/notebook/index.html
+
+### Dire straits 22101985 23 800.jpg
+
+- Local: assets/images/licensed/dire-straits-22101985-23-800-3e67e7e4.webp (800 × 523, 26636 bytes)
+- Creator: Helge Øverås
+- Source: https://commons.wikimedia.org/wiki/File:Dire_straits_22101985_23_800.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: fc036c0953a27291c17fb0ec7f11ac69db4d3621d3ff758f16a6dbbe925d72e5
+- Used on: explore/music/artists/dire-straits/index.html, explore/music/index.html
 
 ### Dover Castle, the keep.jpg
 
@@ -594,6 +634,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 0b55a5ee6e2470a73a48674bf072a28acee50ba4624fe4c91b4d7ea54ca06c39
 - Used on: learning/index.html
 
+### Magnum Holmfirth 2018.jpg
+
+- Local: assets/images/licensed/magnum-holmfirth-2018-ef95b870.webp (1080 × 608, 103410 bytes)
+- Creator: Paulregister
+- Source: https://commons.wikimedia.org/wiki/File:Magnum_Holmfirth_2018.jpg
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 57d2afee1991b167e2a42d4c10b2d03fc2233c4dd6efefdd68e88e9d424c7db2
+- Used on: explore/music/artists/magnum/index.html, explore/music/index.html
+
 ### ManicMinerLoadingScreen.gif
 
 - Local: assets/images/licensed/manicminerloadingscreen-8e22414e.gif (256 × 192, 2422 bytes)
@@ -603,6 +653,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Modifications: Original animated GIF preserved
 - SHA-256: 9e7d20d6b9c6d1623e73fa78f63f42fe0913c785858c85f196911fa62ee2d471
 - Used on: technology/hardware/games-that-shaped-computing/index.html
+
+### Metallica Damaged Justice Tour.jpg
+
+- Local: assets/images/licensed/metallica-damaged-justice-tour-eda93269.webp (429 × 282, 19832 bytes)
+- Creator: Freakshit
+- Source: https://commons.wikimedia.org/wiki/File:Metallica_Damaged_Justice_Tour.jpg
+- Licence: [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: fa2396e8947eacc43bc35eff38b02ca9eeb21557b362230b552e0b3b4b01407f
+- Used on: explore/music/artists/metallica/index.html, explore/music/index.html
 
 ### Oric Atmos (CNAM-IMG 0579).jpg
 
@@ -654,6 +714,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: e63d376b635f8f5c66273637d4c126a88b8593f59c353c45837ba2e98326094a
 - Used on: technology/hardware/computers/msx/index.html
 
+### PinkFloyd1973.jpg
+
+- Local: assets/images/licensed/pinkfloyd1973-dc1e476f.webp (805 × 443, 20510 bytes)
+- Creator: TimDuncan
+- Source: https://commons.wikimedia.org/wiki/File:PinkFloyd1973.jpg
+- Licence: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 19d64c9b79ae18fa01d0fb21eeb0580a530b2d8c9ab263454f0c871605097b4d
+- Used on: explore/music/artists/pink-floyd/index.html, explore/music/index.html
+
 ### Portmeirion central piazza.jpg
 
 - Local: assets/images/licensed/portmeirion-central-piazza-1c3259cd.webp (1280 × 720, 319226 bytes)
@@ -663,6 +733,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - Modifications: Resized if needed and converted to WebP; no crop
 - SHA-256: 6710120c202ab4fccb76bde9f2ff4a1410a3b3f8c404de6b08ca21075353377e
 - Used on: explore/articles/random-places/index.html, explore/places/index.html
+
+### QueenPerforming1977.jpg
+
+- Local: assets/images/licensed/queenperforming1977-d039945c.webp (756 × 466, 47452 bytes)
+- Creator: Carl Lender
+- Source: https://commons.wikimedia.org/wiki/File:QueenPerforming1977.jpg
+- Licence: [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: 0004bbbbaa978b48d731f83c703f0a11d243b2f9e99ae92d8136cae7002731fd
+- Used on: explore/music/artists/queen/index.html, explore/music/index.html
 
 ### Raspberry Pi 5.jpg
 
@@ -764,6 +844,16 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 - SHA-256: 268978fd8620f0aec5955e9a08176ae22239f97a9f544d6c37b0f1e6a961fb7c
 - Used on: explore/articles/random-places/index.html
 
+### Status Quo1978.jpg
+
+- Local: assets/images/licensed/status-quo1978-7044594d.webp (950 × 683, 60844 bytes)
+- Creator: Dhphoto
+- Source: https://commons.wikimedia.org/wiki/File:Status_Quo1978.jpg
+- Licence: [Public domain](https://creativecommons.org/publicdomain/mark/1.0/)
+- Modifications: Resized if needed and converted to WebP; no crop
+- SHA-256: b0b00282479153032686a270c5ac7499193ae06804320eb3d723306d5e08e4b1
+- Used on: explore/music/artists/status-quo/index.html, explore/music/index.html
+
 ### Tintagel in north Cornwall - aerial image (29868958812).jpg
 
 - Local: assets/images/licensed/tintagel-in-north-cornwall-aerial-image-29868958812-f651c418.webp (1280 × 848, 484046 bytes)
@@ -788,7 +878,6 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 
 Original references retained; no redistribution implied. Proprietary OS screenshots, GPL/Apache notices, third-party commercial photography and uncertain sources need individual review.
 
-- explore/articles/crazy-golf/index.html — Former third-party Safari Adventure Golf photograph removed because it repeatedly failed to load. Linked official course guide instead: https://safariadventuregolf.com/safari-adventure-golf/. No reuse permission established.
 - explore/articles/crazy-golf/index.html — https://storage.googleapis.com/mytownrocks.appspot.com/westonsupermarerocks.co.uk/listings/Gf2eJimPCoeGCDFJZNcY/1618406050871_Welcome-to-Pirate-Adventureland.jpg — Rights or source-specific review pending
 - explore/articles/faithful-adaptations/index.html — https://007magazine.co.uk/cr20/casino_royale_20-1.jpg — Rights or source-specific review pending
 - explore/articles/faithful-adaptations/index.html — https://d1nslcd7m2225b.cloudfront.net/Pictures/1024x536/4/4/6/1365446_dune_hires_rev1du10412rv4_high_res_jpeg_courtesyofwarnerbros.picturesandlegendarypicturescopy_441517.jpg — Rights or source-specific review pending

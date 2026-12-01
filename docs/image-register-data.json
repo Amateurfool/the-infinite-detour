@@ -1494,18 +1494,18 @@
     "uses": [
       {
         "page": "explore/articles/crazy-golf/index.html",
-        "original": "https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg",
-        "replacement_alt": "Archival photograph of crazy golf on Hastings seafront"
+        "original": "../../../assets/images/licensed/crazy-golf-sea-front-hastings-geograph-org-uk-1051057-26af2085.webp",
+        "replacement_alt": null
       },
       {
         "page": "explore/articles/crazy-golf/index.html",
-        "original": "https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg",
-        "replacement_alt": "Archival photograph of crazy golf on Hastings seafront"
+        "original": "../../../assets/images/licensed/crazy-golf-sea-front-hastings-geograph-org-uk-1051057-26af2085.webp",
+        "replacement_alt": null
       },
       {
         "page": "explore/places/index.html",
-        "original": "https://www.hastingsadventuregolf.com/images/images2021/crazygolf/aug2021/slider6.jpg",
-        "replacement_alt": "Archival photograph of crazy golf on Hastings seafront"
+        "original": "../../assets/images/licensed/crazy-golf-sea-front-hastings-geograph-org-uk-1051057-26af2085.webp",
+        "replacement_alt": null
       }
     ]
   },
@@ -1524,23 +1524,23 @@
     "uses": [
       {
         "page": "explore/film-books/index.html",
-        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85",
-        "replacement_alt": "Bookshelves in a library"
+        "original": "../../assets/images/licensed/library-books-3553821419-d623198e.webp",
+        "replacement_alt": null
       },
       {
         "page": "explore/index.html",
-        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85",
-        "replacement_alt": "Bookshelves in a library"
+        "original": "../assets/images/licensed/library-books-3553821419-d623198e.webp",
+        "replacement_alt": null
       },
       {
         "page": "learning/index.html",
-        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85",
-        "replacement_alt": "Bookshelves in a library"
+        "original": "../assets/images/licensed/library-books-3553821419-d623198e.webp",
+        "replacement_alt": null
       },
       {
         "page": "learning/reference/index.html",
-        "original": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85",
-        "replacement_alt": "Bookshelves in a library"
+        "original": "../../assets/images/licensed/library-books-3553821419-d623198e.webp",
+        "replacement_alt": null
       }
     ]
   },
@@ -1559,23 +1559,23 @@
     "uses": [
       {
         "page": "explore/index.html",
-        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1000&q=85",
-        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+        "original": "../assets/images/licensed/small-bedroom-studio-31906778417-47bda6e4.webp",
+        "replacement_alt": null
       },
       {
         "page": "explore/music/index.html",
-        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85",
-        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+        "original": "../../assets/images/licensed/small-bedroom-studio-31906778417-47bda6e4.webp",
+        "replacement_alt": null
       },
       {
         "page": "learning/index.html",
-        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=85",
-        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+        "original": "../assets/images/licensed/small-bedroom-studio-31906778417-47bda6e4.webp",
+        "replacement_alt": null
       },
       {
         "page": "learning/music/index.html",
-        "original": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85",
-        "replacement_alt": "Music studio with keyboard, mixing console and computer"
+        "original": "../../assets/images/licensed/small-bedroom-studio-31906778417-47bda6e4.webp",
+        "replacement_alt": null
       }
     ]
   },
@@ -1594,8 +1594,8 @@
     "uses": [
       {
         "page": "learning/computing-studies/index.html",
-        "original": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85",
-        "replacement_alt": "Computer workstation"
+        "original": "../../assets/images/licensed/computer-workstation-while-out-of-use-7afb3f34.webp",
+        "replacement_alt": null
       }
     ]
   },
@@ -1614,8 +1614,8 @@
     "uses": [
       {
         "page": "learning/index.html",
-        "original": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85",
-        "replacement_alt": "Laptop displaying programming code"
+        "original": "../assets/images/licensed/laptop-programmcode-da47e65a.webp",
+        "replacement_alt": null
       }
     ]
   },
@@ -1634,8 +1634,233 @@
     "uses": [
       {
         "page": "learning/index.html",
-        "original": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
-        "replacement_alt": "Close-up of a circuit board with electronic components"
+        "original": "../assets/images/licensed/macro-circuit-board-89c5f522.webp",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Bon Jovi live.jpg",
+    "creator": "Flominator",
+    "source": "https://commons.wikimedia.org/wiki/File:Bon_Jovi_live.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "local": "assets/images/licensed/bon-jovi-live-79052cc2.webp",
+    "width": 1280,
+    "height": 485,
+    "bytes": 60672,
+    "sha256": "76a028a870ac8432fe235b8546f0431cea6aa963024eecf64ff6e70933da655e",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/bon-jovi/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bon_Jovi_live.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bon_Jovi_live.jpg",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Def Leppard 2018.jpg",
+    "creator": "Kevin Nixon",
+    "source": "https://commons.wikimedia.org/wiki/File:Def_Leppard_2018.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/def-leppard-2018-f5d766b6.webp",
+    "width": 1280,
+    "height": 853,
+    "bytes": 103118,
+    "sha256": "f8da8f9095028e24b8a4881f034c5206a93450ee741511e5ad67bc62d874d89c",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/def-leppard/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Def_Leppard_2018.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Def_Leppard_2018.jpg",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Dire straits 22101985 23 800.jpg",
+    "creator": "Helge Øverås",
+    "source": "https://commons.wikimedia.org/wiki/File:Dire_straits_22101985_23_800.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/dire-straits-22101985-23-800-3e67e7e4.webp",
+    "width": 800,
+    "height": 523,
+    "bytes": 26636,
+    "sha256": "fc036c0953a27291c17fb0ec7f11ac69db4d3621d3ff758f16a6dbbe925d72e5",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/dire-straits/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Dire_straits_22101985_23_800.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Dire_straits_22101985_23_800.jpg",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Bruceandsteve.jpg",
+    "creator": "The wizard95",
+    "source": "https://commons.wikimedia.org/wiki/File:Bruceandsteve.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "local": "assets/images/licensed/bruceandsteve-69940214.webp",
+    "width": 1219,
+    "height": 865,
+    "bytes": 49596,
+    "sha256": "1c2aa94b8d0b5ca5bca5c051c44ed62f97e30e452e0f1e6b8fb5182ced3e721b",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/iron-maiden/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bruceandsteve.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Bruceandsteve.jpg",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Magnum Holmfirth 2018.jpg",
+    "creator": "Paulregister",
+    "source": "https://commons.wikimedia.org/wiki/File:Magnum_Holmfirth_2018.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "local": "assets/images/licensed/magnum-holmfirth-2018-ef95b870.webp",
+    "width": 1080,
+    "height": 608,
+    "bytes": 103410,
+    "sha256": "57d2afee1991b167e2a42d4c10b2d03fc2233c4dd6efefdd68e88e9d424c7db2",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/magnum/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Magnum_Holmfirth_2018.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Magnum_Holmfirth_2018.jpg",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Metallica Damaged Justice Tour.jpg",
+    "creator": "Freakshit",
+    "source": "https://commons.wikimedia.org/wiki/File:Metallica_Damaged_Justice_Tour.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "local": "assets/images/licensed/metallica-damaged-justice-tour-eda93269.webp",
+    "width": 429,
+    "height": 282,
+    "bytes": 19832,
+    "sha256": "fa2396e8947eacc43bc35eff38b02ca9eeb21557b362230b552e0b3b4b01407f",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/metallica/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Metallica_Damaged_Justice_Tour.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Metallica_Damaged_Justice_Tour.jpg",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "PinkFloyd1973.jpg",
+    "creator": "TimDuncan",
+    "source": "https://commons.wikimedia.org/wiki/File:PinkFloyd1973.jpg",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "local": "assets/images/licensed/pinkfloyd1973-dc1e476f.webp",
+    "width": 805,
+    "height": 443,
+    "bytes": 20510,
+    "sha256": "19d64c9b79ae18fa01d0fb21eeb0580a530b2d8c9ab263454f0c871605097b4d",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/pink-floyd/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/PinkFloyd1973.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/PinkFloyd1973.jpg",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "QueenPerforming1977.jpg",
+    "creator": "Carl Lender",
+    "source": "https://commons.wikimedia.org/wiki/File:QueenPerforming1977.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "local": "assets/images/licensed/queenperforming1977-d039945c.webp",
+    "width": 756,
+    "height": 466,
+    "bytes": 47452,
+    "sha256": "0004bbbbaa978b48d731f83c703f0a11d243b2f9e99ae92d8136cae7002731fd",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/queen/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/QueenPerforming1977.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/QueenPerforming1977.jpg",
+        "replacement_alt": null
+      }
+    ]
+  },
+  {
+    "file": "Status Quo1978.jpg",
+    "creator": "Dhphoto",
+    "source": "https://commons.wikimedia.org/wiki/File:Status_Quo1978.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "local": "assets/images/licensed/status-quo1978-7044594d.webp",
+    "width": 950,
+    "height": 683,
+    "bytes": 60844,
+    "sha256": "b0b00282479153032686a270c5ac7499193ae06804320eb3d723306d5e08e4b1",
+    "modifications": "Resized if needed and converted to WebP; no crop",
+    "uses": [
+      {
+        "page": "explore/music/artists/status-quo/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Status_Quo1978.jpg",
+        "replacement_alt": null
+      },
+      {
+        "page": "explore/music/index.html",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Status_Quo1978.jpg",
+        "replacement_alt": null
       }
     ]
   }
