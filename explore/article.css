@@ -81,3 +81,6 @@
  .article-inline-figure img { aspect-ratio:16/10; }
  .article-inline-figure figcaption { bottom:13px; left:14px; right:14px; gap:4px 12px; }
 }
+
+/* Venue source card: accurate alternative to an unavailable third-party photo. */
+.venue-photo-note{padding:clamp(1.25rem,4vw,2rem);background:var(--panel, var(--surface, transparent));border:1px solid currentColor;border-radius:inherit;overflow-wrap:anywhere}.venue-photo-note p{margin:0 0 .75rem}.venue-photo-note p:last-child{margin-bottom:0}.venue-photo-note a{text-decoration:underline;text-underline-offset:.18em}

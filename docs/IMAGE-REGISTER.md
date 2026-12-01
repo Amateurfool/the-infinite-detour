@@ -788,7 +788,7 @@ Approved standard: local copies only when reuse rights are confirmed; WebP prefe
 
 Original references retained; no redistribution implied. Proprietary OS screenshots, GPL/Apache notices, third-party commercial photography and uncertain sources need individual review.
 
-- explore/articles/crazy-golf/index.html — https://static.where-e.com/United_Kingdom/Safari-Adventure-Golf_30ca2c6d6ea8138584cf7378433c3669.jpg — Rights or source-specific review pending
+- explore/articles/crazy-golf/index.html — Former third-party Safari Adventure Golf photograph removed because it repeatedly failed to load. Linked official course guide instead: https://safariadventuregolf.com/safari-adventure-golf/. No reuse permission established.
 - explore/articles/crazy-golf/index.html — https://storage.googleapis.com/mytownrocks.appspot.com/westonsupermarerocks.co.uk/listings/Gf2eJimPCoeGCDFJZNcY/1618406050871_Welcome-to-Pirate-Adventureland.jpg — Rights or source-specific review pending
 - explore/articles/faithful-adaptations/index.html — https://007magazine.co.uk/cr20/casino_royale_20-1.jpg — Rights or source-specific review pending
 - explore/articles/faithful-adaptations/index.html — https://d1nslcd7m2225b.cloudfront.net/Pictures/1024x536/4/4/6/1365446_dune_hires_rev1du10412rv4_high_res_jpeg_courtesyofwarnerbros.picturesandlegendarypicturescopy_441517.jpg — Rights or source-specific review pending

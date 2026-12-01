@@ -1,0 +1,25 @@
+name: Production image verification
+on:
+  push:
+    branches: [maintenance/image-reliability-final]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit proposed source changes
+        run: python scripts/audit_site.py --strict
+      - name: Verify deployed image hashes and credits on both hosts
+        run: python scripts/verify_production_images.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-image-verification
+          path: qa-output/
