@@ -1,0 +1,297 @@
+[
+  {
+    "title": "Create",
+    "path": "create/",
+    "description": "Make something unexpected."
+  },
+  {
+    "title": "Explore",
+    "path": "explore/",
+    "description": "Follow another thread of curiosity."
+  },
+  {
+    "title": "Technology",
+    "path": "technology/",
+    "description": "Discover how things work."
+  },
+  {
+    "title": "Learning",
+    "path": "learning/",
+    "description": "Learn something along the way."
+  },
+  {
+    "title": "ADHD & Me",
+    "path": "adhd/",
+    "description": "A personal journey of understanding."
+  },
+  {
+    "title": "Faith",
+    "path": "faith/",
+    "description": "Explore some bigger questions."
+  },
+  {
+    "title": "Journal",
+    "path": "journal/",
+    "description": "Notes from the detour."
+  },
+  {
+    "title": "About",
+    "path": "about/",
+    "description": "Find out what this place is all about."
+  },
+  {
+    "title": "Writing Experiments",
+    "path": "create/writing/",
+    "description": "Fiction might make more sense."
+  },
+  {
+    "title": "The Wildernet",
+    "path": "create/wildernet/",
+    "description": "Escape into another universe."
+  },
+  {
+    "title": "The Wildernet — Story",
+    "path": "create/wildernet/story/",
+    "description": "Step into a new adventure."
+  },
+  {
+    "title": "Browser Games",
+    "path": "create/games/",
+    "description": "Reality is overrated anyway."
+  },
+  {
+    "title": "Music & Sound",
+    "path": "create/music/",
+    "description": "Find a different frequency."
+  },
+  {
+    "title": "Other Creations",
+    "path": "create/other/",
+    "description": "Discover something unexpected."
+  },
+  {
+    "title": "The Workbench",
+    "path": "create/workbench/",
+    "description": "See what is taking shape."
+  },
+  {
+    "title": "CHANGE",
+    "path": "create/writing/CHANGE.html",
+    "description": "What if everything changed?"
+  },
+  {
+    "title": "The Far Horizon",
+    "path": "create/writing/The Far Horizon.html",
+    "description": "Head for the far reaches of space."
+  },
+  {
+    "title": "The Invisible Coup",
+    "path": "create/writing/The Invisible Coup.html",
+    "description": "Try a different kind of reality."
+  },
+  {
+    "title": "The Other Me",
+    "path": "create/writing/The Other Me.html",
+    "description": "Visit an alternate version of the world."
+  },
+  {
+    "title": "Film, Television & Books",
+    "path": "explore/film-books/",
+    "description": "Discover another world."
+  },
+  {
+    "title": "Science Fiction",
+    "path": "explore/film-books/science-fiction/",
+    "description": "Plot a course for the stars."
+  },
+  {
+    "title": "Fantasy",
+    "path": "explore/film-books/fantasy/",
+    "description": "Magic may be a better navigation system."
+  },
+  {
+    "title": "Music",
+    "path": "explore/music/",
+    "description": "Every detour needs a soundtrack."
+  },
+  {
+    "title": "The Soundtrack of My Life",
+    "path": "explore/music/soundtrack-of-my-life/",
+    "description": "Follow a musical journey."
+  },
+  {
+    "title": "Queen",
+    "path": "explore/music/artists/queen/",
+    "description": "Find a different kind of magic."
+  },
+  {
+    "title": "Magnum",
+    "path": "explore/music/artists/magnum/",
+    "description": "Take the storyteller's route."
+  },
+  {
+    "title": "Iron Maiden",
+    "path": "explore/music/artists/iron-maiden/",
+    "description": "Follow the heavy metal trail."
+  },
+  {
+    "title": "Pink Floyd",
+    "path": "explore/music/artists/pink-floyd/",
+    "description": "Take the scenic route through sound."
+  },
+  {
+    "title": "Metallica",
+    "path": "explore/music/artists/metallica/",
+    "description": "Turn things up a little."
+  },
+  {
+    "title": "Gaming",
+    "path": "explore/gaming/",
+    "description": "Choose your next adventure."
+  },
+  {
+    "title": "Places",
+    "path": "explore/places/",
+    "description": "Find somewhere else to go."
+  },
+  {
+    "title": "Crazy Golf",
+    "path": "explore/articles/crazy-golf/",
+    "description": "Try a different sort of obstacle course."
+  },
+  {
+    "title": "Random Places",
+    "path": "explore/articles/random-places/",
+    "description": "A detour within a detour."
+  },
+  {
+    "title": "Why History Matters",
+    "path": "explore/articles/why-history/",
+    "description": "Go back in time instead."
+  },
+  {
+    "title": "Fictional Villains",
+    "path": "explore/articles/fictional-villains/",
+    "description": "Investigate the usual suspects."
+  },
+  {
+    "title": "Faithful Adaptations",
+    "path": "explore/articles/faithful-adaptations/",
+    "description": "See how stories travel between formats."
+  },
+  {
+    "title": "Computer Hardware",
+    "path": "technology/hardware/",
+    "description": "Back when 64K was plenty."
+  },
+  {
+    "title": "Sinclair Computers",
+    "path": "technology/hardware/computers/sinclair/",
+    "description": "Return to the age of the Spectrum."
+  },
+  {
+    "title": "Commodore Computers",
+    "path": "technology/hardware/computers/commodore/",
+    "description": "Take an eight-bit detour."
+  },
+  {
+    "title": "Acorn Computers",
+    "path": "technology/hardware/computers/acorn/",
+    "description": "Back to the BBC Micro era."
+  },
+  {
+    "title": "Amiga",
+    "path": "technology/hardware/computers/amiga/",
+    "description": "Rediscover a computing classic."
+  },
+  {
+    "title": "Atari ST",
+    "path": "technology/hardware/computers/atari-st/",
+    "description": "Explore another sixteen-bit world."
+  },
+  {
+    "title": "Operating Systems",
+    "path": "technology/operating-systems/",
+    "description": "Find out what happens beneath the surface."
+  },
+  {
+    "title": "Software & Applications",
+    "path": "technology/software-applications/",
+    "description": "Explore the tools that make computers useful."
+  },
+  {
+    "title": "Programming & Development",
+    "path": "technology/programming-development/",
+    "description": "Find a more logical path."
+  },
+  {
+    "title": "Networks & Infrastructure",
+    "path": "technology/networks-infrastructure/",
+    "description": "Investigate how everything connects."
+  },
+  {
+    "title": "Emerging Technology",
+    "path": "technology/emerging-technology/",
+    "description": "Look towards tomorrow."
+  },
+  {
+    "title": "Interactive Technology",
+    "path": "technology/interactive-technology/",
+    "description": "Explore the interactive world."
+  },
+  {
+    "title": "Computing Studies",
+    "path": "learning/computing-studies/",
+    "description": "Take a study break that still counts."
+  },
+  {
+    "title": "Music Studies",
+    "path": "learning/music/",
+    "description": "Explore the science of sound."
+  },
+  {
+    "title": "Learning Notebook",
+    "path": "learning/notebook/",
+    "description": "Discover something worth remembering."
+  },
+  {
+    "title": "Learning Log",
+    "path": "learning/log/",
+    "description": "Follow the journey of learning."
+  },
+  {
+    "title": "Diagnosis at 54",
+    "path": "adhd/diagnosis-at-54/",
+    "description": "A different perspective on a familiar life."
+  },
+  {
+    "title": "The Trouble with Diagnosis",
+    "path": "adhd/the-trouble-with-diagnosis/",
+    "description": "Follow the next stage of the journey."
+  },
+  {
+    "title": "My Journey with Jesus",
+    "path": "faith/journey/",
+    "description": "Explore a personal journey of faith."
+  },
+  {
+    "title": "The Foundations",
+    "path": "faith/foundations/",
+    "description": "Start with the foundations."
+  },
+  {
+    "title": "Faith and Tradition",
+    "path": "faith/tradition/",
+    "description": "Consider faith through another lens."
+  },
+  {
+    "title": "Questions Worth Asking",
+    "path": "faith/questions/",
+    "description": "Curiosity is always welcome."
+  },
+  {
+    "title": "Living My Faith",
+    "path": "faith/living/",
+    "description": "Explore faith in everyday life."
+  }
+]

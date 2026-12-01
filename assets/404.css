@@ -1,0 +1,22 @@
+/* Scoped 404 styling; shared theme variables are defined in site.css. */
+.detour404 { max-width:1240px; margin:0 auto; padding:clamp(32px,6vw,76px) 30px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:center; gap:clamp(24px,4vw,56px); }
+.detour404 h1 { font-size:clamp(48px,9vw,110px); line-height:.9; letter-spacing:-.065em; margin:0 0 18px; color:var(--accent); font-weight:600; }
+.detour404 h1 span { display:block; font-size:clamp(24px,3vw,39px); line-height:1.15; letter-spacing:-.04em; color:var(--text); margin-top:15px; }
+.detour404 .message { font-size:clamp(20px,2.2vw,27px); font-family:'Playfair Display',Georgia,serif; line-height:1.35; margin:0 0 12px; }
+.detour404 .explanation,.detour404 .destination-description { color:var(--muted); }
+.detour404 .destination { background:var(--panel); border:1px solid var(--line); padding:20px; margin:24px 0 18px; }
+.detour404 .destination h2 { font-size:24px; line-height:1.2; margin:0 0 8px; }
+.detour404 .destination .eyebrow { margin-bottom:10px; }
+.detour404 .destination-description { margin:0 0 16px; }
+.detour404 .actions { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+.detour404 button.button { background:transparent; cursor:pointer; }
+.detour404 .button-primary { color:var(--bg); }
+.detour404 .button:focus-visible,.detour404 a:focus-visible { outline:2px solid var(--accent-2); outline-offset:4px; }
+.detour404 figure { margin:0; min-width:0; }
+.detour404 img { display:block; width:100%; height:auto; border:1px solid var(--line); box-shadow:var(--shadow); }
+.detour404 figcaption { font:11px 'DM Mono',monospace; color:var(--muted); margin:12px 0 0; text-align:center; }
+.detour404 [hidden] { display:none!important; }
+@keyframes detour-signal { 0%,100% { transform:none; } 35% { transform:translateX(1px); } 60% { transform:translateX(-1px); } }
+.detour404 h1 { animation:detour-signal .35s ease-out 1; }
+@media(max-width:800px) { .detour404 { grid-template-columns:minmax(0,1fr); padding:32px 20px 48px; } .detour404 figure { grid-row:1; } }
+@media(prefers-reduced-motion:reduce) { .detour404 *, .detour404 *::before, .detour404 *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
