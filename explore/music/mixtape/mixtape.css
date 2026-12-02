@@ -14,3 +14,32 @@
 @media(max-width:480px){#music-search button,#spotify-controls button{flex:1 1 100%}#music-results p{align-items:flex-start}}
 
 #music-results details{margin:.5rem 0 1rem;padding:.5rem .75rem;border:1px solid #a88b61;border-radius:6px}#music-results summary{cursor:pointer;overflow-wrap:anywhere}#music-search select{width:100%}
+
+/* v1.2.1: Workbench-only alignment and responsive track controls. */
+#workbench,#workbench .tape-panel,#workbench .tape-grid>*{min-width:0;box-sizing:border-box}
+#workbench .tape-controls{align-items:flex-end}
+#workbench .tape-controls>label{margin:0;min-width:0;max-width:100%}
+#workbench input,#workbench select,#workbench textarea,#workbench button{box-sizing:border-box;min-width:0;max-width:100%}
+#workbench input:not([type=file]),#workbench select,#workbench button{height:44px;line-height:1.25}
+#workbench input[type=file]{width:100%;height:auto;min-height:44px}
+#workbench .tape-controls>label>input,#workbench .tape-controls>label>select{width:100%}
+#workbench .tape-controls>label:has(#saved){flex:1 1 18rem}
+#workbench .tape-controls>label:has(#import){flex:1 1 16rem}
+#workbench #music-search>label{flex:1 1 12rem}
+#workbench #music-search>label:has(#music-kind),#workbench #add>label:has(#side){flex:0 1 7rem}
+#workbench #add>label{flex:1 1 12rem}
+#workbench #add>label:has(#duration){flex:0 1 10rem}
+#workbench #sides ol{padding-inline-start:1.5rem}
+#workbench #sides li{margin:.8rem 0 1.1rem}
+#workbench .track-title{overflow-wrap:anywhere}
+#workbench .track-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.45rem}
+#workbench .track-actions button{margin:0;flex:0 0 auto}
+#workbench #music-results p{align-items:center}
+#workbench #music-results p>*{min-width:0;max-width:100%}
+#workbench #spotify-controls{align-items:center}
+@media(max-width:600px){
+ #workbench .tape-controls>label,#workbench #music-search>label,#workbench #add>label{flex:1 1 100%}
+ #workbench .tape-controls>button,#workbench #spotify-controls>button{flex:1 1 auto;height:auto;min-height:44px}
+ #workbench .track-actions button{flex:0 1 auto;height:auto;min-height:44px}
+ #workbench #music-results p{align-items:flex-start}
+}

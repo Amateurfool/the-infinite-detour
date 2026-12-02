@@ -46,3 +46,9 @@ Baseline 0865658d98b90fd5ab4600a022f9c06e4f591ca7. User waived 20-track live ben
 
 ## v1.2 preview acceptance — 2 December 2026
 User-reported browser verification: 51/51 passed, zero failed or outstanding (iTunes 12, search refinement 12, existing functionality 17, usability 10). Combined with 10 automated checks: 61/61. Live provider functionality accepted on the basis of user verification, not independent testing. Comparative 20-track benchmark remains waived; no quantitative superiority claim. All documented limitations retained. Candidate ready for explicit production publication approval; production remains v1.1.1 until approved.
+
+## v1.2.1 layout maintenance candidate
+Published v1.2 baseline f5b73dbd42c37f86aeffe0d8a7aef5627797867f. User production verification GitHub Pages 49/51, desktop/mobile layout failed; Cloudflare 51 pending. Screenshots showed inline track buttons and misaligned form controls. Dedicated title/action containers preserve original callbacks and drag handlers; scoped CSS removes label margin mismatch, standardises control sizing and wraps controls responsively. Syntax, reversible JS structural diff, CSS prefix preservation, mocked track structure and unchanged HTML/discovery/artwork checks passed. Browser layout and regression acceptance pending; no independent security/accessibility assessment. Comparative benchmark remains waived. No production publication authorised.
+
+## v1.2.1 preview acceptance — 2 December 2026
+User-reported browser verification 34/34 passed, zero failed or outstanding: track listing 6/6, alignment 7/7, responsive presentation 8/8, functional regression 13/13. Combined with 10 automated checks: 44/44. Candidate ready for explicit publication approval. Production v1.2 acceptance remains open; verify both hosts after corrective publication. Comparative benchmark waived; independent security/accessibility assessment outstanding. Browser results are user-reported, not independently reproduced.
