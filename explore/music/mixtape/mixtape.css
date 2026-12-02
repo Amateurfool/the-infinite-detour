@@ -12,3 +12,5 @@
 #sides li[draggable=true]:active{cursor:grabbing}
 #discovery-status{overflow-wrap:anywhere}
 @media(max-width:480px){#music-search button,#spotify-controls button{flex:1 1 100%}#music-results p{align-items:flex-start}}
+
+#music-results details{margin:.5rem 0 1rem;padding:.5rem .75rem;border:1px solid #a88b61;border-radius:6px}#music-results summary{cursor:pointer;overflow-wrap:anywhere}#music-search select{width:100%}
