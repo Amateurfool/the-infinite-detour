@@ -18,3 +18,16 @@ Local storage is per browser and origin. Collection categories await author sele
 
 ## Phase Two
 Optional Spotify search, metadata/durations, artwork, playlist import and ordered playlist export, subject to API access and authentication feasibility. Preserve standalone operation; no client secret in browser code. Separate approval and release.
+
+## v1.1 development review
+Three sources: manual, MusicBrainz and authorised Spotify. PKCE uses temporary session state and memory-only access token. No client secret. Private playlist creation only. Existing local storage key retained. Metadata is optional. Mixed-source export prompts for recording matches; matches are not persisted. Import appends to selected side and rejects playlists beyond 500 items. Artwork availability varies. Native drag and drop supplements keyboard buttons.
+
+Static review: all literal JavaScript DOM IDs present; no duplicate HTML IDs. Browser execution, API authentication, API endpoint compatibility, accessibility, responsive layout and storage migration remain unverified. Do not mark release accepted until tested. Spotify development access is restricted; manual and MusicBrainz remain available independently. No automatic token refresh. Save before connecting. Code remains three isolated sections in one script.
+
+## Release candidate 1 — static verification
+JavaScript parsed successfully using an ECMAScript engine. Literal DOM ID references resolved; no duplicate IDs. Existing local storage key retained. PKCE S256 and private playlist creation present; no client_secret field found. These are static checks only, not security certification or runtime regression tests.
+
+Preview deployment: use the Cloudflare Pages branch preview if enabled. MusicBrainz and manual workflows can be tested there. Spotify requires an exact registered redirect URI; register the stable preview URL plus /explore/music/mixtape/ before authentication testing. Do not alter production redirect URIs. GitHub Pages production remains unchanged. Preview origin has separate local storage. Use test JSON backups, not production data. No production merge authorised.
+
+## Preview acceptance — 2026-12-02
+User-reported Cloudflare branch preview browser verification: 33/33 passed, 0 failed, 0 N/A. Original Workbench 9/9; MusicBrainz 6/6; Spotify 11/11; presentation and resilience 7/7. Candidate accepted for production approval; production remains v1.0.3 until explicit publication approval. Repeat acceptance checks on both production origins after deployment. Independent security/accessibility assessment not performed.
