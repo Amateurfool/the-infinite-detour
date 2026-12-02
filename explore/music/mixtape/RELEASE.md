@@ -31,3 +31,12 @@ Preview deployment: use the Cloudflare Pages branch preview if enabled. MusicBra
 
 ## Preview acceptance — 2026-12-02
 User-reported Cloudflare branch preview browser verification: 33/33 passed, 0 failed, 0 N/A. Original Workbench 9/9; MusicBrainz 6/6; Spotify 11/11; presentation and resilience 7/7. Candidate accepted for production approval; production remains v1.0.3 until explicit publication approval. Repeat acceptance checks on both production origins after deployment. Independent security/accessibility assessment not performed.
+
+## v1.1 production acceptance
+GitHub Pages 37/37 passed; Cloudflare Pages user confirmed all works normally. Baseline 5a1e08d9e9824d8c79178fa3fdba81b21c79da4f.
+
+## v1.1.1 usability maintenance candidate
+Successful add returns focus and scroll to discovery query (clears query/results) or manual title. Delete saved tape requires native confirmation; persists updated library before resetting current tape. Spotify playlists unaffected. Static syntax and DOM ID checks passed. Isolated deletion handler tests: cancel PASS, failure PASS, success PASS, unsaved PASS. Browser regression pending. No production publication authorised.
+
+## v1.1.1 preview acceptance
+User-reported browser verification: 24/24 passed, 0 failed, none outstanding. Search return 7/7, deletion 9/9, regression 8/8. Combined with seven automated checks, candidate ready for explicit production publication approval. Repeat browser verification on both production origins. Native confirmation retained; no independent accessibility or security assessment.
