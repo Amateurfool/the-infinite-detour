@@ -29,7 +29,7 @@ assert("ink override",h.panelSettings({...custom,ink:true},"insert1").background
 assert("JSON roundtrip",JSON.stringify(h.validate(JSON.parse(JSON.stringify(custom))))===JSON.stringify(custom));
 assert("invalid values rejected",h.validate({...custom,insert1Font:"bad",insert1Colour:"bad",insert1Image:"https://bad.example/a",insert1Size:100}).insert1Font==="Arial"&&h.validate({...custom,insert1Image:"https://bad.example/a"}).insert1Image===""&&h.validate({...custom,insert1Size:100}).insert1Size===14);
 assert("oversized panel image rejected",h.validate({...custom,insert1Image:"data:image/jpeg;base64,"+"A".repeat(350000)}).insert1Image==="");
-h.load({...custom,format:"Standard J-card"});assert("standard hides insert controls",doc.getElementById("cover-insert1Font").disabled===false); // actual visibility separately below
+h.load({...custom,format:"Standard J-card"});assert("hidden custom insert settings retained",h.get().insert1Font==="Georgia"&&h.get().insert1Shared===false);
 const root=doc.getElementById("cover-fields");assert("collapsible sections created",root.children.filter(n=>n.tagName==="DETAILS").length===11);
 const active=()=>root.children.filter(n=>n.tagName==="DETAILS"&&n.children[0]?.tagName==="SUMMARY"); // summary textContent set by el
 assert("standard hides insert sections",active().filter(n=>n.children[0].textContent.startsWith("Insert panel")).every(n=>n.hidden));
