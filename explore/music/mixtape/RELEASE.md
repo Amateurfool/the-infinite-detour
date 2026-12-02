@@ -94,3 +94,6 @@ Use this as the default for future binary assets, not manual upload. Encode exac
 
 ### Page separation — approved 2 December 2026
 Initial browser verification user-reported 32/32 passed, no outstanding checks. Approved separation: story and collection share the existing collection URL; Workbench retains existing URL and application markup unchanged; Music landing has two tiles using approved cassette art. Static source checks passed; repeat browser verification required. No production publication authorised.
+
+### Page separation correction
+User-reported 18/19 browser checks passed. User clarified rules belong on Workbench, personal story belongs on collection page. Rules moved unchanged immediately before the application; six static checks passed. Revised browser acceptance pending. No publication authorised.
