@@ -1,0 +1,203 @@
+{
+  "name": "The Infinite Road Trip - Awesome Mix One",
+  "theme": "Road Trips",
+  "length": "90",
+  "link": "",
+  "description": "",
+  "tracks": [
+    {
+      "side": "A",
+      "song": "We Will Rock You (Fast) - BBC Session / October 28th 1977, Maida Vale 4 Studio",
+      "artist": "Queen",
+      "seconds": 167,
+      "source": "spotify",
+      "spotifyId": "5xZbombR9mI6XUBiqX1vLC",
+      "album": "On Air",
+      "year": "2016"
+    },
+    {
+      "side": "A",
+      "song": "Rocket",
+      "artist": "Def Leppard",
+      "seconds": 397,
+      "source": "spotify",
+      "spotifyId": "0RVeadY2MbHz4Pe4MreLNw",
+      "album": "Hysteria",
+      "year": "1987"
+    },
+    {
+      "side": "B",
+      "song": "Dry County",
+      "artist": "Bon Jovi",
+      "seconds": 592,
+      "source": "spotify",
+      "spotifyId": "1FiaulrCVvBxVfDTzkv9DK",
+      "album": "Keep The Faith",
+      "year": "1992"
+    },
+    {
+      "side": "A",
+      "song": "Rock And Roll All Nite - 2025 Remaster",
+      "artist": "KISS",
+      "seconds": 168,
+      "source": "spotify",
+      "spotifyId": "1Buwv1iql0YsxftE5LHIgq",
+      "album": "Dressed To Kill (2025 Remaster)",
+      "year": "1975"
+    },
+    {
+      "side": "A",
+      "song": "Vigilante",
+      "artist": "Magnum",
+      "seconds": 400,
+      "source": "spotify",
+      "spotifyId": "1fWOWPR1MNXO7jV3rGyRKE",
+      "album": "Vigilante",
+      "year": "1986"
+    },
+    {
+      "side": "A",
+      "song": "Synchronicity II",
+      "artist": "The Police",
+      "seconds": 300,
+      "source": "spotify",
+      "spotifyId": "5ynO8cYFjDwELIZfFHHeYe",
+      "album": "Synchronicity (Remastered 2003)",
+      "year": "1983"
+    },
+    {
+      "side": "A",
+      "song": "It's a Long Way to the Top (If You Wanna Rock 'N' Roll)",
+      "artist": "AC/DC",
+      "seconds": 302,
+      "source": "spotify",
+      "spotifyId": "7nemcVsXVFZF01iqpIIo2Y",
+      "album": "High Voltage",
+      "year": "1976"
+    },
+    {
+      "side": "A",
+      "song": "Skateaway",
+      "artist": "Dire Straits",
+      "seconds": 398,
+      "source": "spotify",
+      "spotifyId": "22KSOpUAlJLJhACvQ65Bho",
+      "album": "Making Movies",
+      "year": "1980"
+    },
+    {
+      "side": "A",
+      "song": "Here I Go Again - 1987 Version / 2018 Remaster",
+      "artist": "Whitesnake",
+      "seconds": 275,
+      "source": "spotify",
+      "spotifyId": "58z9sfHe9s9zTvYGKehCWM",
+      "album": "Whitesnake (2018 Remaster)",
+      "year": "1987"
+    },
+    {
+      "side": "A",
+      "song": "Let's Go Crazy",
+      "artist": "Prince & The Revolution",
+      "seconds": 279,
+      "source": "itunes",
+      "itunesId": "1746833069",
+      "externalLink": "https://music.apple.com/gb/album/lets-go-crazy/1746833068?i=1746833069&uo=4",
+      "version": "Unspecified",
+      "album": "Purple Rain",
+      "year": "1984"
+    },
+    {
+      "side": "B",
+      "song": "Whatever You Want",
+      "artist": "Status Quo",
+      "seconds": 244,
+      "source": "spotify",
+      "spotifyId": "2kUzt5LsTUR0ggquP7O3eN",
+      "album": "Whatever You Want",
+      "year": "1979"
+    },
+    {
+      "side": "B",
+      "song": "Emergency",
+      "artist": "Girlschool",
+      "seconds": 171,
+      "source": "spotify",
+      "spotifyId": "55PBUmOwzNwJYLaH6TInf6",
+      "album": "Demolition",
+      "year": "1980"
+    },
+    {
+      "side": "B",
+      "song": "Blockbuster",
+      "artist": "Sweet",
+      "seconds": 203,
+      "source": "itunes",
+      "itunesId": "1541626338",
+      "externalLink": "https://music.apple.com/gb/album/blockbuster/1541625849?i=1541626338&uo=4",
+      "version": "Unspecified",
+      "album": "Isolation Boulevard",
+      "year": "2020"
+    },
+    {
+      "side": "B",
+      "song": "Paradise By the Dashboard Light",
+      "artist": "Meat Loaf & Ellen Foley",
+      "seconds": 508,
+      "source": "itunes",
+      "itunesId": "153016363",
+      "externalLink": "https://music.apple.com/gb/album/paradise-by-the-dashboard-light/153016096?i=153016363&uo=4",
+      "version": "Unspecified",
+      "album": "Bat Out of Hell (Bonus Tracks Edition)",
+      "year": "1977"
+    },
+    {
+      "side": "B",
+      "song": "Not Supposed to Sing the Blues",
+      "artist": "Europe",
+      "seconds": 313,
+      "source": "itunes",
+      "itunesId": "512121916",
+      "externalLink": "https://music.apple.com/gb/album/not-supposed-to-sing-the-blues/512121416?i=512121916&uo=4",
+      "version": "Unspecified",
+      "album": "Bag of Bones",
+      "year": "2012"
+    },
+    {
+      "side": "B",
+      "song": "Immigrant Song",
+      "artist": "Led Zeppelin",
+      "seconds": 146,
+      "source": "itunes",
+      "itunesId": "580708280",
+      "externalLink": "https://music.apple.com/gb/album/immigrant-song/580708279?i=580708280&uo=4",
+      "version": "Remaster",
+      "album": "Led Zeppelin III (Remastered)",
+      "year": "1970"
+    },
+    {
+      "side": "B",
+      "song": "Stormbringer",
+      "artist": "Deep Purple",
+      "seconds": 247,
+      "source": "itunes",
+      "itunesId": "1443429881",
+      "externalLink": "https://music.apple.com/gb/album/stormbringer/1443429571?i=1443429881&uo=4",
+      "version": "Unspecified",
+      "album": "Stormbringer",
+      "year": "1974"
+    },
+    {
+      "side": "B",
+      "song": "Rock You Like a Hurricane (2015 - Remaster)",
+      "artist": "Scorpions",
+      "seconds": 254,
+      "source": "itunes",
+      "itunesId": "1494043216",
+      "externalLink": "https://music.apple.com/gb/album/rock-you-like-a-hurricane-2015-remaster/1494043214?i=1494043216&uo=4",
+      "version": "Remaster",
+      "album": "Love at First Sting",
+      "year": "1984"
+    }
+  ]
+}
