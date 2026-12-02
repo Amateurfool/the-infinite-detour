@@ -18,3 +18,8 @@ Local storage is per browser and origin. Collection categories await author sele
 
 ## Phase Two
 Optional Spotify search, metadata/durations, artwork, playlist import and ordered playlist export, subject to API access and authentication feasibility. Preserve standalone operation; no client secret in browser code. Separate approval and release.
+
+## v1.1 development review
+Three sources: manual, MusicBrainz and authorised Spotify. PKCE uses temporary session state and memory-only access token. No client secret. Private playlist creation only. Existing local storage key retained. Metadata is optional. Mixed-source export prompts for recording matches; matches are not persisted. Import appends to selected side and rejects playlists beyond 500 items. Artwork availability varies. Native drag and drop supplements keyboard buttons.
+
+Static review: all literal JavaScript DOM IDs present; no duplicate HTML IDs. Browser execution, API authentication, API endpoint compatibility, accessibility, responsive layout and storage migration remain unverified. Do not mark release accepted until tested. Spotify development access is restricted; manual and MusicBrainz remain available independently. No automatic token refresh. Save before connecting. Code remains three isolated sections in one script.
