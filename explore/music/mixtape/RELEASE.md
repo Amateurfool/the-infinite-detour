@@ -40,3 +40,6 @@ Successful add returns focus and scroll to discovery query (clears query/results
 
 ## v1.1.1 preview acceptance
 User-reported browser verification: 24/24 passed, 0 failed, none outstanding. Search return 7/7, deletion 9/9, regression 8/8. Combined with seven automated checks, candidate ready for explicit production publication approval. Repeat browser verification on both production origins. Native confirmation retained; no independent accessibility or security assessment.
+
+## v1.2 discovery candidate
+Baseline 0865658d98b90fd5ab4600a022f9c06e4f591ca7. User waived 20-track live benchmark after work-network fetch failures; comparative quality and live API verification remain outstanding. iTunes UK default for new users; saved source preferences retained. Shared track/album search, heuristic ranking and reversible grouping, five-minute bounded cache for public APIs, no iTunes artwork. Spotify album browsing limited to 50 tracks (explicit error for larger albums); iTunes lookup capped at 200 results. Existing storage key and Spotify PKCE retained. Static syntax and DOM checks plus six isolated ranking/grouping tests passed. Browser regression pending. No independent security/accessibility assessment. Do not publish without explicit approval.
