@@ -97,3 +97,7 @@ Initial browser verification user-reported 32/32 passed, no outstanding checks. 
 
 ### Page separation correction
 User-reported 18/19 browser checks passed. User clarified rules belong on Workbench, personal story belongs on collection page. Rules moved unchanged immediately before the application; six static checks passed. Revised browser acceptance pending. No publication authorised.
+
+
+## Mixtape Collection v1.0.1 — corrected Road Trip source
+User explicitly approved publication of replacement JSON, artwork and PDF and supplied Spotify playlist. Same entry URL, 18 tracks, 89:24; five manual recordings have no individual URL, 13 supplied recording links retained. Original local ID removed; cover settings retained. PDF cropped to artwork and rotated to A4 landscape at original scale, browser print header/footer removed. Binary blobs verified against local Git SHA. Twelve static checks passed; full browser and automated regression execution pending. Workbench code untouched. Independent assessment limitations retained.
