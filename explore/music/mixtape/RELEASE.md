@@ -28,3 +28,6 @@ Static review: all literal JavaScript DOM IDs present; no duplicate HTML IDs. Br
 JavaScript parsed successfully using an ECMAScript engine. Literal DOM ID references resolved; no duplicate IDs. Existing local storage key retained. PKCE S256 and private playlist creation present; no client_secret field found. These are static checks only, not security certification or runtime regression tests.
 
 Preview deployment: use the Cloudflare Pages branch preview if enabled. MusicBrainz and manual workflows can be tested there. Spotify requires an exact registered redirect URI; register the stable preview URL plus /explore/music/mixtape/ before authentication testing. Do not alter production redirect URIs. GitHub Pages production remains unchanged. Preview origin has separate local storage. Use test JSON backups, not production data. No production merge authorised.
+
+## Preview acceptance — 2026-12-02
+User-reported Cloudflare branch preview browser verification: 33/33 passed, 0 failed, 0 N/A. Original Workbench 9/9; MusicBrainz 6/6; Spotify 11/11; presentation and resilience 7/7. Candidate accepted for production approval; production remains v1.0.3 until explicit publication approval. Repeat acceptance checks on both production origins after deployment. Independent security/accessibility assessment not performed.
