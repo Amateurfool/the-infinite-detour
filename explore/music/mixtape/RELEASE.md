@@ -37,3 +37,6 @@ GitHub Pages 37/37 passed; Cloudflare Pages user confirmed all works normally. B
 
 ## v1.1.1 usability maintenance candidate
 Successful add returns focus and scroll to discovery query (clears query/results) or manual title. Delete saved tape requires native confirmation; persists updated library before resetting current tape. Spotify playlists unaffected. Static syntax and DOM ID checks passed. Isolated deletion handler tests: cancel PASS, failure PASS, success PASS, unsaved PASS. Browser regression pending. No production publication authorised.
+
+## v1.1.1 preview acceptance
+User-reported browser verification: 24/24 passed, 0 failed, none outstanding. Search return 7/7, deletion 9/9, regression 8/8. Combined with seven automated checks, candidate ready for explicit production publication approval. Repeat browser verification on both production origins. Native confirmation retained; no independent accessibility or security assessment.
