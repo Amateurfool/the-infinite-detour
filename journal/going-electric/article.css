@@ -1,0 +1,22 @@
+/* Journal article only — inherits shared site theme and typography. */
+.ev-hero h1{max-width:1000px;font-size:clamp(2.5rem,6vw,5rem);line-height:1.08;overflow-wrap:break-word}
+.ev-hero .eyebrow a,.ev-back a,.ev-credits a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.ev-date{color:var(--muted);font-size:.9rem;margin-top:1.25rem}
+.ev-article{max-width:880px;font-size:clamp(1rem,1.5vw,1.08rem);line-height:1.8}
+.ev-article p{max-width:none!important;margin:0 0 1.1em}
+.ev-article h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:1.8em 0 .7em;letter-spacing:-.025em}
+.ev-article figure{margin:1.65rem 0 2rem}
+.ev-article figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.ev-article figcaption{font-size:.85rem;color:var(--muted);line-height:1.5;margin:.65em 0}
+.image-credit{display:block;font-size:.76rem}
+.dream-garage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.5rem 0}
+.dream-garage figure{margin:0}
+.ev-article table{border-collapse:collapse;width:100%;margin:1.25rem 0 1.75rem;font-size:.92rem;table-layout:fixed}
+.ev-article table caption{text-align:left;color:var(--muted);margin-bottom:.65rem;font-size:.86rem}
+.ev-article th,.ev-article td{border-bottom:1px solid var(--line);padding:.65rem .5rem;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+.ev-article th{font-weight:600}
+.ev-article th:first-child{width:45%}
+.ev-article thead{background:var(--panel)}
+.ev-credits{border-top:1px solid var(--line);padding-top:1.25rem;margin-top:2.5rem;color:var(--muted);font-size:.85rem}
+.ev-back{margin-top:2rem!important}
+@media(max-width:560px){.dream-garage{grid-template-columns:1fr}.ev-article table{font-size:.8rem}.ev-article th,.ev-article td{padding:.5rem .3rem}}

@@ -971,3 +971,47 @@ Original references retained; no redistribution implied. Proprietary OS screensh
 - technology/software-applications/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/LibreOffice%20Writer%2C%20Calc%2C%20Impress%20and%20Draw.png — Rights or source-specific review pending
 - technology/software-applications/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Lotus-123-3.0-MSDOS.png — Rights or source-specific review pending
 - technology/software-applications/index.html — https://commons.wikimedia.org/wiki/Special:FilePath/Wordperfect-5.1-dos.png — Rights or source-specific review pending
+
+## AI-generated Journal illustrations — Confessions of a Gearhead: Going Electric (9 December 2026)
+
+Created for this article using OpenAI image generation; illustrative representations, not photographs of the owner's vehicles. No third-party photograph or licence claimed. Vehicle marks remain their respective owners' property. Owner-approved visual versions; exact plate redactions applied to the two EV images before transfer.
+
+### 1968-mustang-fastback.webp
+
+- Local: journal/going-electric/images/1968-mustang-fastback.webp (1333 × 1000, 147224 bytes)
+- Source: AI-generated for The Infinite Detour, 9 December 2026
+- Modifications: WebP conversion and proportional resizing
+- SHA-256: ebc7263c11af43dd11da6a8a305e5d8ffe4744cd6988ab24fcd2b9b09ebadbd0
+- Git blob: ace80c0235b3e301158a11f6887e6c6f54766834
+- Used on: journal/going-electric/index.html
+- Alt: Dark green 1968 Ford Mustang Fastback on a country road
+
+### caterham-seven.webp
+
+- Local: journal/going-electric/images/caterham-seven.webp (1333 × 1000, 199388 bytes)
+- Source: AI-generated for The Infinite Detour, 9 December 2026
+- Modifications: WebP conversion and proportional resizing
+- SHA-256: 0a5f10b8b65a24bb44e025e82aa49cb854192345355dfe3d480a65425b236338
+- Git blob: 90c236e79e0d1379506e392ac87d4639ee90f2a9
+- Used on: journal/going-electric/index.html
+- Alt: British racing green Caterham Seven with yellow stripe
+
+### 2022-kia-niro-ev.webp
+
+- Local: journal/going-electric/images/2022-kia-niro-ev.webp (1400 × 788, 195192 bytes)
+- Source: AI-generated for The Infinite Detour, 9 December 2026
+- Modifications: WebP conversion and proportional resizing; registration plate obscured by opaque pixel redaction
+- SHA-256: 7303fe6b76e770c369e34a9b1bd8a5f2a329431cd1d1aeb5ecfd9df65ab4f492
+- Git blob: 2ee04802a15a35d20484f7175cf0cfb88d5ec7a0
+- Used on: journal/going-electric/index.html
+- Alt: Blue second-generation Kia Niro EV with black rear pillar and obscured registration plate
+
+### 2022-vauxhall-corsa-anniversary.webp
+
+- Local: journal/going-electric/images/2022-vauxhall-corsa-anniversary.webp (1333 × 1000, 187328 bytes)
+- Source: AI-generated for The Infinite Detour, 9 December 2026
+- Modifications: WebP conversion and proportional resizing; registration plate obscured by opaque pixel redaction
+- SHA-256: 511504f880a40f9f01dce3ab776e165d6894131fa61a8a0ef9f04c95bb758a6b
+- Git blob: 8319a5f59e1eb198f005bb9bb70f3be8a1fff990
+- Used on: journal/going-electric/index.html
+- Alt: Red Vauxhall Corsa Anniversary Edition with black roof and obscured registration plate
