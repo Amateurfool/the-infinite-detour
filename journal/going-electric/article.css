@@ -20,3 +20,6 @@
 .ev-credits{border-top:1px solid var(--line);padding-top:1.25rem;margin-top:2.5rem;color:var(--muted);font-size:.85rem}
 .ev-back{margin-top:2rem!important}
 @media(max-width:560px){.dream-garage{grid-template-columns:1fr}.ev-article table{font-size:.8rem}.ev-article th,.ev-article td{padding:.5rem .3rem}}
+
+/* Give the author's closing line a little extra breathing room. */
+.ev-article p.ev-signoff{margin-top:2.5em;font-size:1.2em;font-weight:700;line-height:1.4}
