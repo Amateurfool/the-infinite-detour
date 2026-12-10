@@ -1,0 +1,13 @@
+/* Journey stage 3: local article presentation; shared themes and navigation retained. */
+.adhd-stage-three { max-width: 860px; }
+.adhd-stage-three h2 { margin-top: 2.25rem; margin-bottom: 1rem; }
+.adhd-stage-three p { line-height: 1.75; }
+.stage-three-image { margin: 0 0 2rem; }
+.stage-three-image img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.stage-three-image figcaption { margin-top: .65rem; font-size: .85rem; line-height: 1.5; }
+.adhd-stage-three blockquote { margin: 1.5rem 0; padding: .5rem 1.2rem; border-inline-start: 3px solid currentColor; font-size: 1.15rem; font-style: italic; }
+.adhd-stage-three blockquote p { margin: 0; }
+.stage-three-boom { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: .02em; }
+.stage-three-reflection { margin-top: 2rem; }
+.stage-three-reflection p:nth-child(even) { margin-bottom: 1.6rem; }
+.stage-three-closing { font-size: clamp(1.4rem, 3vw, 1.8rem); margin-top: 2rem; margin-bottom: 3rem; }
