@@ -24,3 +24,57 @@
   font-size: .85rem;
   line-height: 1.5;
 }
+
+/* Journey navigation standard v1.0:
+   Every stage ends with a labelled nav.journey-nav containing the home link.
+   Add rel="prev" and rel="next" links only for existing adjacent stages.
+   Use journey-nav-prev, journey-nav-home and journey-nav-next for fixed desktop
+   positions and natural previous/home/next mobile order. On adding a stage,
+   update the former final stage's next link, the new stage's previous link,
+   and the ADHD landing page; verify all reciprocal routes on both hosts.
+   Do not add placeholder or disabled links for missing stages. */
+.journey-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  align-items: stretch;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.journey-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  justify-content: center;
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: .9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.journey-nav-label {
+  font-weight: 600;
+}
+.journey-nav-link:hover {
+  border-color: var(--accent);
+  text-decoration: underline;
+}
+.journey-nav-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.journey-nav-prev { grid-column: 1; text-align: left; }
+.journey-nav-home { grid-column: 2; text-align: center; }
+.journey-nav-next { grid-column: 3; text-align: right; }
+@media (max-width: 560px) {
+  .journey-nav { grid-template-columns: minmax(0, 1fr); }
+  .journey-nav-prev, .journey-nav-home, .journey-nav-next {
+    grid-column: 1;
+    text-align: left;
+  }
+}
