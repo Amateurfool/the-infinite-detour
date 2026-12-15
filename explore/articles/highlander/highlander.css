@@ -1,0 +1,61 @@
+.highlander {--ice:#9ddaff;--serif:'Playfair Display',Georgia,serif}
+[data-theme=light] .highlander{--ice:#075581}
+.highlander [id]{scroll-margin-top:96px}
+.crumb,.loch{width:min(1180px,94%);margin:auto}
+.crumb,article small,.routes span,.other span,.credit{font:500 .78rem/1.6 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
+.crumb{padding:22px 0;color:var(--muted)}
+.crumb a:hover,article a:hover{text-decoration:underline}
+.loch{background:linear-gradient(90deg,#051324aa,transparent 80%),url(loch.webp) center/cover;border-radius:6px;color:white;padding:clamp(32px,5vw,80px);display:flex;align-items:center;min-height:clamp(400px,39vw,520px)}
+.loch small,.loch i{color:#b6e1ff}
+.loch h1{font:500 clamp(52px,6.6vw,98px)/1 var(--serif);letter-spacing:-.045em;margin:20px 0}
+.loch p{max-width:420px;font-size:1.15rem;line-height:1.5}
+.loch a{font-weight:600;border-bottom:1px solid #96d3ff;padding-bottom:4px}
+.copy{width:min(90%,690px);margin:48px auto;font-size:1.14rem;line-height:1.78}
+.copy p{margin-bottom:1em}
+.copy .intro{font:italic 1.55rem/1.5 var(--serif)}
+.copy .warning,.credit{font-size:.94rem;color:var(--muted);padding:16px 0;border-top:1px solid var(--line)}
+.copy blockquote,.last{display:block;margin:54px auto;text-align:center;color:var(--ice);font:italic 500 clamp(25px,3vw,36px)/1.4 var(--serif)}
+.copy h2,#map h2,.copy h3{font:600 clamp(30px,4vw,46px)/1.16 var(--serif);letter-spacing:-.025em;margin:1.6em 0 .65em}
+.copy aside,.next{margin:42px 0;background:var(--bg-soft);border-left:3px solid var(--accent);padding:5%}
+.copy h3{font-size:1.65rem;margin-top:0;color:var(--accent)}
+.next{display:grid;gap:12px;font-size:1rem}
+.next a,.detail a{color:var(--ice)}
+#map{width:min(96%,920px);margin:40px auto;padding:clamp(12px,3vw,40px);background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/18px 18px,var(--bg-soft);border:1px solid var(--line);text-align:center;border-radius:12px}
+#map h2{margin:10px auto}
+#map small{color:var(--ice)}
+.routes,.other{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;position:relative}
+.routes{grid-template-rows:repeat(4,100px)}
+.routes svg{position:absolute;width:100%;height:100%;stroke:var(--muted)}
+[data-to=cut]{stroke-dasharray:5 4}
+.routes .on{stroke:var(--ice);stroke-width:4}
+#map button{cursor:pointer;background:var(--panel);color:var(--text);border:1px solid var(--muted);border-radius:8px;line-height:1.2;font-weight:bold;position:relative;width:93%;max-width:210px;justify-self:center;padding:8px 3px;min-height:62px}
+#map button:hover,#map .on{border-color:var(--ice);box-shadow:0 0 0 2px var(--ice)}
+#map button[aria-pressed=true]{background:var(--ice);color:var(--bg)}
+#map button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#map span{display:block;font-size:.75rem;letter-spacing:0;margin-bottom:2px}
+[data-id=original]{grid-area:1/2}
+[data-id=ii]{grid-area:2/1}
+[data-id=tv]{grid-area:2/2}
+[data-id=iii]{grid-area:2/3}
+[data-id=cut]{grid-area:3/1}
+[data-id=game]{grid-area:3/2}
+[data-id=raven]{grid-area:3/3}
+[data-id=source]{grid-area:4/2}
+.other{margin:14px 0 24px}
+.detail{text-align:left;background:var(--panel);padding:18px;border-left:3px solid var(--ice)}
+.detail p{margin:4px 0}
+#map #reset{margin:16px 0;min-height:44px;font-size:.9rem}
+#map figcaption{color:var(--muted);font:italic 1.08rem/1.45 Georgia,serif}
+@media(max-width:760px){
+.loch{background:linear-gradient(transparent 16%,#041426e8 58%,#041426 78%),url(loch.webp) 87% 0/auto 62% no-repeat,#041426;align-items:end;padding:210px 6% 30px}
+.loch h1{font-size:clamp(40px,10vw,62px)}
+.loch p,.copy{font-size:1.05rem}
+.crumb{font-size:.69rem;letter-spacing:.03em}
+#map{padding:15px 5px}
+#map button{font-size:clamp(12px,3.45vw,16px)}
+#map>p,#map figcaption{padding:0 10px}
+}
+.routes::before,.routes::after{font:italic clamp(13px,2vw,18px)/1.3 Georgia,serif;color:var(--muted);padding:0 5%}
+.routes::before{content:"Same film. Fewer planets.";grid-area:4/1}
+.routes::after{content:"One series. That’s your lot.";grid-area:4/3}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body.highlander{transition:none}}
