@@ -1,0 +1,77 @@
+/* The Infinite Detour • Journal */
+.ai-feature{--tint:#b4c1eb;--paper:#f6f6f3;--measure:1120px;--edge:clamp(22px,5vw,64px)}
+.ai-cover{background:#060d16;isolation:isolate;position:relative;overflow:hidden;border-bottom:1px solid var(--line);color:var(--paper)}
+.ai-cover:before,.ai-cover:after{content:"";position:absolute;inset:0;z-index:-1}
+.ai-cover:before{background:url("images/orbit.webp") center 79% / cover no-repeat;opacity:.93}
+.ai-cover:after{background:linear-gradient(90deg,#080f1afc 1%,#080f1aec 24%,#080f1aa1 50%,#080f1a15 78%,#080f1a32),linear-gradient(0deg,#080f1a77,transparent 30%)}
+.ai-wrap,.ai-layout{width:min(var(--measure),100% - 2 * var(--edge));margin:auto}
+.ai-wrap{position:relative;padding-block:clamp(56px,5vw,80px)}
+.ai-cover .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;color:var(--tint);text-transform:uppercase;margin:0 0 26px;letter-spacing:.15em}
+.ai-cover .eyebrow a{color:inherit}
+.ai-cover .eyebrow a:hover{text-decoration:underline}
+.ai-cover .eyebrow span{width:30px;height:1px;background:currentColor}
+.ai-cover h1{line-height:1.06;letter-spacing:-.055em;font-size:clamp(42px,5.1vw,68px);font-weight:600;margin:0;text-wrap:initial}
+.ai-cover h1 span,.ai-cover h1 em{display:block}
+.ai-cover h1 em{color:#e5b980;font-size:.98em;line-height:1.18}
+.ai-cover .standfirst{font-size:clamp(17px,1.6vw,21px);color:#e3e6ec;margin:24px 0}
+.ai-byline{display:flex;gap:12px;align-items:center;color:#bbc5d2;font:13px/1.6 var(--font-meta);margin:0}
+.ai-byline span{background:#e5b980;width:4px;height:4px;border-radius:50%}
+.ai-panel{position:absolute;top:0;bottom:0;right:4.5%;width:19%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(96deg,#373e48,#222935 18%,#10141c 78%,#080b0f);box-shadow:-10px 0 40px #0102057a,24px 4px 32px #0009,inset 2px 0 #c5cadd99,inset -2px 0 #8991a184;border-inline:4px solid #5c687a}
+.ai-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 1px,#0001 1px 2px)}
+.ai-badge{display:flex;justify-content:center;align-items:center;letter-spacing:.1em;margin-bottom:16%;font:600 clamp(13px,1.3vw,17px)/1.5 Arial,sans-serif;letter-spacing:.1em;border:1px solid #96a1ae;background:#080b11;color:#eee;box-shadow:0 1px 4px #0007}
+.ai-badge b{background:#194282;letter-spacing:.19em;padding:0 .38em 0 .55em}
+.ai-badge span{padding:0 .5em;font-weight:400}
+.ai-panel img{display:block;width:79%;height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 4px 14px 4px #000a,0 0 64px #cf361d38;z-index:1}
+.ai-grille{width:68%;margin-top:22%;height:12%;background:radial-gradient(circle,#040508 38%,transparent 45%) 0 0 / 5px 5px;filter:drop-shadow(0 1px 0 #ffffff38)}
+.ai-layout{display:grid;grid-template-columns:minmax(0,740px) minmax(220px,270px);gap:clamp(42px,7.5vw,110px);padding-block:clamp(44px,5vw,75px);justify-content:space-between;align-items:start}
+.ai-reading{font-size:clamp(17px,1.45vw,18px);line-height:1.78;overflow-wrap:anywhere}
+.ai-reading h2{font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.038em;margin:0 0 .65em;font-weight:600}
+.ai-reading section{display:flow-root}
+.ai-reading section+section{margin-top:1.65em;border-top:1px solid var(--line);padding-top:2.5em}
+.ai-reading p{margin:0 0 1em}
+.ai-reading a,.ai-contents a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.ai-reading a:hover{text-decoration-thickness:2px}
+.ai-reading blockquote{margin:1.2em 0;padding-left:1em;border-left:2px solid var(--accent);color:var(--accent);font:italic 500 clamp(23px,2.4vw,31px)/1.45 'Playfair Display',serif}
+.ai-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:1.9em 0}
+.ai-reading figure{margin:0}
+.ai-reading figure img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--line)}
+.ai-pair img{aspect-ratio:4/3;object-fit:cover}
+.ai-reading figcaption{color:var(--muted);font-size:14px;line-height:1.55;margin-top:12px}
+.ai-reading .ai-tape{float:right;width:43%;margin:.45em 0 1.2em 1.6em}
+.ai-reading .ai-end{margin:1.65em 0 .8em;font-size:1.24em}
+.ai-contents{position:sticky;top:115px;margin-top:7px}
+.ai-contents .eyebrow{color:var(--page-accent);margin-bottom:16px;text-transform:uppercase}
+.ai-contents a{display:flex;gap:16px;color:var(--muted);font-size:15px;line-height:1.5;padding:14px 0;border-top:1px solid var(--line)}
+.ai-contents a span{font:12px/1.9 var(--font-meta);color:var(--faint)}
+.ai-contents a[aria-current]{color:var(--text)}
+.ai-contents a[aria-current] span{color:var(--accent)}
+.ai-sources{font-size:14px;line-height:1.65;color:var(--muted);margin:36px 0 25px;padding:18px 0;border-block:1px solid var(--line)}
+.ai-sources summary{color:var(--text);cursor:pointer;font-weight:600;list-style-position:inside}
+.ai-sources ul{padding-left:1.3em}
+.ai-sources li+li{margin-top:.65em}
+.ai-sources p{margin:0}
+.ai-links{display:flex;justify-content:space-between;font-size:15px}
+.mobile-nav{max-height:calc(100dvh - 76px);overflow:auto}
+@media(max-width:950px){
+.ai-layout{display:block;max-width:740px}.ai-contents{display:none}
+.ai-panel{right:1%}.ai-wrap{padding-block:42px}
+.ai-cover h1{font-size:5.5vw}
+}
+@media(max-width:700px){
+.ai-cover:before{background-position:61% 80%}
+.ai-cover:after{background:linear-gradient(90deg,#080e19e6,#080e1977),linear-gradient(0deg,#080e19cc,transparent)}
+.ai-cover .eyebrow{gap:9px;letter-spacing:.09em;font-size:10px;margin:0 0 25px}
+.ai-cover .eyebrow span{width:16px}
+.ai-panel{width:clamp(62px,17vw,92px);height:auto;right:0;top:50px;bottom:auto;border-width:2px;padding:0;background:none;box-shadow:none;border:none}
+.ai-badge,.ai-grille,.ai-panel:after{display:none}
+.ai-panel img{width:100%}
+.ai-cover h1{font-size:clamp(32px,7.6vw,50px);line-height:1.13}
+.ai-cover h1 span:not(.ai-name){margin-top:.45em}
+.ai-cover h1 em{margin-top:2px}
+.ai-cover .standfirst{font-size:17px;margin:20px 0}
+.ai-wrap{padding-block:30px 36px}
+.ai-byline{font-size:12px}.ai-reading .ai-tape{float:none;width:100%;margin:1.5em 0}
+.ai-reading section+section{padding-top:1.9em;margin-top:1.25em}
+}
+@media(max-width:540px){.ai-pair{grid-template-columns:1fr;gap:24px}.ai-cover h1{font-size:7.95vw}.ai-cover h1 span:not(.ai-name){margin-top:.65em}.ai-cover h1 em{font-size:1.01em}.ai-panel{top:46px}.ai-cover h1 .ai-name{font-size:1.24em;margin-top:0}}
+@media print{.ai-contents,.site-header,.ai-links,.site-footer{display:none}.ai-layout{display:block}.ai-panel{display:none}.ai-cover *{color:black!important}.ai-reading figure,.ai-reading blockquote{break-inside:avoid}.ai-reading h2{break-after:avoid}.ai-reading{font-size:11pt}body{background:white;color:black}}
