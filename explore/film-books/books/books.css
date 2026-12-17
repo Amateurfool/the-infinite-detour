@@ -1,0 +1,36 @@
+.shelf {max-width:1120px;width:90%;margin:auto;padding-bottom:2.5rem}
+.shelf .trail,.shelf .endlinks {display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;color:var(--muted);font-size:.86rem;padding:1.7rem 0}
+.shelf .endlinks {justify-content:space-between}
+.shelf a:hover {color:var(--accent)}
+.shelf a:focus-visible {outline:2px solid var(--accent);outline-offset:5px}
+.shelf .cover {display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:6%;padding:1rem 0 clamp(2rem,4vw,3rem);border-bottom:1px solid var(--line)}
+.shelf h1 {font:600 clamp(4.2rem,7.6vw,6.7rem)/1 var(--font-reading);letter-spacing:-.055em;margin:0 0 1.45rem}
+.shelf .standfirst {font:normal clamp(1.18rem,1.85vw,1.55rem)/1.48 var(--font-reading);max-width:32ch;color:var(--muted);margin:0}
+.shelf figure {margin:0}
+.shelf img {width:100%;height:auto;display:block;border-radius:5px;box-shadow:var(--shadow)}
+.shelf figcaption {color:var(--muted);font: .73rem/1.5 var(--font-body);margin:.65rem 0 0;text-align:right}
+.shelf .story {max-width:660px;margin:clamp(2.35rem,4vw,4rem) auto;font:clamp(1.14rem,1.6vw,1.28rem)/1.7 var(--font-reading)}
+.shelf .story p {margin-bottom:1.05em}
+.shelf .story a {color:var(--accent);text-decoration:underline;text-underline-offset:.16em}
+.shelf h2 {font:600 clamp(2rem,3.8vw,3.15rem)/1.15 var(--font-reading);letter-spacing:-.04em;margin:1.25em 0 .65em}
+.shelf .continued {color:var(--accent);font-style:italic;font-size:1.26em;margin-top:1.5em}
+.shelf #shelves {border-block:1px solid var(--line);padding:clamp(2rem,4vw,3.6rem) 0}
+.shelf #choices {margin:0 0 .85em}
+.shelf .books {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.shelf .books a {display:block;--ink:var(--accent-2);padding:1.5rem 1.75rem;border-left:4px solid var(--ink);background:var(--bg-soft)}
+.shelf .books a+a {--ink:var(--accent)}
+.shelf .books a:hover {background:var(--panel-hover);color:var(--text)}
+.shelf .books span {display:flex;justify-content:space-between;align-items:center;color:var(--ink);font:.78rem/1.4 var(--font-meta);text-transform:uppercase;letter-spacing:.11em}
+.shelf .books i {font:1.5rem/1 var(--font-body)}
+.shelf .books strong {display:block;font:600 clamp(1.45rem,2.25vw,1.9rem)/1.2 var(--font-reading);margin:.8rem 0}
+.shelf .books p {margin:0;color:var(--muted);font-size:1rem}
+@media(max-width:740px){
+.shelf .cover,.shelf .books {grid-template-columns:1fr;gap:1.25rem}
+.shelf h1 {font-size:clamp(3.8rem,13vw,5rem)}
+.shelf .standfirst {max-width:39ch}
+.shelf .trail {font-size:.78rem;padding:1.3rem 0;gap:.45rem}
+.shelf .books a {padding:1.15rem}
+}
+
+.shelf .books a.author {--ink:var(--accent);background:linear-gradient(110deg,var(--bg-soft),var(--panel))}
+.shelf .books a.author:hover {background:var(--panel-hover)}
