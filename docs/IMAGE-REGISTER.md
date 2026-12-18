@@ -1015,3 +1015,15 @@ Created for this article using OpenAI image generation; illustrative representat
 - Git blob: 8319a5f59e1eb198f005bb9bb70f3be8a1fff990
 - Used on: journal/going-electric/index.html
 - Alt: Red Vauxhall Corsa Anniversary Edition with black roof and obscured registration plate
+
+## AI-generated Explore illustration — I Have a Secret… I Love Cheesy Sci-Fi Films (18 December 2026)
+
+### miniature.webp
+
+- Local: explore/articles/cheesy-sci-fi/miniature.webp (1400 × 788, 155414 bytes)
+- Source: AI-generated for The Infinite Detour, 18 December 2026; an original imaginary miniature set, not an actual film still or poster. No third-party licence claimed.
+- Modifications: WebP conversion and proportional resizing; no crop.
+- SHA-256: 26948c9fcba7639de9da80f9f1527d560c47b5ade8d6e31de9995ac32f9735c6
+- Git blob: b3a4df60d56bc4d76dfc6b64a48b93993876a230
+- Used on: explore/articles/cheesy-sci-fi/index.html, explore/film-books/index.html
+- Alt: A handmade retro spaceship suspended by visible wires above a cardboard alien landscape, with stage lights and a boxy robot.
