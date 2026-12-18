@@ -1027,3 +1027,78 @@ Created for this article using OpenAI image generation; illustrative representat
 - Git blob: b3a4df60d56bc4d76dfc6b64a48b93993876a230
 - Used on: explore/articles/cheesy-sci-fi/index.html, explore/film-books/index.html
 - Alt: A handmade retro spaceship suspended by visible wires above a cardboard alien landscape, with stage lights and a boxy robot.
+
+
+## Film review stills — Cheesy Sci-Fi Films (18 December 2026)
+
+Owner explicitly approved a limited, credited selection for criticism and review on 18 December 2026, using UK fair dealing (Copyright, Designs and Patents Act 1988, s.30) as the proposed basis rather than claiming a licence. This assessment is case-specific, not permission for unrestricted reuse. All stills are low-resolution, placed beside their relevant critical discussion, and credited and linked in their captions. No third-party copyright is transferred. Retain the original AI-generated hero illustration. For rights enquiries, use the site's existing contact route.
+
+### battle-beyond.webp
+
+- Local: explore/articles/cheesy-sci-fi/battle-beyond.webp (560 × 358, 27242 bytes)
+- Film: Battle Beyond the Stars (1980)
+- Source: New World Pictures, via Inverse — https://www.inverse.com/entertainment/battle-beyond-the-stars-4k-blu-ray-roger-corman-james-cameron
+- Source image: https://imgix.bustle.com/uploads/image/2025/7/15/d7946d54/battlestarsheader.jpg
+- Basis: limited criticism/review quotation; not openly licensed. Rights remain with respective holders.
+- Editorial purpose: Nell, the wonderfully unconventional-looking spaceship. The distinctive shape is a reminder of just how creative the model makers could be on Corman’s budget.
+- Modifications: proportional downsampling to maximum 560 px width; WebP conversion; no crop or alteration of image content.
+- SHA-256: db07c6b4c3281e696680ad5422ed3b95f044da3ac4bf63b503fa57704591bc26
+- Git blob: 745f9d8995fbf7489549af719f7680a50f19529b
+- Used on: explore/articles/cheesy-sci-fi/index.html
+- Alt: The sculpted orange spacecraft Nell, its wings sweeping upwards against a rocky backdrop
+
+### starcrash.webp
+
+- Local: explore/articles/cheesy-sci-fi/starcrash.webp (560 × 315, 15644 bytes)
+- Film: Starcrash (1978)
+- Source: Screenphiles (source annotation retained) — https://screenphiles.com/2012/07/04/recycling-in-science-fiction-starcrash/
+- Source image: https://screenphiles.com/wp-content/uploads/2012/07/eagle-command-pod1.jpg?w=600
+- Basis: limited criticism/review quotation; not openly licensed. Rights remain with respective holders.
+- Editorial purpose: Look at that piece of the model circled in red by Screenphiles. Does it remind you of a certain Eagle transporter?
+- Modifications: proportional downsampling to maximum 560 px width; WebP conversion; no crop or alteration of image content; existing annotation retained.
+- SHA-256: 584ed296aad945e3a09ac6b221674949b519defe9106d401338394cc10016f87
+- Git blob: caa15263ee876ae431af003319dc80c2b9e9740c
+- Used on: explore/articles/cheesy-sci-fi/index.html
+- Alt: Close-up of a spaceship miniature with a red circle highlighting the apparent front pod of a Space: 1999 Eagle transporter
+
+### they-live.webp
+
+- Local: explore/articles/cheesy-sci-fi/they-live.webp (560 × 373, 19380 bytes)
+- Film: They Live (1988)
+- Source: via Music Box Theatre — https://musicboxtheatre.com/films-and-events/they-live
+- Source image: https://musicboxtheatre.com/sites/default/files/styles/page_images/public/film-images/They%20Live%20Still%201.jpg?itok=9WCI0Y8v
+- Basis: limited criticism/review quotation; not openly licensed. Rights remain with respective holders.
+- Editorial purpose: A pair of sunglasses turns an ordinary shopping trip into a rather pointed critique of consumerism.
+- Modifications: proportional downsampling to maximum 560 px width; WebP conversion; no crop or alteration of image content.
+- SHA-256: 2753f5f55e3fb4943bea77a865d3edbec1a9784d97a43a718b846006b2e73abc
+- Git blob: a94c44ad7e9bce5fb7f0dd7ad693e59543600d0a
+- Used on: explore/articles/cheesy-sci-fi/index.html
+- Alt: Roddy Piper as Nada lifts dark sunglasses while standing in front of a magazine rack
+
+### frogtown.webp
+
+- Local: explore/articles/cheesy-sci-fi/frogtown.webp (560 × 303, 10992 bytes)
+- Film: Hell Comes to Frogtown (1988)
+- Source: via Vinegar Syndrome — https://vinegarsyndrome.com/products/hell-comes-to-frogtown
+- Source image: https://vinegarsyndrome.com/cdn/shop/products/Hell_Comes_To_Frogtown_012_2400x.jpg?v=1770837050
+- Basis: limited criticism/review quotation; not openly licensed. Rights remain with respective holders.
+- Editorial purpose: Meanwhile, in Frogtown, the practical creature effects are part of the joke. A very different sort of alien menace.
+- Modifications: proportional downsampling to maximum 560 px width; WebP conversion; no crop or alteration of image content.
+- SHA-256: 6bc5bcbe55d169226c498545aa89df99d1e341263bf71aa04c4d2d9a3e88a762
+- Git blob: 11b975f190039419a84ff3fe1a9e882397ed939a
+- Used on: explore/articles/cheesy-sci-fi/index.html
+- Alt: A large-eyed frog mutant faces a man at close quarters in a dimly lit room
+
+### buckaroo-quad.webp
+
+- Local: explore/articles/cheesy-sci-fi/buckaroo-quad.webp (560 × 315, 18520 bytes)
+- Film: The Adventures of Buckaroo Banzai Across the 8th Dimension (1984)
+- Source: via Quad Cinema — https://quadcinema.com/film/the-adventures-of-buckaroo-banzai-across-the-8th-dimension/
+- Source image: https://quadcinema.com/wp-content/uploads/2019/01/The-Adventures-of-Buckaroo-Banzai-Across-the-8th-Dimension-640x360.jpg
+- Basis: limited criticism/review quotation; not openly licensed. Rights remain with respective holders.
+- Editorial purpose: Jeff Goldblum in full cowboy regalia, talking to Buckaroo. The costumes give a taste of the film’s eccentric mix of characters and genres.
+- Modifications: proportional downsampling to maximum 560 px width; WebP conversion; no crop or alteration of image content.
+- SHA-256: 29c658a6235a8f4a4c5092df622f7f46ec3288ea977cc2a55eabd2233c32def3
+- Git blob: 68b332d8bf6ca843162e00a580f9a0aec53a953d
+- Used on: explore/articles/cheesy-sci-fi/index.html
+- Alt: Jeff Goldblum wearing a cowboy hat and red shirt alongside the smartly dressed Buckaroo and other companions

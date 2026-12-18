@@ -45,3 +45,13 @@
  .cheesy-sci-fi .hero-words > p:last-child { font-size:16px; }
 }
 @media(prefers-reduced-motion:reduce) { html:has(.cheesy-sci-fi) { scroll-behavior:auto; } }
+
+/* Editorial film stills: limited display size, no crop or enlargement. */
+.cheesy-sci-fi .film-still { max-width:560px; min-width:0; margin:26px auto 32px; }
+.cheesy-sci-fi .film-still img { display:block; width:auto; max-width:100%; height:auto; margin:0 auto; border:1px solid var(--cinema-line); box-shadow:var(--shadow); }
+.cheesy-sci-fi .film-still figcaption { margin-top:10px; line-height:1.55; font-size:14px; color:var(--text); }
+.cheesy-sci-fi .still-credit { display:block; margin-top:5px; color:var(--muted); font-size:12px; line-height:1.55; overflow-wrap:anywhere; }
+.cheesy-sci-fi .still-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; margin:26px 0 32px; }
+.cheesy-sci-fi .still-pair .film-still { margin:0; max-width:100%; }
+.cheesy-sci-fi .still-notice { margin-top:28px; padding:12px 0; font-size:13px; line-height:1.6; color:var(--muted); }
+@media(max-width:600px) { .cheesy-sci-fi .still-pair { grid-template-columns:minmax(0,1fr); gap:24px; } }
