@@ -1102,3 +1102,24 @@ Owner explicitly approved a limited, credited selection for criticism and review
 - Git blob: 68b332d8bf6ca843162e00a580f9a0aec53a953d
 - Used on: explore/articles/cheesy-sci-fi/index.html
 - Alt: Jeff Goldblum wearing a cowboy hat and red shirt alongside the smartly dressed Buckaroo and other companions
+
+
+## The Husbands — Create / Music (18 December 2026)
+
+Personal photographs supplied by the site owner for this retrospective. Photographer unspecified. No third-party reuse licence granted.
+
+### first-gig.webp
+
+- Local: create/music/the-husbands/first-gig.webp (1536 × 1034, 99336 bytes)
+- SHA-256: 2c8fad58b1b4af4785cb5e58870064e67e04e6a41ac1dbd945027afb5e7688f4
+- Git blob: 35dc432262a561931f999fe76488b87907d44140
+- Used on: create/music/the-husbands/index.html, create/music/index.html
+- Alt: The Husbands performing in colourful shirts, with tinsel wound round the microphone stands.
+
+### bass.webp
+
+- Local: create/music/the-husbands/bass.webp (1001 × 1536, 66996 bytes)
+- SHA-256: 86c05fa58c92b5e91700249c3935a33b739e9ac7901bd83d7c7848b570f8afbc
+- Git blob: 459761f3fd22054b7466531e5312ff3b52688fb4
+- Used on: create/music/the-husbands/index.html
+- Alt: The bass player singing into a microphone, playing a sunburst bass in front of red curtains.
