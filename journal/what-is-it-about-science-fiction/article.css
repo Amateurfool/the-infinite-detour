@@ -1,0 +1,13 @@
+.reflection {width:min(88%, 42rem);margin:auto;padding:clamp(3rem,8vw,7rem) 0}
+.reflection header {border-bottom:1px solid var(--line);margin-bottom:2.3rem}
+.reflection h1 {font-size:clamp(2.45rem,7vw,4.9rem);line-height:1.05;letter-spacing:-.055em;margin:1.6rem 0 2.4rem}
+.reflection h1 em {display:block}
+.reflection>p {font:clamp(1.15rem,2vw,1.32rem)/1.67 Georgia,serif;margin-bottom:1.15em}
+.reflection>p:first-of-type,.reflection .question {font-size:1.28em;line-height:1.42}
+.reflection .question {display:block;border-left:3px solid var(--accent);padding-left:1em;margin:2em 0;color:var(--accent)}
+.reflection details,.reflection nav {border-top:1px solid var(--line);padding:1.4rem 0;line-height:1.8}
+.reflection details {margin-top:3rem}
+.reflection summary {cursor:pointer}
+.reflection a {text-decoration:underline;text-underline-offset:.22em}
+.reflection a:hover {color:var(--accent)}
+.reflection nav {display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
