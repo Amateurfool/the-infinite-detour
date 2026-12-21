@@ -1,0 +1,18 @@
+.heroes main{width:min(90%,960px);margin:auto;padding:clamp(2rem,6vw,5rem) 0}
+.feature{border-bottom:3px solid var(--accent);padding-bottom:2rem;margin-bottom:2rem}
+.feature .eyebrow{display:inline-block;margin-right:1.5rem}
+.feature h1{font:italic 700 clamp(2.4rem,10vw,6.5rem)/1.1 'DM Sans',sans-serif;letter-spacing:-.06em;margin:0 0 .22em}
+.feature p,.story h2{font:500 clamp(1.65rem,4vw,2.4rem)/1.2 'Playfair Display',Georgia,serif}
+.feature p{max-width:28ch;margin-bottom:0}
+.feature em,.story strong,.heroes main a{color:var(--accent)}
+.story,.back{max-width:680px;margin:auto}
+.story{font:clamp(1.12rem,2vw,1.28rem)/1.65 Georgia,serif}
+.story p{margin:0 0 1.05em}
+.story a,.back a{text-decoration:underline;text-underline-offset:.18em}
+.story h2{margin:2em 0 .8em;scroll-margin-top:6rem}
+.story figure{margin:2em auto;text-align:center}
+.story img{display:block;margin:auto;width:auto;height:auto;max-width:100%;border-radius:5px}
+.story figcaption{margin:.8rem auto 0;max-width:48ch;font:italic 1.05rem/1.45 Georgia,serif}
+.story small{display:block;margin-top:.5rem;font:normal .85rem/1.5 'DM Sans',sans-serif;color:var(--muted)}
+.story p:last-child{font-size:1.35em;font-style:italic}
+.back{border-top:1px solid var(--line);margin-top:3rem;padding-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
