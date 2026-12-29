@@ -85,6 +85,14 @@
   about.href = siteBase + '/about/';
   about.textContent = 'About';
   notice.append(credits, ' · ', about);
+  // Official social profiles: ordinary links, no embeds or tracking scripts.
+  const facebook = document.createElement('a');
+  facebook.href = 'https://www.facebook.com/theinfinitedetourpage';
+  facebook.textContent = 'Facebook';
+  const youtube = document.createElement('a');
+  youtube.href = 'https://www.youtube.com/@The-Infinite-Detour';
+  youtube.textContent = 'YouTube';
+  notice.append(' · ', facebook, ' · ', youtube);
 
   // Retain the original image reference and caption if an external host fails.
   function noteImageFailure(img) {
