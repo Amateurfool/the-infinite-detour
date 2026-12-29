@@ -1,0 +1,19 @@
+/* TID artist identity v1.0 — scoped journey additions */
+.music-page .artist-journey {max-width:1180px;margin:auto;padding:clamp(44px,7vw,88px) 30px 90px}
+.artist-journey-head {border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:38px}
+.artist-journey-head h1 {font-size:clamp(44px,7vw,94px);line-height:1.02;letter-spacing:-.06em;margin:10px 0 18px}
+.artist-journey-head h1 em {color:var(--accent);font-family:var(--font-editorial);font-weight:500}
+.artist-deck {font-size:clamp(17px,2vw,22px);max-width:760px;color:var(--muted);line-height:1.6}
+.artist-journey-grid {display:grid;grid-template-columns:minmax(0,230px) minmax(0,740px);gap:clamp(32px,6vw,84px);align-items:start}
+.artist-journey-grid nav {border-top:1px solid var(--line);padding:15px 0}
+.artist-journey-grid nav h2 {font-size:13px;color:var(--muted);margin:0 0 12px}
+.artist-journey-grid nav a {display:block;border-bottom:1px solid var(--line);padding:10px 0;color:var(--accent);font-size:13px}
+.artist-prose {font-size:16px;line-height:1.85;color:var(--text);min-width:0;overflow-wrap:anywhere}
+.artist-prose section {margin:0 0 42px;scroll-margin-top:100px}
+.artist-prose h2 {font-size:clamp(25px,3.2vw,40px);line-height:1.15;letter-spacing:-.035em;margin:0 0 18px}
+.artist-prose p {margin:0 0 17px}
+.artist-prose a,.behind-copy a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.artist-retrospective .behind-copy {font-size:16px;line-height:1.85;color:var(--text)}
+.artist-influences {padding-left:22px;margin:14px 0 20px}
+.artist-influences li {margin:0 0 12px}
+@media(max-width:720px){.music-page .artist-journey{padding:42px 22px 65px}.artist-journey-grid{grid-template-columns:1fr;gap:24px}.artist-prose{font-size:16px}}
